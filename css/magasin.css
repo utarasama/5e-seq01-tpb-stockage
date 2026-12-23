@@ -1,0 +1,57 @@
+/* Le magasin. Le décor mesure 480 x 186 pixels : --p est la taille d'un de ces pixels à l'écran. */
+main { --p: .175rem; width: 84rem; }
+.magasin { position: relative; height: calc(186 * var(--p)); border: 4px solid var(--encre); border-radius: 0 0 .7rem .7rem; overflow: hidden; box-sizing: content-box; margin: 0 -4px; width: 100%; }
+main { padding: 0 4px; }
+.consigne { margin: 0 -4px; }
+.vue, .calques, .calque { position: absolute; inset: 0; width: 100%; height: 100%; }
+.magasin img { image-rendering: pixelated; }
+.calque, .pose { pointer-events: none; }
+.pose { position: absolute; left: calc(259 * var(--p)); top: calc(79 * var(--p)); width: calc(42 * var(--p)); animation: pose .25s steps(4); }
+@keyframes pose { from { transform: translateY(-30%); } }
+
+/* Les clients bougent par petits sauts, comme sur les consoles de l'époque. */
+.calque.content { animation: saut .5s steps(3) 4 alternate; }
+.calque.fache { animation: tremble .3s steps(2) 3; }
+@keyframes saut { to { transform: translateY(-2.2%); } }
+@keyframes tremble { 25% { transform: translateX(-.7%); } 75% { transform: translateX(.7%); } }
+.avance { --d: 13.75%; }
+.a1 { --d: 8.75%; } .a2 { --d: 5.4%; } .a3 { --d: 12%; }
+.pair { animation: avance1 .8s steps(8); }
+.impair { animation: avance2 .8s steps(8); }
+@keyframes avance1 { from { transform: translateX(var(--d)); } }
+@keyframes avance2 { from { transform: translateX(var(--d)); } }
+.calque.part, .pose.part { animation: part .9s steps(10) forwards; }
+@keyframes part { to { transform: translateX(45%); } }
+.pose.part { animation-name: emporte; }
+@keyframes emporte { to { transform: translateX(515%); } }
+
+/* La bulle du client */
+.bulle { position: absolute; left: calc(246 * var(--p)); right: calc(6 * var(--p)); bottom: calc(142 * var(--p)); background: #fff; border: 4px solid var(--encre); border-radius: 1rem; padding: .7rem 1.2rem; font-weight: 700; font-size: 1.6rem; line-height: 1.35; text-align: center; text-wrap: balance; }
+.bulle::before, .bulle::after { content: ""; position: absolute; left: calc(76 * var(--p)); top: 100%; border: solid transparent; border-width: 1.5rem 1rem 0; border-top-color: var(--encre); }
+.bulle::after { border-top-color: #fff; border-width: 1.1rem .7rem 0; margin-left: .3rem; }
+.bulle.fache { background: #fbdcd6; } .bulle.fache::after { border-top-color: #fbdcd6; }
+.bulle.content { background: #d3efd9; } .bulle.content::after { border-top-color: #d3efd9; }
+
+/* Le rayon : chaque case est un bouton posé sur le décor */
+.rayon { position: absolute; left: calc(9 * var(--p)); top: calc(10 * var(--p)); width: calc(196 * var(--p)); height: calc(87 * var(--p)); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(4 * var(--p)); }
+.rayon button { position: relative; padding: 0; border: 0; border-radius: .4rem; background: none; }
+.rayon img { position: absolute; left: 50%; top: calc(2 * var(--p)); width: calc(62 * var(--p)); margin-left: calc(-31 * var(--p)); }
+.rayon .nom { position: absolute; inset: auto 0 0; height: calc(18 * var(--p)); display: grid; place-content: center; background: #fff; border: 3px solid var(--encre); border-radius: .4rem; font-weight: 700; font-size: 1.1rem; line-height: 1.2; }
+.rayon button:hover { background: rgb(255 210 63 / .3); }
+.rayon button:hover .nom { background: #fff0b8; }
+.rayon button[aria-pressed=true] { background: rgb(255 210 63 / .45); box-shadow: 0 0 0 4px var(--jaune); }
+.rayon button[aria-pressed=true] .nom { background: var(--jaune); }
+
+/* L'étiquette du produit, devant le comptoir */
+.etiquette { position: absolute; left: calc(5 * var(--p)); bottom: calc(3 * var(--p)); width: calc(280 * var(--p)); height: calc(57 * var(--p)); background: #fff; border: 4px solid var(--encre); border-radius: .7rem; padding: .35rem .6rem .6rem; display: flex; flex-direction: column; gap: .3rem; animation: pose .25s steps(4); }
+.etiquette h2 { font-size: 1.2rem; line-height: 1.4; }
+.etiquette small { font-weight: 400; font-size: 1.05rem; margin-left: .7rem; }
+.lignes { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+.lignes button { display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: left; background: var(--clair); border: 3px solid var(--encre); border-radius: .4rem; padding: .2rem .6rem; font-size: 1.05rem; line-height: 1.25; transition: background-color .25s; }
+.lignes span:first-child { flex: 1; }
+.lignes b { flex: none; font-size: 1.3rem; }
+.lignes button:hover:enabled { background: #fff0b8; }
+.lignes button:disabled { color: inherit; cursor: default; }
+.lignes .bon { background: #9fe0b0; border-color: var(--vert); }
+.lignes .faux { background: #fbdcd6; border-color: var(--rouge); }
+.marque { flex: none; } .marque svg { width: 1.1rem; }
