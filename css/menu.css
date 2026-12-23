@@ -23,6 +23,7 @@ body[data-ecran=fin] main { width: 100%; padding: 0; }
 .annonce > div:last-child { align-self: center; padding-bottom: 1rem; }
 .annonce h1 { white-space: nowrap; font: min(3.6rem, 3.3vw)/1.2 "Press Start 2P", monospace; text-shadow: .06em .06em 0 #0f4a22; }
 .annonce p { font-size: 1.5rem; font-weight: 700; margin-top: .6rem; }
+.annonce .heure { font-size: 1.1rem; font-weight: 400; margin-top: .2rem; }
 .fete, .arrivee { display: flex; align-items: flex-end; justify-content: center; }
 /* Les personnages d'une fête sont posés côte à côte, coupés à la taille. */
 :is(.fete, .arrivee, .invente) .personnage { position: relative; left: auto; top: auto; flex: none; }

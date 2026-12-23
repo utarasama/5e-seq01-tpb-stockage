@@ -8,7 +8,7 @@ import sys
 import numpy as np
 from PIL import Image
 from moteur import Camera, Scene, Textures, hexa
-from consoles import CONSOLES, en_rayon, ouverte
+from consoles import CONSOLES, en_rayon, a_reparer, ouverte
 from personnages import CLIENTS, client, vendeur
 
 SORTIE = pathlib.Path(__file__).resolve().parent.parent / "images"
@@ -162,8 +162,16 @@ def interieurs():
         enregistrer(tout, f"interieur-{nom}")
 
 
+def pannes():
+    """Bonus : les trois objets du service après-vente, en panne et en bon état."""
+    for nom in ("cartouche", "disque", "memoire"):
+        for etat in ("panne", "ok"):
+            s = Scene(Camera(112, 84, 300., 56, 43, .47)); a_reparer(s, nom, etat == "panne"); enregistrer(s.rendre(), f"sav-{nom}-{etat}")
+
+
 if __name__ == "__main__":
     voulu = sys.argv[1:] or ["magasin", "personnages", "consoles"]
     if "magasin" in voulu: decor(); decor(nuit=True); comptoir()
     if "personnages" in voulu: personnages()
     if "consoles" in voulu: produits(); interieurs()
+    if "pannes" in voulu or not sys.argv[1:]: pannes()

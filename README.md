@@ -11,13 +11,16 @@ TP de technologie 5e : tenir un rayon de jeux vidéo et conseiller les clients e
 3. **Ouvrir** : servir 7 clients en 3 cœurs, avec une preuve lue sur l'étiquette pour chaque besoin.
 4. **Fermer** : placer 7 mots dans le bilan (fonction technique, principes techniques).
 
-**Bonus, « À vous d'inventer le client »** : il s'ouvre depuis l'écran « TP terminé ». Une console est imposée, et l'élève choisit de 1 à 3 besoins. C'est gagné si cette console est la seule à convenir ; sinon, les autres consoles possibles s'allument. L'ordre est tiré au hasard, sauf la Super Nintendo, toujours en dernier : c'est la seule qui demande 3 besoins.
+Le **bonus** s'ouvre depuis l'écran « TP terminé ». Il a deux défis.
+
+- **Le service après-vente** : trois clients rapportent un objet en panne. L'élève le compare à un modèle en bon état, clique sur la partie en panne, puis choisit le remède. Contacts sales pour la cartouche, rayures pour le disque, mémoire interne pleine pour le jeu téléchargé.
+- **« À vous d'inventer le client »** : une console est imposée, et l'élève choisit de 1 à 3 besoins. C'est gagné si cette console est la seule à convenir ; sinon, les autres consoles possibles s'allument. L'ordre est tiré au hasard, sauf la Super Nintendo, toujours en dernier : c'est la seule qui demande 3 besoins.
 
 Les 7 clients sont **tirés au hasard** parmi 20, du plus simple au plus difficile. Chaque tirage oblige à se servir au moins une fois de la cartouche, du disque et du jeu téléchargé. Un groupe qui perd ses 3 cœurs reçoit d'autres clients.
 
-La partie est gardée 2 heures sur l'ordinateur (bouton « Continuer » du menu), sans aucun nom.
+La partie est gardée 2 heures dans le navigateur de l'ordinateur, sans aucun nom : bouton « Continuer » du menu, ou « Revoir la fin du TP » avec l'heure de fin. « Jouer » demande confirmation avant de l'effacer.
 
-Pour aller droit à un écran, ajoutez à la fin de l'adresse : `#mission-1`, `#mission-2`, `#mission-3`, `#mission-4`, `#fin` ou `#bonus`.
+Pour aller droit à un écran, ajoutez à la fin de l'adresse : `#mission-1`, `#mission-2`, `#mission-3`, `#mission-4`, `#fin`, `#bonus` (service après-vente) ou `#bonus-2` (inventer le client).
 
 ## Ouvrir le TP
 
@@ -32,6 +35,7 @@ Modifiez les fichiers, enregistrez, puis rechargez la page. Il n'y a rien à ins
 | Les demandes des clients, leurs réactions, ce qu'ils exigent, le tirage au hasard | `js/clients.js` |
 | Les consoles, leur étiquette et leur fiche | `js/produits.js` |
 | Une mission : questions, aides, mots à placer, nombre de cœurs | `js/mission1.js` à `js/mission4.js` |
+| Les pannes et les remèdes du bonus | `js/sav.js` |
 | Les besoins proposés dans le bonus | `js/bonus.js` |
 | Les textes des pop-ups de mission | `js/textes.js` |
 | Le menu et l'écran de fin | `js/menu.js` |
@@ -42,7 +46,7 @@ Modifiez les fichiers, enregistrez, puis rechargez la page. Il n'y a rien à ins
 
 Les bonnes réponses ne sont écrites nulle part : le TP les calcule en comparant les besoins du client (`js/clients.js`) à l'étiquette (`js/produits.js`).
 
-Les images du dossier `images/` et le fichier `js/bandes.js` sont calculés par `python3 outils/dessiner.py` (avec numpy et Pillow). Pour n'en refaire qu'une partie, ajoutez `magasin`, `personnages` ou `consoles`. Le vendeur est le héros du niveau 2 du diaporama : ses pièces, ses textures et ses couleurs sont reprises telles quelles. Chaque personnage est une bande de quelques poses (respirer, cligner des yeux, taper du pied, lever le bras) que le CSS fait défiler.
+Les images du dossier `images/` et le fichier `js/bandes.js` sont calculés par `python3 outils/dessiner.py` (avec numpy et Pillow). Pour n'en refaire qu'une partie, ajoutez `magasin`, `personnages`, `consoles` ou `pannes`. Le vendeur est le héros du niveau 2 du diaporama : ses pièces, ses textures et ses couleurs sont reprises telles quelles. Chaque personnage est une bande de quelques poses (respirer, cligner des yeux, taper du pied, lever le bras) que le CSS fait défiler.
 
 ## Informations sur les consoles
 
@@ -63,6 +67,8 @@ Vérifié le 23/12/2026. On compare ici les jeux en boîte et les jeux télécha
 - « Une pièce tourne pour lire le jeu » ne parle que de la lecture du jeu : les consoles ont aussi un ventilateur.
 - « Le jeu peut se prêter » veut dire : donner la cartouche ou le disque de la main à la main.
 - Mission 2 : une console portable à disque a existé, la PSP, sortie au Japon en décembre 2004 ([Wikipedia](https://en.wikipedia.org/wiki/Universal_Media_Disc)). Un lecteur prend de la place, use la batterie et peut sauter ([SVG](https://svg.com/137368/the-real-reason-nintendo-ditched-discs-for-the-switch/)).
+- Bonus : une cartouche sale se nettoie avec un peu d'alcool, et il ne faut pas souffler dessus ([iFixit](https://www.ifixit.com/Wiki/Super_Nintendo_Troubleshooting)). La Xbox Series X copie le jeu avant d'y jouer : le client dit donc que la console ne lit plus le disque, et non que la partie se bloque.
+- Programme : « Repérer visuellement une pièce défectueuse » est un repère de 5e (BO n° 9 du 29 février 2024, « Identifier un dysfonctionnement d'un objet technique et y remédier »). Le magasin et les trois pannes sont un choix du TP.
 
 ## Crédits
 

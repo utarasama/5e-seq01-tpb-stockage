@@ -1,11 +1,12 @@
 /* La partie en cours, et les questions qu'on peut lui poser.
    Elle est gardée sur le poste pour « Continuer », pendant 2 heures au plus.
-   « Jouer » repart de zéro ; finir le TP efface la partie. Aucun nom n'est demandé. */
+   « Jouer » repart de zéro, après confirmation. L'écran de fin reste disponible dans le menu. Aucun nom n'est demandé. */
 const CLE = "magasin-partie-1", DUREE = 2 * 60 * 60 * 1000;
-// essais : les réponses déjà données à chaque question. vus : les clients déjà tirés. bonus : voir js/bonus.js.
-const neuve = () => ({ mission: 0, essais: {}, places: [], ouverte: null, vente: null, vus: [], bonus: null, tour: 0, date: Date.now() });
+// essais : les réponses déjà données à chaque question. vus : les clients déjà tirés. reponses : leur ordre dans la mission 2.
+// sav et bonus : les deux défis du bonus. finie : l'heure de la fin du TP.
+const neuve = () => ({ mission: 0, essais: {}, places: [], ouverte: null, vente: null, vus: [], reponses: null, sav: null, bonus: null, finie: 0, tour: 0, date: Date.now() });
 let partie = neuve();
-let ecran = "menu";      // menu, jeu, fin ou bonus
+let ecran = "menu";      // menu, jeu, fin, sav ou bonus
 let message = null;      // { type: "erreur" ou "juste", texte, ligne }
 let choisie = null;      // mot pris au clic, en attente d'une place
 let attente = null;      // question réussie, montrée en vert un instant avant la suite
@@ -35,8 +36,14 @@ function entrerMission(depart = true) {
   aller("jeu");
   if (missionFinie()) popupReussite(); else popupMission(depart);
 }
+// La fin du TP est gardée elle aussi : on la revoit depuis le menu, avec son heure.
+function terminer() {
+  partie.finie = partie.finie || Date.now();
+  garder();
+  aller("fin");
+}
 function missionSuivante() {
-  if (partie.mission === MISSIONS.length - 1) { oublier(); aller("fin"); return; }
+  if (partie.mission === MISSIONS.length - 1) { terminer(); return; }
   partie.mission++;
   entrerMission();
 }

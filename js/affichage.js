@@ -71,8 +71,8 @@ function boutons(q) {
 let vueAffichee = null, minuteur = 0;
 function afficher() {
   document.body.dataset.ecran = ecran;
-  const enBonus = ecran === "bonus", jeu = ecran === "jeu" || enBonus;
-  const page = enBonus ? bonus : jeu ? [mission1, mission2, mission3, mission4][partie.mission] : { menu, fin }[ecran];
+  const enBonus = ecran === "sav" || ecran === "bonus", jeu = ecran === "jeu" || enBonus;
+  const page = enBonus ? { sav, bonus }[ecran] : jeu ? [mission1, mission2, mission3, mission4][partie.mission] : { menu, fin }[ecran];
   if (page !== vueAffichee) $("scene").innerHTML = page(); else mettreAJour($("scene"), page());
   vueAffichee = page;
   if (!jeu) return;

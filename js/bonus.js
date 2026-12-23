@@ -1,4 +1,4 @@
-/* Le bonus, « À vous d'inventer le client » : une console est imposée, l'élève choisit de 1 à 3 besoins.
+/* Le bonus, défi 2 sur 2, « À vous d'inventer le client » : une console est imposée, l'élève choisit de 1 à 3 besoins.
    C'est gagné si cette console est la seule du rayon à convenir. Les réponses se calculent avec les étiquettes. */
 const MAX_BESOINS = 3;
 // lignes : comme pour les clients (js/clients.js), ce que l'étiquette doit dire.
@@ -24,7 +24,8 @@ function bonusNeuf() {
   return { ordre, clients: melanger(CLIENTS).slice(0, ordre.length).map(c => c.tete), rang: 0, ...essaiNeuf(ordre[0]) };
 }
 const imposee = () => PRODUIT[partie.bonus.ordre[partie.bonus.rang]];
-const bonusFini = () => Boolean(partie.bonus) && partie.bonus.gagne && partie.bonus.rang === partie.bonus.ordre.length - 1;
+const bonusFini = (p = partie) => Boolean(p.bonus) && p.bonus.gagne && p.bonus.rang === p.bonus.ordre.length - 1;
+const bonusEnCours = (p = partie) => Boolean(p.sav || p.bonus) && !bonusFini(p);
 const possibles = choix => PRODUITS.filter(p => choix.every(id => besoinRempli(p, BESOIN[id])));
 
 /* ---------- Le jeu ---------- */
@@ -91,10 +92,17 @@ const TUTO_BONUS = [["rayon", "Une console est imposée. Cliquez sur le rayon po
   ["oui", "Gagné si une seule console lui convient : la console imposée."],
   ["non", "Sinon, les autres consoles possibles s’allument. Changez un besoin."]];
 function popupBonus(depart, action = null) {
-  popup(`<p class="niveau">Bonus</p><h2>À vous d’inventer le client !</h2>
-    <ol class="etapes">${TUTO_BONUS.map(([p, t]) => `<li>${picto(p, "dessin")}<span>${t}</span></li>`).join("")}</ol>${valider(depart ? "Commencer" : "Reprendre")}`, { action });
+  popupDefi("Bonus, défi 2 sur 2", "À vous d’inventer le client !", TUTO_BONUS, depart, action);
 }
 function entrerBonus(depart = true) {
+  if (!partie.sav) partie.sav = savNeuf();
+  if (!savFini()) {
+    aller("sav");
+    // L'élève a pu quitter pendant le « Réparé ! » : cette panne est déjà réglée.
+    if (partie.sav.reparee) panneSuivante();
+    popupSav(depart);
+    return;
+  }
   if (!partie.bonus) partie.bonus = bonusNeuf();
   aller("bonus");
   // L'élève a pu quitter pendant le « Bravo ! » : sa console est déjà gagnée.
@@ -104,6 +112,6 @@ function entrerBonus(depart = true) {
 function popupBonusReussi() {
   popup(`<canvas class="paillettes" id="eclat" aria-hidden="true"></canvas><div class="arrivee">${groupe(true)}</div>
     <h2>Bonus réussi !</h2><p class="intro">Vous avez inventé 5 clients. Pour chacun, un seul bon choix : tout dépend du besoin.</p>${valider("Terminer")}`,
-  { classe: "reussite", action: () => { oublier(); aller("fin"); } });
+  { classe: "reussite", action: terminer });
   lancerPaillettes($("eclat"), { eclat: 70, duree: 1000 });
 }

@@ -33,10 +33,13 @@ def cartouche(s, o, l, h, fond, ry=-.2, face=None):
     s.repere(o, ry); s.boite(-l, l, 0, h, -.02, .02, coque(fond), face=face, amb=.85)
 
 
-def disque(s, o, r=.16, tour=0., ry=-.25):
+def disque(s, o, r=.16, tour=0., ry=-.25, raye=False):
     s.repere(o, ry)
     d = np.zeros((32, 32, 3)); d[:] = hexa('#b8bccc'); a = (ang + tour + math.pi) % (2 * math.pi) - math.pi
     for q, c in ((-2.4, '#f4f4fa'), (.75, '#f4f4fa'), (-1.6, '#9ad0f0'), (1.5, '#e4a8d8'), (-.9, '#f4e49c')): d[abs(a - q) < .32] = hexa(c)
+    if raye:
+        for c0, pente in ((24, .5), (28, .35), (33, .6)):            # trois rayures en travers, sous le centre
+            d[(abs(yy + pente * (xx - 15.5) - c0) < .75) & (r2 > 45)] = hexa('#2a2a38')
     d[r2 < 40] = hexa('#7c8098'); d[r2 > 225] = hexa('#7c8098')
     s.quad((-r, 2 * r, -.05), (r, 2 * r, -.05), (r, 0, .03), (-r, 0, .03), d, al=(r2 < 256) & (r2 > 9), lit=False)
 
@@ -51,10 +54,10 @@ def fleche(s, o, k=.95, socle=True, ry=-.25):
         for g in (-.15, .11): s.boite(g, g + .04, 0, .10, -.03, .03, VERT, amb=.8)
 
 
-def portable(s, o, k, couleurs, manettes, ry=.15):
+def portable(s, o, k, couleurs, manettes, ry=.15, ecran=ECRAN):
     """La Switch, ou le Steam Deck avec ses pavés tactiles (manettes=True)."""
     s.repere(o, ry, k)
-    s.boite(-.30, .30, .18, .60, -.04, .04, NOIR, face=ECRAN, amb=.85)
+    s.boite(-.30, .30, .18, .60, -.04, .04, NOIR, face=ecran, amb=.85)
     for g, c in zip((-1, 1), couleurs):
         x0, x1 = sorted((g * .30, g * .46)); xc = (x0 + x1) / 2
         s.boite(x0, x1, .20, .58, -.05, .05, JOYCON[c], amb=.8); s.boite(x0 + .02, x1 - .02, .15, .63, -.045, .045, JOYCON[c], amb=.8)
@@ -124,3 +127,35 @@ def ouverte(s, nom, k):
         rouge = Textures(9).bruit('#ff4a3a', 10); s.quad((.055, .28, .06), (.075, .28, .06), (.078, .07, .06), (.052, .07, .06), rouge, lit=False)
     elif nom == "ps5": ps5(s, (-.28, .24, -3.2), .74); puce(s, (.27, .30, -3.0), .19, .30, k)
     else: portable(s, (-.22, .30, -3.2), .70, ('#2e2e3c', '#2e2e3c'), True); puce(s, (.32, .30, -3.0), .15, .27, k)
+
+
+# ---------- Le service après-vente : l'objet en bon état, ou en panne ----------
+def contacts(sales):
+    """Le devant d'une cartouche, avec de grands contacts dorés en bas."""
+    c = Textures(4).bruit('#8c8c98', 5)
+    c[5:19, 4:28] = hexa('#ffd23f'); c[9:15, 9:23] = hexa('#d8402f')
+    c[22:32, 3:29] = hexa('#2f7a44')
+    for x in range(4, 28, 4): c[23:32, x:x + 3] = hexa('#f0c83a')
+    if sales:
+        tache = Textures(8).bruit('#4a3a26', 12)
+        for x, y, r in ((7, 27, 4.4), (14, 30, 3.6), (19, 25, 3.2), (25, 28, 4)):
+            m = ((xx - x) ** 2 + (yy - y) ** 2 < r * r) & (yy > 21) & (xx > 2) & (xx < 29); c[m] = tache[m]
+    return c
+
+
+def rangement(plein):
+    """L'écran de stockage : une case par jeu, et la jauge de la mémoire interne."""
+    e = NOIR.copy(); e[2:30, 2:30] = hexa('#1c2440')
+    jeux = ('#f04a3c', '#22b4dc', '#ffd23f', '#5a9a40', '#e4a8d8', '#8c4fc4', '#f2cf9c', '#4a7ac8', '#f08a3c', '#9ad0f0', '#d8402f', '#3cb45a')
+    for i, c in enumerate(jeux):
+        x, y = 3 + 7 * (i % 4), 4 + 6 * (i // 4)
+        e[y:y + 5, x:x + 5] = hexa(c) if plein or i < 7 else hexa('#343e62')
+    e[23:28, 3:29] = hexa('#f4f4fa'); e[24:27, 4:28] = hexa('#343e62')
+    e[24:27, 4:28 if plein else 18] = hexa('#f04a3c' if plein else '#3cb45a')
+    return e
+
+
+def a_reparer(s, nom, panne):
+    if nom == "cartouche": s.repere((0, .14, -3.0), 0); s.boite(-.33, .33, 0, .68, -.03, .03, Textures(4).bruit('#8c8c98', 5), face=contacts(panne), amb=.9)
+    elif nom == "disque": disque(s, (0, .13, -3.0), .345, .3, 0, raye=panne)
+    else: portable(s, (0, .06, -3.0), 1.02, ('#2e2e3c', '#2e2e3c'), True, ry=0, ecran=rangement(panne))

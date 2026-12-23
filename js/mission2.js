@@ -15,6 +15,17 @@ const QUESTIONS = [
     bilan: "Le lecteur prend de la place, et un disque secoué peut <b>sauter</b>. Une portable à disque a existé : la PSP, en 2004." },
 ];
 
+// Les réponses sont mélangées à chaque partie. La bonne n'est jamais deux fois à la même place.
+function melangerReponses() {
+  const places = melanger(QUESTIONS.map((_, i) => i));
+  return Object.fromEntries(QUESTIONS.map((q, i) => {
+    const ordre = melanger(q.choix.map(([v]) => v).filter(v => v !== q.bonne));
+    ordre.splice(places[i], 0, q.bonne);
+    return [q.id, ordre];
+  }));
+}
+const melangee = q => ({ ...q, choix: partie.reponses[q.id].map(v => q.choix.find(c => c[0] === v)) });
+
 function repondreComparaison(id, valeur) {
   const q = QUESTIONS.find(x => x.id === id);
   if (q !== suivante(QUESTIONS)) return;
@@ -28,14 +39,15 @@ function repondreComparaison(id, valeur) {
 }
 
 function mission2() {
+  partie.reponses = partie.reponses || melangerReponses();
   const enCours = suivante(QUESTIONS), aide = message && message.ligne;
   const ligne = (cle, titre, contenu) => `<tr class="${aide === cle ? "indice" : ""}"><th scope="row">${titre}</th>${PRODUITS.map(p => `<td>${contenu(p)}</td>`).join("")}</tr>`;
   const cartes = QUESTIONS.map((q, i) => reussie(q)
     ? `<div class="reponse" data-cle="r-${q.id}"><h3>${dessin("oui")}${q.choix.find(([v]) => v === q.bonne)[1]}</h3><p>${q.bilan}</p></div>`
-    : q === enCours ? `<fieldset data-cle="${q.id}"><legend>${i + 1}. ${q.titre}</legend>${boutons(q)}</fieldset>`
+    : q === enCours ? `<fieldset data-cle="${q.id}"><legend>${i + 1}. ${q.titre}</legend>${boutons(melangee(q))}</fieldset>`
     : `<div class="verrou" data-cle="v-${q.id}">Question ${i + 1}</div>`).join("");
   return `${consigne("Lisez le tableau, puis répondez à la question.", "loupe", `${nbReussies(QUESTIONS)} sur 3`)}<div class="magasin">${vue("decor", false)}
     <section class="comparateur"><table><thead><tr><td></td>${PRODUITS.map(p => `<th scope="col"><span><img src="images/produit-${p.id}.png" alt="">${p.court}</span></th>`).join("")}</tr></thead>
-      <tbody>${ligne("ou", "Où est rangé le jeu", p => p.ou)}${LIGNES.map(([cle, titre]) => ligne(cle, titre, p => cle === "stockage" ? enOctets(p.etiquette[cle]) : `<span class="${p.etiquette[cle] === "Oui" ? "oui" : "non"}">${p.etiquette[cle]}</span>`)).join("")}</tbody></table>
+      <tbody>${ligne("ou", "Où est rangé le jeu", p => p.ou[0].toUpperCase() + p.ou.slice(1))}${LIGNES.map(([cle, titre]) => ligne(cle, titre, p => cle === "stockage" ? enOctets(p.etiquette[cle]) : `<span class="${p.etiquette[cle] === "Oui" ? "oui" : "non"}">${p.etiquette[cle]}</span>`)).join("")}</tbody></table>
       <div class="questions">${cartes}</div></section></div>`;
 }

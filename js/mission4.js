@@ -12,7 +12,7 @@ const MOTS = [
 const ORDRE_MOTS = ["disque", "principes", "interne", "stocker", "cartouche", "fonction", "telecharge"];
 // [mot] marque une place à remplir.
 const BILAN = [
-  ["", "Toutes les consoles du rayon doivent [stocker]. C’est leur [fonction]."],
+  ["", "Toutes les consoles du rayon doivent [stocker]. C’est une [fonction]."],
   ["", "Il y a trois façons de le faire. Ce sont trois [principes] :"],
   ["cartouche", "une puce, dans une [cartouche] ;"],
   ["disque", "un laser, qui lit un [disque] ;"],
