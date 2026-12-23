@@ -33,15 +33,25 @@ def chaussure(s, x, y, z, t, tex):
     for i in range(4): s.quad(a[i], a[(i + 1) % 4], b[(i + 1) % 4], b[i], tex)
 
 
-def vendeur(s):
+FACE_CLIN = FACE.copy(); FACE_CLIN[13:18, 12:15] = FACE_CLIN[13:18, 17:20] = SKIN[13:18, 12:15]
+_fr(FACE_CLIN, 16, 17, 12, 15, '#1c2440'); _fr(FACE_CLIN, 16, 17, 17, 20, '#1c2440')
+
+
+def vendeur(s, pose="repos"):
+    """Le héros ne change jamais. Seules ses paupières ("clin") et son bras ("salut1", "salut2") bougent."""
     s.loft([(1.32, .17, .13, 0, 0), (1.22, .30, .17, 0, .01), (.98, .22, .17, 0, .03), (.74, .19, .14, 0, 0)], 6, SHIRT)
     s.loft([(.78, .20, .15, 0, 0), (.64, .21, .16, 0, 0)], 6, PANT)
-    s.membre((.29, 1.22, 0), (.45, .98, -.12), .095, .07, SHIRT); s.membre((.45, 1.0, -.12), (.44, .80, .10), .06, .05, SKIN, 5)
+    if pose.startswith("salut"):
+        d = .05 if pose == "salut1" else -.07
+        s.membre((-.29, 1.22, 0), (-.46, 1.34, .02), .095, .07, SHIRT); s.membre((-.45, 1.32, .02), (-.36 - d, 1.60, .06), .06, .05, SKIN)
+        s.membre((-.36 - d, 1.56, .06), (-.35 - d * 1.4, 1.76, .07), .07, .09, GLOVE)
+    else:
+        s.membre((-.29, 1.22, 0), (-.45, .98, .10), .095, .07, SHIRT); s.membre((-.45, 1.0, .10), (-.40, .86, .36), .06, .05, SKIN)
+        s.membre((-.40, .88, .34), (-.37, .86, .50), .09, .07, GLOVE)
+    s.membre((.29, 1.22, 0), (.45, .98, -.12), .095, .07, SHIRT); s.membre((.45, 1.0, -.12), (.44, .80, .10), .06, .05, SKIN)
     s.membre((.44, .82, .08), (.43, .70, .20), .09, .07, GLOVE)
-    s.membre((-.29, 1.22, 0), (-.45, .98, .10), .095, .07, SHIRT); s.membre((-.45, 1.0, .10), (-.40, .86, .36), .06, .05, SKIN)
-    s.membre((-.40, .88, .34), (-.37, .86, .50), .09, .07, GLOVE)
     s.loft([(1.42, .07, .07, 0, 0), (1.28, .08, .08, 0, 0)], 5, SKIN, amb=.78)
-    s.loft([(1.86, .13, .14, 0, -.01), (1.76, .21, .21, 0, 0), (1.60, .21, .22, 0, .01), (1.46, .17, .18, 0, .02), (1.38, .08, .10, 0, .05)], 8, FACE, amb=.78)
+    s.loft([(1.86, .13, .14, 0, -.01), (1.76, .21, .21, 0, 0), (1.60, .21, .22, 0, .01), (1.46, .17, .18, 0, .02), (1.38, .08, .10, 0, .05)], 8, FACE_CLIN if pose == "clin" else FACE, amb=.78)
     nez(s, SKIN)
     s.loft([(1.97, .10, .11, 0, -.03), (1.90, .20, .21, 0, -.01), (1.755, .235, .24, 0, 0)], 7, CAP)
     s.quad((-.19, 1.775, .15), (.19, 1.775, .15), (.13, 1.725, .46), (-.13, 1.725, .46), CAP)
@@ -54,21 +64,27 @@ CLIENTS = {
     "papi": dict(taille=.98, peau='#eebc98', cheveux='#b4b4c0', haut='#3f8a5a', bande='#e8e2d0', bas='#7a6248', pieds='#4a3020', coiffure="court", lunettes=True, moustache=True, large=1.18, graine=12),
     "enfant": dict(taille=.74, peau='#f2c49c', cheveux='#c8622a', haut='#f08a24', bande='#ffffff', bas='#3a6ea8', pieds='#d8402f', coiffure="bol", tete=1.28, graine=13),
     "maman": dict(taille=1.0, peau='#d89a6c', cheveux='#5a2c1c', haut='#d84a6a', bande='#d84a6a', bas='#30304c', pieds='#22223b', coiffure="long", graine=14),
+    "etudiant": dict(taille=1.03, peau='#e4ac80', cheveux='#22222c', haut='#2f9a9a', bande='#22223b', bas='#4a4a5c', pieds='#e8e2d0', coiffure="court", barbe=True, graine=15),
+    "fille": dict(taille=.70, peau='#7c4a2c', cheveux='#1c1418', haut='#f0c42c', bande='#d84a8a', bas='#8c4fc4', pieds='#ffffff', coiffure="couettes", tete=1.30, graine=16),
+    "mamie": dict(taille=.90, peau='#f0c8a8', cheveux='#d4d4dc', haut='#6a5ab4', bande='#c8b8f0', bas='#5a4a5c', pieds='#4a3020', coiffure="chignon", lunettes=True, large=1.12, graine=17),
 }
 
 
-def visage(peau, c, humeur, t):
+def visage(peau, c, humeur, clin):
     f = peau.copy()
     ch, noir, blanc = c['cheveux'], '#1c2440', '#ffffff'
+    if c.get('barbe'): _fr(f, 20, 32, 8, 24, ch); _fr(f, 22, 26, 12, 20, c['peau'])
     _fr(f, 0, 7, 0, 32, ch); _fr(f, 7, 21, 0, 8, ch); _fr(f, 7, 21, 24, 32, ch)
-    sourcil = '#70707e' if c.get('moustache') else ch
+    sourcil = '#70707e' if c['cheveux'] in ('#b4b4c0', '#d4d4dc') else ch
     for x, sens in ((11, 1), (18, -1)):
         if humeur == "content":                      # yeux plissés en arc
             _fr(f, 14, 15, x, x + 3, noir); _fr(f, 15, 17, x - 1, x, noir); _fr(f, 15, 17, x + 3, x + 4, noir)
             _fr(f, 10, 11, x - 1, x + 4, sourcil)
         else:
-            _fr(f, 13, 18, x, x + 3, blanc)
-            _fr(f, 14, 18, x + (0 if sens < 0 else 1), x + (2 if sens < 0 else 3), noir)
+            if clin: _fr(f, 16, 17, x, x + 3, noir)
+            else:
+                _fr(f, 13, 18, x, x + 3, blanc)
+                _fr(f, 14, 18, x + (0 if sens < 0 else 1), x + (2 if sens < 0 else 3), noir)
             if humeur == "fache":                    # sourcils en V
                 for i in range(5):
                     k = i if sens > 0 else 4 - i
@@ -93,7 +109,8 @@ def visage(peau, c, humeur, t):
     return f
 
 
-def client(s, nom, humeur="neutre"):
+def client(s, nom, humeur="neutre", clin=False, geste=False):
+    """geste : le pied levé s'il est fâché, les bras plus hauts s'il est content."""
     c, t = CLIENTS[nom], Textures(CLIENTS[nom]['graine'])
     peau, haut, bas = t.bruit(c['peau'], 5), t.bruit(c['haut'], 8), t.bruit(c['bas'], 7)
     pieds, chev = t.bruit(c['pieds'], 10), t.bruit(c['cheveux'], 16)
@@ -106,12 +123,13 @@ def client(s, nom, humeur="neutre"):
     s.loft([(1.32, .16, .13, 0, 0), (1.22, .28 * L, .17 * L, 0, .01), (.98, .22 * L, .18 * L, 0, .03), (.70, .21 * L, .16 * L, 0, 0)], 6, haut)
     s.loft([(.74, .20 * L, .15 * L, 0, 0), (.62, .21 * L, .16, 0, 0)], 6, bas)
     for x in (-.12, .12):
-        s.membre((x, .68, 0), (x * 1.1, .38, .04), .115, .09, bas); s.membre((x * 1.1, .40, .04), (x * 1.15, .10, 0), .09, .075, bas)
-        chaussure(s, x * 1.2, 0, 0, 0, pieds)
+        h = .09 if geste and humeur == "fache" and x > 0 else 0  # il tape du pied
+        s.membre((x, .68, 0), (x * 1.1, .38 + h, .04 + 2 * h), .115, .09, bas); s.membre((x * 1.1, .40 + h, .04 + 2 * h), (x * 1.15, .10 + h * .5, h), .09, .075, bas)
+        chaussure(s, x * 1.2, 0, h, h * 1.2, pieds)
     # Les bras changent avec l'humeur : levés, sur les hanches ou le long du corps.
     for g in (-1, 1):
         e = .27 * L * g
-        if humeur == "content": coude, main = (.50 * g * L, 1.30, .06), (.56 * g * L, 1.62, .12)
+        if humeur == "content": coude, main = (.50 * g * L, 1.30 - .08 * geste, .06), (.56 * g * L, 1.62 - .12 * geste, .12)
         elif humeur == "fache": coude, main = (.52 * g * L, .98, -.02), (.27 * g * L, .78, .14)
         else: coude, main = (.38 * g * L, .96, .02), (.35 * g * L, .72, .16)
         a, m = np.array(coude), np.array(main)
@@ -121,10 +139,14 @@ def client(s, nom, humeur="neutre"):
     T = c.get('tete', 1.)
     s.repere(np.array(o) + [0, 1.34 * k * c['taille'] * (1 - T), 0], ry, k * c['taille'] * T)
     s.loft([(1.44, .07, .07, 0, 0), (1.26, .08, .08, 0, 0)], 5, peau, amb=.78)
-    s.loft([(1.86, .13, .14, 0, -.01), (1.76, .21, .21, 0, 0), (1.60, .21, .22, 0, .01), (1.46, .17, .18, 0, .02), (1.38, .08, .10, 0, .05)], 8, visage(peau, c, humeur, t), amb=.78)
+    s.loft([(1.86, .13, .14, 0, -.01), (1.76, .21, .21, 0, 0), (1.60, .21, .22, 0, .01), (1.46, .17, .18, 0, .02), (1.38, .08, .10, 0, .05)], 8, visage(peau, c, humeur, clin), amb=.78)
     nez(s, peau)
     coif = c['coiffure']
-    if coif == "court":
+    if coif in ("couettes", "chignon"):
+        s.loft([(1.95, .11, .12, 0, -.03), (1.87, .22, .22, 0, -.02), (1.74, .24, .20, 0, -.05)], 8, chev)
+        boules = ((.32, 1.80, -.04, .15), (-.32, 1.80, -.04, .15)) if coif == "couettes" else ((0, 2.0, -.06, .13),)
+        for x, y, z, r in boules: s.loft([(y + r, r * .4, r * .4, x, z), (y + r * .4, r, r, x, z), (y - r * .4, r, r, x, z), (y - r, r * .4, r * .4, x, z)], 6, chev)
+    elif coif == "court":
         s.loft([(1.92, .12, .13, 0, -.03), (1.84, .21, .21, 0, -.03), (1.70, .225, .20, 0, -.06)], 8, chev)
     elif coif == "bol":
         s.loft([(1.95, .11, .12, 0, -.01), (1.87, .22, .23, 0, 0), (1.745, .25, .25, 0, 0)], 8, chev)

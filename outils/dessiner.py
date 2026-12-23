@@ -1,7 +1,9 @@
 """Dessine toutes les images du magasin. Usage : python3 outils/dessiner.py (Python 3, numpy et Pillow)."""
+import json
 import math
 import pathlib
 import numpy as np
+from PIL import Image
 from moteur import Camera, Scene, Textures, hexa
 from personnages import CLIENTS, client, vendeur
 
@@ -59,15 +61,15 @@ def decor():
             z = -2.2 - j; s.quad((i, 0, z - 1), (i + 1, 0, z - 1), (i + 1, 0, z), (i, 0, z), sol, lit=False)
     # Le rayon : trois cases pour les produits, puis une rangée de boîtes de jeux.
     z = 5.7; f, d = -z, -z - .55
-    x = [X(p, z) for p in (6, 73, 140, 207)]; h = [Y(p, z) for p in (8, 78, 96, 126)]
-    s.quad((x[0], h[0], d), (x[3], h[0], d), (x[3], 0, d), (x[0], 0, d), fond_niche, lit=False)
+    x = [X(p, z) for p in (6, 47, 88, 129, 170, 211)]; h = [Y(p, z) for p in (8, 78, 96, 126)]
+    s.quad((x[0], h[0], d), (x[5], h[0], d), (x[5], 0, d), (x[0], 0, d), fond_niche, lit=False)
     e = .07
     for q in x: s.boite(q - e / 2, q + e / 2, 0, h[0], d, f, bois)
-    s.boite(x[0] - .1, x[3] + .1, h[0] - .02, h[0] + .12, d, f + .05, bois_f)
-    s.boite(x[0], x[3], h[2], h[1], d, f, cadre); s.boite(x[0], x[3], h[3] - .06, h[3], d, f, bois)
+    s.boite(x[0] - .1, x[5] + .1, h[0] - .02, h[0] + .12, d, f + .05, bois_f)
+    s.boite(x[0], x[5], h[2], h[1], d, f, cadre); s.boite(x[0], x[5], h[3] - .06, h[3], d, f, bois)
     couleurs = ['#d8402f', '#2f76b5', '#ffd23f', '#2f8a4b', '#8c4fc4', '#f08a24', '#e8e2d0', '#3cb4b4']
     q, i = x[0] + .06, 0
-    while q < x[3] - .15:
+    while q < x[5] - .15:
         l = r.uniform(.09, .15); bo = t.bruit(couleurs[int(r.integers(8))], 8); bo[5:9] = hexa('#f4f0e4'); bo[26:28] = hexa('#22223b')
         if not any(abs(q + l / 2 - p) < .13 for p in x): s.boite(q, q + l - .012, h[3], h[3] + r.uniform(.36, .43), d + .1, f - .08, bo, amb=.6)
         q += l
@@ -97,82 +99,124 @@ def comptoir():
     enregistrer(s.rendre(), "comptoir")
 
 
+BANDES = {}
+
+
+def bande(nom, poses, dessiner, px, z):
+    """Range les poses d'un personnage côte à côte dans une seule image, recadrée au plus juste."""
+    images = []
+    for souffle, options in poses:
+        s = Scene(CAM); s.souffle = souffle * 1.3 * z / 300  # un peu plus d'un pixel
+        s.repere((X(px, z), 0, -z)); dessiner(s, options); images.append(s.rendre())
+    boites = [i.getbbox() for i in images]
+    x0, y0, x1, y1 = (f(b[k] for b in boites) for k, f in enumerate((min, min, max, max)))
+    tout = Image.new("RGBA", ((x1 - x0) * len(images), y1 - y0))
+    for k, i in enumerate(images): tout.paste(i.crop((x0, y0, x1, y1)), (k * (x1 - x0), 0))
+    enregistrer(tout, nom)
+    BANDES[nom] = [x0, y0, x1 - x0, y1 - y0, len(images)]
+
+
+# Repos : normal, inspire, yeux fermés. Fâché : normal, inspire, pied levé, yeux fermés. Content : bras hauts, bras bas.
+REPOS = [(0, {}), (1, {}), (0, dict(clin=True))]
+POSES = {"neutre": REPOS, "fache": [(0, {}), (1, {}), (0, dict(geste=True)), (0, dict(clin=True))], "content": [(1, {}), (0, dict(geste=True))]}
+
+
 def personnages():
-    s = Scene(CAM); s.repere((X(238, 4.9), 0, -4.9), .42); vendeur(s); enregistrer(s.rendre(), "vendeur")
+    def hero(s, o): s.repere(s.o, .42); vendeur(s, **o)
+    bande("vendeur", [(0, {}), (1, {}), (0, dict(pose="clin")), (0, dict(pose="salut1")), (0, dict(pose="salut2"))], hero, 238, 4.9)
     ombre = Textures(1).bruit('#1c1c34', 0)
     yy, xx = np.mgrid[0:32, 0:32]
-    for nom in CLIENTS:
+    rond = ((xx - 15.5) ** 2 + (yy - 15.5) ** 2 < 220) & ((xx + yy) % 2 == 0)  # un pixel sur deux, comme à l'époque
+    for nom, c in CLIENTS.items():
+        k = c['taille'] * .42
         for i, (px, z) in enumerate(PLACES):
-            for humeur in ("neutre", "content", "fache") if i == 0 else ("neutre",):
-                s = Scene(CAM); s.repere((X(px, z), 0, -z), -.30 if i == 0 else -.45)
-                k = CLIENTS[nom]['taille'] * .42
-                # Ombre au sol, un pixel sur deux comme sur les consoles de l'époque
-                s.quad((-k, .01, -k), (k, .01, -k), (k, .01, k), (-k, .01, k), ombre, al=((xx - 15.5) ** 2 + (yy - 15.5) ** 2 < 220) & ((xx + yy) % 2 == 0), lit=False)
-                client(s, nom, humeur)
-                enregistrer(s.rendre(), f"client-{nom}-{i}" + ("" if i else f"-{humeur}"))
+            for humeur in POSES if i == 0 else ("neutre",):
+                def dessiner(s, o):
+                    s.repere(s.o, -.45 if i else -.30)
+                    s.quad((-k, .01, -k), (k, .01, -k), (k, .01, k), (-k, .01, k), ombre, al=rond, lit=False)
+                    client(s, nom, humeur, **o)
+                bande(f"client-{nom}-{i}" + ("" if i else f"-{humeur}"), POSES[humeur], dessiner, px, z)
+    lignes = ",\n".join(f"  {json.dumps(n)}: {json.dumps(b)}" for n, b in BANDES.items())
+    (SORTIE.parent / "js" / "bandes.js").write_text("/* Fichier écrit par outils/dessiner.py : place de chaque personnage dans le décor.\n   nom: [gauche, haut, largeur, hauteur, nombre de poses], en pixels du décor (480 x 186). */\nconst BANDES = {\n" + lignes + ",\n};\n", encoding="utf-8")
 
 
-def produits(cam, suffixe=""):
-    """Chaque produit : la console et la façon dont le jeu y entre."""
+def produits():
+    """Chaque produit : la console, et devant elle le jeu en cartouche, en disque ou téléchargé."""
+    cam = Camera(40, 66, 190., 20, 33, .62)
     t = Textures(21)
-    blanc, noir, gris = t.bruit('#f0f0f4', 4), t.bruit('#2a2a38', 4), t.bruit('#4a4a5c', 5)
+    blanc, noir, gris, metal = t.bruit('#f0f0f4', 4), t.bruit('#2a2a38', 4), t.bruit('#4a4a5c', 5), t.bruit('#c4c4cc', 5)
     yy, xx = np.mgrid[0:32, 0:32]
-
-    # Switch et sa cartouche
-    s = Scene(cam); s.repere((-.06, .30, -3.2), .22, .92)
+    r2, ang = (xx - 15.5) ** 2 + (yy - 15.5) ** 2, np.arctan2(yy - 15.5, xx - 15.5)
     ecran = noir.copy()
     for y in range(3, 29): ecran[y, 2:30] = hexa('#4a7ac8') * (1 - y / 40) + hexa('#f2cf9c') * (y / 40)
     ecran[(yy > 10 + abs(xx - 11)) & (yy < 25) & (xx > 1) & (xx < 30)] = hexa('#8c7a98'); ecran[(yy > 14 + abs(xx - 22)) & (yy < 25) & (xx < 30)] = hexa('#6e5e80')
     ecran[23:29, 2:30] = hexa('#5a9a40')
-    s.boite(-.30, .30, .18, .60, -.04, .04, noir, face=ecran, amb=.85)
-    for x0, x1, c in ((-.45, -.30, '#22b4dc'), (.30, .45, '#f04a3c')):
-        m = t.bruit(c, 5); s.boite(x0, x1, .20, .58, -.05, .05, m, amb=.8); s.boite(x0 + .02, x1 - .02, .16, .62, -.045, .045, m, amb=.8)
-        xc = (x0 + x1) / 2
-        for y in ((.49,) if x0 < 0 else (.33,)): s.loft([(y + .04, .02, .02, xc, .07), (y + .02, .045, .035, xc, .07), (y - .02, .045, .035, xc, .07), (y - .04, .02, .02, xc, .07)], 6, noir)
-        yb = .33 if x0 < 0 else .49
-        for dx, dy in ((0, .045), (0, -.045), (.04, 0), (-.04, 0)): s.boite(xc + dx - .014, xc + dx + .014, yb + dy - .014, yb + dy + .014, .05, .062, noir)
-    s.repere((.27, .30, -2.75), -.2)
-    cart = t.bruit('#3a3a48', 5); cart[3:20, 4:28] = hexa('#ffd23f'); cart[6:12, 8:24] = hexa('#d8402f'); cart[25:32, 5:27:4] = hexa('#e8c23a')
-    s.boite(-.085, .085, 0, .24, -.02, .02, cart, amb=.85)
-    enregistrer(s.rendre(), "produit-cartouche" + suffixe)
 
-    # PlayStation 5, debout, avec ou sans lecteur
-    for avec in (True, False):
-        s = Scene(cam); s.repere((-.14, .13, -3.2), -.50)
-        s.boite(-.16, .16, 0, .035, -.16, .22, gris)
-        profil = [(.03, .115), (.25, .12), (.55, .125), (.80, .135), (.95, .165), (1.03, .20)]
-        s.boite(-.085, .085, .035, .95, -.24, .24, noir, amb=.7)
-        bleue = t.bruit('#5aa8f0', 5)
-        for g in (-1, 1): s.quad((g * .087 - .008, .93, .245), (g * .087 + .008, .93, .245), (g * .087 + .008, .5, .245), (g * .087 - .008, .5, .245), bleue, lit=False)
-        for g in (-1, 1):
-            bosse = lambda y: .075 * min(1, max(0, (.62 - y) / .12)) if avec and g > 0 else 0
-            pr = [(y, g * (x + bosse(y))) for y, x in (profil if not (avec and g > 0) else [(.03, .115), (.25, .12), (.50, .125), (.62, .128), (.80, .135), (.95, .165), (1.03, .20)])]
-            for (ya, xa), (yb, xb) in zip(pr, pr[1:]):
-                i = g * .03
-                s.quad((xb, yb, -.27), (xb, yb, .29), (xa, ya, .29), (xa, ya, -.27), blanc, amb=.85)
-                s.quad((xb - i, yb, .29), (xb, yb, .29), (xa, ya, .29), (xa - i, ya, .29), blanc, amb=.85)
-            if avec and g > 0:
-                s.boite(.085, .17, .04, .56, -.2, .265, blanc, amb=.8)
-                s.quad((.120, .47, .27), (.140, .47, .27), (.140, .13, .27), (.120, .13, .27), noir, lit=False)
-        if avec:
-            s.repere((.21, .30, -2.75), -.25)
-            r2 = (xx - 15.5) ** 2 + (yy - 15.5) ** 2; ang = np.arctan2(yy - 15.5, xx - 15.5)
-            d = np.zeros((32, 32, 3)); d[:] = hexa('#b8bccc')
-            for q, c in ((-2.4, '#f4f4fa'), (.75, '#f4f4fa'), (-1.6, '#9ad0f0'), (1.5, '#e4a8d8'), (-.9, '#f4e49c')): d[abs(ang - q) < .32] = hexa(c)
-            d[r2 < 40] = hexa('#7c8098'); d[r2 > 225] = hexa('#7c8098')
-            s.quad((-.17, .34, -.05), (.17, .34, -.05), (.17, 0, .03), (-.17, 0, .03), d, al=(r2 < 256) & (r2 > 9), lit=False)
-        else:
-            s.repere((.20, .30, -2.75), -.25)
-            v, w = t.bruit('#2fa85a', 6), t.bruit('#1f7a3d', 6)
-            s.boite(-.05, .05, .20, .38, -.03, .03, v, amb=.8)
-            for z, m in ((.03, v), (-.03, w)): s.tri(((-.13, .20, z), (.13, .20, z), (0, .07, z)), ((0, 0), (1, 0), (.5, 1)), m, amb=.8)
-            s.quad((-.13, .20, .03), (0, .07, .03), (0, .07, -.03), (-.13, .20, -.03), w); s.quad((.13, .20, .03), (0, .07, .03), (0, .07, -.03), (.13, .20, -.03), w)
-            s.boite(-.15, .15, 0, .04, -.03, .03, v, amb=.8)
-            for g in (-.15, .11): s.boite(g, g + .04, 0, .10, -.03, .03, v, amb=.8)
-        enregistrer(s.rendre(), ("produit-disque" if avec else "produit-telecharge") + suffixe)
+    def cartouche(s, x, l, h, fond):
+        s.repere((x, .145, -2.9), -.2)
+        c = t.bruit(fond, 5); c[3:20, 4:28] = hexa('#ffd23f'); c[6:12, 8:24] = hexa('#d8402f'); c[25:32, 5:27:4] = hexa('#e8c23a')
+        s.boite(-l, l, 0, h, -.02, .02, c, amb=.85)
+
+    def disque(s, x):
+        s.repere((x, .145, -2.9), -.25)
+        d = np.zeros((32, 32, 3)); d[:] = hexa('#b8bccc')
+        for q, c in ((-2.4, '#f4f4fa'), (.75, '#f4f4fa'), (-1.6, '#9ad0f0'), (1.5, '#e4a8d8'), (-.9, '#f4e49c')): d[abs(ang - q) < .32] = hexa(c)
+        d[r2 < 40] = hexa('#7c8098'); d[r2 > 225] = hexa('#7c8098')
+        s.quad((-.16, .32, -.05), (.16, .32, -.05), (.16, 0, .03), (-.16, 0, .03), d, al=(r2 < 256) & (r2 > 9), lit=False)
+
+    def fleche(s, x):
+        s.repere((x, .145, -2.9), -.25, .95)
+        v, w = t.bruit('#2fa85a', 6), t.bruit('#1f7a3d', 6)
+        s.boite(-.05, .05, .20, .38, -.03, .03, v, amb=.8)
+        for z, m in ((.03, v), (-.03, w)): s.tri(((-.13, .20, z), (.13, .20, z), (0, .07, z)), ((0, 0), (1, 0), (.5, 1)), m, amb=.8)
+        for g in (-1, 1): s.quad((g * .13, .20, .03), (0, .07, .03), (0, .07, -.03), (g * .13, .20, -.03), w)
+        s.boite(-.15, .15, 0, .04, -.03, .03, v, amb=.8)
+        for g in (-.15, .11): s.boite(g, g + .04, 0, .10, -.03, .03, v, amb=.8)
+
+    def portable(s, couleurs, y, k, manettes):
+        s.repere((0, y, -3.2), .15, k)
+        s.boite(-.30, .30, .18, .60, -.04, .04, noir, face=ecran, amb=.85)
+        for g, c in zip((-1, 1), couleurs):
+            m = t.bruit(c, 5); x0, x1 = sorted((g * .30, g * .46)); xc = (x0 + x1) / 2
+            s.boite(x0, x1, .20, .58, -.05, .05, m, amb=.8); s.boite(x0 + .02, x1 - .02, .15, .63, -.045, .045, m, amb=.8)
+            stick, croix = (.49, .33) if g < 0 or manettes else (.33, .49)
+            s.loft([(stick + .045, .02, .02, xc, .07), (stick + .02, .05, .035, xc, .07), (stick - .02, .05, .035, xc, .07), (stick - .045, .02, .02, xc, .07)], 6, gris if manettes else noir)
+            if manettes: s.boite(xc - .05, xc + .05, .27, .38, .05, .062, gris, amb=.8)
+            else:
+                for dx, dy in ((0, .045), (0, -.045), (.04, 0), (-.04, 0)): s.boite(xc + dx - .016, xc + dx + .016, croix + dy - .016, croix + dy + .016, .05, .062, noir)
+
+    s = Scene(cam)                                   # Super Nintendo (modèle européen, gris)
+    s.repere((0, .58, -3.4), .12, .98)
+    s.boite(-.30, .30, 0, .14, -.24, .24, metal, amb=.8); s.boite(-.27, .27, .14, .17, -.22, .10, gris, dessus=metal, amb=.8)
+    s.boite(-.15, .15, .17, .19, -.16, -.02, noir); c = t.bruit('#8c8c98', 5); c[4:24, 5:27] = hexa('#ffd23f'); c[8:15, 8:24] = hexa('#d8402f')
+    s.boite(-.14, .14, .17, .36, -.13, -.06, c, amb=.85)
+    for x in (-.17, .09): s.boite(x, x + .09, .035, .085, .24, .25, noir)
+    for x, c in ((-.24, '#8c4fc4'), (.19, '#8c4fc4')): s.boite(x, x + .06, .17, .19, .0, .07, t.bruit(c, 4), amb=.9)
+    cartouche(s, 0, .15, .22, '#8c8c98'); enregistrer(s.rendre(), "produit-supernintendo")
+
+    s = Scene(cam); portable(s, ('#22b4dc', '#f04a3c'), .47, .66, False); cartouche(s, 0, .085, .24, '#3a3a48'); enregistrer(s.rendre(), "produit-switch")
+    s = Scene(cam); portable(s, ('#2e2e3c', '#2e2e3c'), .47, .68, True); fleche(s, 0); enregistrer(s.rendre(), "produit-steamdeck")
+
+    s = Scene(cam); s.repere((-.10, .14, -3.2), -.42)  # Xbox Series X, debout
+    grille = noir.copy(); grille[(xx % 4 < 2) & (yy % 4 < 2) & (r2 < 190)] = hexa('#3cb45a')
+    s.boite(-.17, .17, 0, .76, -.17, .17, t.bruit('#4a4a56', 4), dessus=grille, amb=.85)
+    s.quad((-.17, .76, .175), (.17, .76, .175), (.17, .725, .175), (-.17, .725, .175), t.bruit('#3cb45a', 8), lit=False)
+    s.quad((-.115, .50, .175), (-.09, .50, .175), (-.09, .14, .175), (-.115, .14, .175), t.bruit('#0c0c14', 0), lit=False)
+    s.quad((-.12, .69, .175), (-.085, .69, .175), (-.08, .65, .175), (-.125, .65, .175), blanc, lit=False)
+    disque(s, .13); enregistrer(s.rendre(), "produit-xbox")
+
+    s = Scene(cam); s.repere((-.12, .14, -3.2), -.50, .80)  # PlayStation 5 sans lecteur, debout
+    s.boite(-.16, .16, 0, .035, -.16, .22, gris); s.boite(-.085, .085, .035, .95, -.24, .24, noir, amb=.7)
+    bleue = t.bruit('#5aa8f0', 5)
+    profil = [(.03, .115), (.25, .12), (.55, .125), (.80, .135), (.95, .165), (1.03, .20)]
+    for g in (-1, 1):
+        s.quad((g * .087 - .012, .93, .245), (g * .087 + .012, .93, .245), (g * .087 + .012, .5, .245), (g * .087 - .012, .5, .245), bleue, lit=False)
+        for (ya, xa), (yb, xb) in zip(profil, profil[1:]):
+            xa, xb, i = g * xa, g * xb, g * .03
+            s.quad((xb, yb, -.27), (xb, yb, .29), (xa, ya, .29), (xa, ya, -.27), blanc, amb=.85)
+            s.quad((xb - i, yb, .29), (xb, yb, .29), (xa, ya, .29), (xa - i, ya, .29), blanc, amb=.85)
+    fleche(s, .15); enregistrer(s.rendre(), "produit-ps5")
 
 
 if __name__ == "__main__":
-    decor(); comptoir(); personnages()
-    produits(Camera(62, 66, 190., 31, 33, .62))                      # en rayon
-    produits(Camera(42, 44, 125., 21, 22, .62), "-comptoir")         # posé sur le comptoir
+    decor(); comptoir(); personnages(); produits()

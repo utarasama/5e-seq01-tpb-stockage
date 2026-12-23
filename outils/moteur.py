@@ -18,6 +18,7 @@ class Scene:
     """Une liste de triangles, placés dans un repère local (échelle, rotation, origine)."""
     def __init__(self, cam):
         self.cam, self.tris = cam, []
+        self.souffle = 0.  # inspiration : le buste gonfle et tout ce qui est au-dessus monte
         self.repere()
 
     def repere(self, o=(0, 0, 0), ry=0., k=1.):
@@ -25,6 +26,9 @@ class Scene:
 
     def w(self, p):
         x, y, z = p
+        if self.souffle:
+            g = 1 + 1.6 * self.souffle * max(0, 1 - abs(y - 1.1) / .3)
+            x, z = x * g, z * g; y += self.souffle / self.k * min(1, max(0, (y - .75) / .35))
         c, s = math.cos(self.ry), math.sin(self.ry)
         return np.array([x * c + z * s, y, -x * s + z * c]) * self.k + self.o
 
