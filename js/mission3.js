@@ -34,15 +34,22 @@ function perdreCoeur(parole, garder = false) {
   Object.assign(partie, { humeur: "fache", parole, perte: true, arrive: false });
   if (!garder) Object.assign(partie, { produit: null, prouvees: [] });
   afficher();
-  if (partie.coeurs === 0) plusTard(3000, popupPlusDeCoeurs);
+  // Le client dit ce qui ne va pas, puis sa bulle revient à sa demande de départ.
+  if (partie.coeurs === 0) plusTard(3000, popupPlusDeCoeurs); else plusTard(3000, redemander);
+}
+// Un clic sur la bulle fait revenir la demande tout de suite.
+function redemander() {
+  if (occupe() || !partie.parole) return;
+  partie.parole = "";
+  afficher();
 }
 function servir() {
   Object.assign(partie, { humeur: "content", parole: clientServi().merci, perte: false });
   afficher();
-  plusTard(2400, () => {
+  plusTard(1300, () => {
     partie.part = true; // le client s'en va avec sa console
     afficher();
-    plusTard(900, () => {
+    plusTard(500, () => {
       if (partie.rang === CLIENTS.length - 1) { popupFin(); return; }
       partie = { ...neuve(), rang: partie.rang + 1, coeurs: partie.coeurs, arrive: true };
       afficher();
@@ -93,9 +100,9 @@ function mission3() {
   return `${consigne()}<div class="magasin">
     <div class="vue" aria-hidden="true"><div class="calques">${calque("decor")}${suivants.reverse().join("")}${personnage("vendeur", { cle: "vendeur", classe: partie.humeur === "content" ? "salut" : "neutre", rythme: 0 })}${calque("comptoir")}${premier}
       ${partie.produit ? `<img data-cle="pose-${partie.produit}" class="pose ${partie.part ? "part" : ""}" src="images/produit-${partie.produit}.png" alt="">` : ""}</div></div>
-    <p class="bulle ${partie.humeur}" role="status" ${partie.part ? "hidden" : ""}>${partie.parole || clientServi().demande}</p>
+    <button class="bulle ${partie.parole ? partie.humeur : ""}" data-bulle aria-live="polite" ${partie.parole && !occupe() ? "" : "disabled"} ${partie.part ? "hidden" : ""}>${partie.parole || clientServi().demande}</button>
     <div class="rayon">${PRODUITS.map(p => `<button data-proposer="${p.id}" aria-pressed="${partie.produit === p.id}">
       <img src="images/produit-${p.id}.png" alt="" draggable="false"><span class="nom"><span>${p.court}</span></span></button>`).join("")}</div>
-    ${etiquette()}${partie.perte ? `<div class="alerte" data-cle="alerte-${partie.coeurs}"></div>` : ""}</div>`;
+    ${etiquette()}</div>`;
 }
 function afficher() { mettreAJour($("scene"), mission3()); }

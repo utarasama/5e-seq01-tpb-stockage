@@ -31,18 +31,16 @@ main { padding: 0 4px; }
 /* Les clients avancent et s'en vont par petits sauts, comme sur les consoles de l'époque. */
 .avance { --d: 66; }
 .a1 { --d: 42; } .a2 { --d: 26; } .a3 { --d: 58; }
-.pair { animation: avance1 .8s steps(8); }
-.impair { animation: avance2 .8s steps(8); }
+.pair { animation: avance1 .5s steps(6); }
+.impair { animation: avance2 .5s steps(6); }
 @keyframes avance1 { from { transform: translateX(calc(var(--d) * var(--p))); } }
 @keyframes avance2 { from { transform: translateX(calc(var(--d) * var(--p))); } }
-.part { animation: part .9s steps(10) forwards; }
+.part { animation: part .5s steps(7) forwards; }
 @keyframes part { to { transform: translateX(calc(216 * var(--p))); } }
 
-/* Le bord du cadre rougit une demi-seconde quand on perd un cœur. */
-.alerte { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 .8rem var(--rouge), inset 0 0 5rem 1rem var(--rouge); animation: alerte .6s; }
-@keyframes alerte { 0%, 60% { opacity: 1; } }
-
 /* La bulle du client */
+.bulle:disabled { color: inherit; cursor: default; }
+.bulle[hidden] { display: none; }
 .bulle { position: absolute; left: calc(246 * var(--p)); right: calc(6 * var(--p)); bottom: calc(142 * var(--p)); background: #fff; border: 4px solid var(--encre); border-radius: 1rem; padding: .7rem 1.2rem; font-weight: 700; font-size: 1.6rem; line-height: 1.35; text-align: center; text-wrap: balance; }
 .bulle::before, .bulle::after { content: ""; position: absolute; left: calc(76 * var(--p)); top: 100%; border: solid transparent; border-width: 1.5rem 1rem 0; border-top-color: var(--encre); }
 .bulle::after { border-top-color: #fff; border-width: 1.1rem .7rem 0; margin-left: .3rem; }

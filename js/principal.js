@@ -6,6 +6,7 @@ document.addEventListener("click", e => {
   const d = b.dataset;
   if ("fermer" in d) fermerPopup();
   else if ("aide" in d) popupConsigne();
+  else if ("bulle" in d) redemander();
   else if (d.proposer) proposer(d.proposer);
   else if (d.prouver) prouver(d.prouver);
 });
