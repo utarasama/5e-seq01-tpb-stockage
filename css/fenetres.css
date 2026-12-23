@@ -13,4 +13,4 @@ dialog h2 { font-size: 1.75rem; line-height: 1.3; margin-top: .4rem; }
 .grands-coeurs { display: flex; justify-content: center; margin: .6rem 0; }
 .grands-coeurs .coeurs { padding: .7rem 1rem; gap: .8rem; }
 .grands-coeurs svg { width: 4rem; }
-.grands-coeurs .perdu { animation: none; }
+.grands-coeurs .moitie { display: none; }

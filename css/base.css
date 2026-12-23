@@ -10,7 +10,7 @@
 /* Tout est en rem : l'écran entier s'agrandit avec la fenêtre du navigateur. */
 html { height: 100%; font-size: clamp(11px, min(1.17vw, 2.38vh), 34px); }
 body {
-  margin: 0; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+  margin: 0; overflow-x: clip; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
   font: 1rem/1.5 Lexend, Verdana, sans-serif; color: var(--encre);
   background: linear-gradient(#4a5a9c, #c79ab0 65%, #f2cf9c) fixed;
 }
@@ -36,13 +36,22 @@ header { width: 84rem; display: flex; align-items: stretch; background: #fff; bo
 .aide:hover { background: #ffe48a; }
 
 /* Consigne et cœurs */
-.consigne { background: var(--jaune); border: 4px solid var(--encre); border-bottom: 0; border-radius: .7rem .7rem 0 0; padding: .3rem .9rem; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: .7rem; min-height: 3.3rem; transition: background-color .25s; }
+.consigne { position: relative; z-index: 2; background: var(--jaune); border: 4px solid var(--encre); border-bottom: 0; border-radius: .7rem .7rem 0 0; padding: .3rem .9rem; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: .7rem; min-height: 3.3rem; transition: background-color .25s; }
 .consigne > svg { width: 1.7rem; max-height: 2rem; flex: none; }
 .consigne > span:not(.coeurs) { flex: 1; line-height: 1.3; }
 .consigne.erreur { background: #fbdcd6; }
 .consigne.juste { background: #9fe0b0; }
 .compteur { flex: none; }
 .coeurs { flex: none; display: flex; gap: .35rem; background: #fff; border: 3px solid var(--encre); border-radius: .4rem; padding: .3rem .5rem; }
-.coeurs svg { width: 1.6rem; }
-.perdu { animation: clignote 1.2s steps(1); }
-@keyframes clignote { 0%, 40%, 80% { opacity: 1; } 20%, 60% { opacity: .1; } }
+.coeurs svg { width: 2rem; }
+.coeur { position: relative; }
+/* Un cœur perdu : il grossit, se brise en deux, et un grand « −1 » apparaît à côté. */
+.moitie { position: absolute; inset: 0; z-index: 3; clip-path: polygon(0 0, 50% 0, 38% 35%, 60% 60%, 50% 100%, 0 100%); animation: brise 1.3s forwards; }
+.droite { --sens: 1; clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%, 60% 60%, 38% 35%); }
+@keyframes brise {
+  0% { transform: none; } 18%, 30% { transform: scale(1.7); }
+  45% { transform: translateX(calc(var(--sens, -1) * .6rem)) scale(1.7) rotate(calc(var(--sens, -1) * 12deg)); opacity: 1; }
+  100% { transform: translate(calc(var(--sens, -1) * 1.8rem), 4.5rem) scale(1.5) rotate(calc(var(--sens, -1) * 70deg)); opacity: 0; }
+}
+.moins { flex: none; font: 2.5rem/1 "Press Start 2P", monospace; color: #fff; background: var(--rouge); border-radius: .5rem; padding: .35rem .3rem .15rem .6rem; animation: moins .45s steps(5); }
+@keyframes moins { 0% { transform: scale(2.4); } 60% { transform: scale(.9); } }

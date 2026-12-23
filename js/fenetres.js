@@ -18,7 +18,7 @@ function fermerPopup() {
 const valider = texte => `<button class="action" data-fermer autofocus>${texte}</button>`;
 
 const ETAPES = [["client", "Lisez la demande du client."], ["rayon", "Cliquez sur une console du rayon pour la lui proposer."],
-  ["fiche", "Prouvez votre choix : cliquez sur la bonne ligne de l’étiquette."], ["coeur", "Un client fâché coûte un cœur. Changer de console avant de prouver ne coûte rien."]];
+  ["fiche", "Prouvez votre choix : cliquez sur la ligne de l’étiquette qui répond au client. Parfois, il en faut 2."], ["coeur", "Un client fâché coûte un cœur. Changer de console avant de prouver ne coûte rien."]];
 function popupConsigne() {
   popup(`<p class="niveau">Mission 3 sur 4 : ouvrir le magasin</p><h2>Donnez à chaque client la console qu’il lui faut.</h2>
     <ol class="etapes">${ETAPES.map(([p, t]) => `<li>${picto(p, "dessin")}<span>${t}</span></li>`).join("")}</ol>${valider("J’ai compris")}`);

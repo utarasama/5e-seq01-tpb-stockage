@@ -14,5 +14,7 @@ $("popup").addEventListener("cancel", e => { e.preventDefault(); fermerPopup(); 
 $("picto-mission").innerHTML = dessin("caisse");
 $("missions").innerHTML = MISSIONS.map((m, i) => `<li class="${i < 2 ? "faite" : ""}" ${i === 2 ? 'aria-current="step"' : ""}>${i < 2 ? dessin("oui") : ""}${i + 1}. ${m}</li>`).join("");
 // Les images des humeurs sont chargées d'avance : le client réagit sans clignoter.
-for (const c of CLIENTS) for (const h of ["content", "fache"]) new Image().src = `images/client-${c.tete}-0-${h}.png`;
+const chargees = [];
+function charger(nom) { const i = new Image(); i.src = `images/${nom}.png`; i.decode().catch(() => {}); chargees.push(i); }
+for (const c of CLIENTS) for (const h of ["neutre", "content", "fache"]) charger(`client-${c.tete}-0-${h}`);
 nouvellePartie();

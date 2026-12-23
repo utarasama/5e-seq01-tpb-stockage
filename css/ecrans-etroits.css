@@ -11,19 +11,17 @@
   .consigne > span:not(.coeurs) { flex: 1 0 75%; }
   .compteur { flex: 1 0 auto; }
   .magasin { height: auto; display: flex; flex-direction: column; gap: .7rem; background: #2f5a94; border-radius: 0; padding-bottom: .7rem; }
-  .vue { position: relative; inset: auto; order: 2; height: 78vw; overflow: hidden; }
-  .calques { width: 208%; left: -85%; right: auto; }
-  .calques .calque { height: auto; inset: 0 auto auto 0; }
-  .pose { left: 53.9%; top: 42.5%; width: 8.75%; }
+  .vue { position: relative; inset: auto; order: 2; height: 78vw; overflow: hidden; --p: calc((100vw - 8px) * 2.08 / 480); }
+  .calques { inset: 0 auto auto calc(-196 * var(--p)); width: calc(480 * var(--p)); height: calc(186 * var(--p)); }
   .bulle { position: relative; inset: auto; order: 1; margin: .7rem .7rem .5rem; font-size: 1.2rem; }
   .bulle::before, .bulle::after { left: 50%; z-index: 1; }
-  .rayon { position: static; order: 3; width: auto; height: auto; margin: 0 .5rem; gap: .5rem; }
+  .rayon { position: static; order: 3; width: auto; height: auto; margin: 0 .5rem; gap: .5rem; grid-template-columns: repeat(3, 1fr); }
   .rayon button { background: #3a4a7c; }
   .rayon img { position: static; width: 100%; margin: 0; }
-  .rayon .nom { position: static; height: auto; font-size: .85rem; padding: .2rem 0; }
+  .rayon .nom { position: static; height: 2.7rem; font-size: .9rem; padding: .2rem 0; }
   .etiquette { position: static; order: 4; width: auto; height: auto; margin: 0 .5rem; }
-  .etiquette small { display: block; margin: 0; }
-  .lignes { grid-template-columns: 1fr 1fr; }
+  .etiquette h2 small { display: block; margin: 0; }
+  .lignes { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
   .lignes button { min-height: 4rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }

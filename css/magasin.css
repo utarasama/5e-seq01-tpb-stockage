@@ -5,25 +5,42 @@ main { padding: 0 4px; }
 .consigne { margin: 0 -4px; }
 .vue, .calques, .calque { position: absolute; inset: 0; width: 100%; height: 100%; }
 .magasin img { image-rendering: pixelated; }
-.calque, .pose { pointer-events: none; }
-.pose { position: absolute; left: calc(259 * var(--p)); top: calc(79 * var(--p)); width: calc(42 * var(--p)); animation: pose .25s steps(4); }
-@keyframes pose { from { transform: translateY(-30%); } }
+.calque, .pose, .personnage { pointer-events: none; }
+.pose { position: absolute; left: calc(262 * var(--p)); top: calc(53 * var(--p)); width: calc(40 * var(--p)); animation: pose .25s steps(4); }
+@keyframes pose { from { transform: translateY(-1.5rem); } }
 
-/* Les clients bougent par petits sauts, comme sur les consoles de l'époque. */
-.calque.content { animation: saut .5s steps(3) 4 alternate; }
-.calque.fache { animation: tremble .3s steps(2) 3; }
-@keyframes saut { to { transform: translateY(-2.2%); } }
-@keyframes tremble { 25% { transform: translateX(-.7%); } 75% { transform: translateX(.7%); } }
-.avance { --d: 13.75%; }
-.a1 { --d: 8.75%; } .a2 { --d: 5.4%; } .a3 { --d: 12%; }
+/* Un personnage est une fenêtre sur une bande de poses : seule la bande glisse, d'une pose à l'autre.
+   Le navigateur n'a rien à redessiner, c'est léger même sur un vieux PC. */
+.personnage { position: absolute; left: calc(var(--x) * var(--p)); top: calc(var(--y) * var(--p)); width: calc(var(--l) * var(--p)); height: calc(var(--h) * var(--p)); overflow: hidden; }
+.personnage img { display: block; height: 100%; width: calc(100% * var(--n)); --pas: calc(-100% / var(--n)); }
+.neutre img { animation: repos var(--rythme) step-end var(--depart) infinite; }
+.fache img { animation: colere calc(var(--rythme) * .55) step-end var(--depart) infinite; }
+.content img { animation: bascule .5s step-end infinite; }
+.salut img { animation: salut .5s step-end infinite; }
+/* Repos : 0 normal, 1 inspire, 2 yeux fermés */
+@keyframes repos { 0%, 52%, 71% { transform: none; } 22% { transform: translateX(var(--pas)); } 66% { transform: translateX(calc(2 * var(--pas))); } }
+/* Fâché : 2 pied levé (il tape trois fois), 1 inspire, 3 yeux fermés */
+@keyframes colere {
+  0%, 20%, 40%, 88% { transform: translateX(calc(2 * var(--pas))); }
+  10%, 30%, 50%, 82% { transform: none; }
+  60% { transform: translateX(var(--pas)); } 76% { transform: translateX(calc(3 * var(--pas))); }
+}
+@keyframes bascule { 50% { transform: translateX(var(--pas)); } }
+@keyframes salut { 0% { transform: translateX(calc(3 * var(--pas))); } 50% { transform: translateX(calc(4 * var(--pas))); } }
+
+/* Les clients avancent et s'en vont par petits sauts, comme sur les consoles de l'époque. */
+.avance { --d: 66; }
+.a1 { --d: 42; } .a2 { --d: 26; } .a3 { --d: 58; }
 .pair { animation: avance1 .8s steps(8); }
 .impair { animation: avance2 .8s steps(8); }
-@keyframes avance1 { from { transform: translateX(var(--d)); } }
-@keyframes avance2 { from { transform: translateX(var(--d)); } }
-.calque.part, .pose.part { animation: part .9s steps(10) forwards; }
-@keyframes part { to { transform: translateX(45%); } }
-.pose.part { animation-name: emporte; }
-@keyframes emporte { to { transform: translateX(515%); } }
+@keyframes avance1 { from { transform: translateX(calc(var(--d) * var(--p))); } }
+@keyframes avance2 { from { transform: translateX(calc(var(--d) * var(--p))); } }
+.part { animation: part .9s steps(10) forwards; }
+@keyframes part { to { transform: translateX(calc(216 * var(--p))); } }
+
+/* Le bord du cadre rougit une demi-seconde quand on perd un cœur. */
+.alerte { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 .8rem var(--rouge), inset 0 0 5rem 1rem var(--rouge); animation: alerte .6s; }
+@keyframes alerte { 0%, 60% { opacity: 1; } }
 
 /* La bulle du client */
 .bulle { position: absolute; left: calc(246 * var(--p)); right: calc(6 * var(--p)); bottom: calc(142 * var(--p)); background: #fff; border: 4px solid var(--encre); border-radius: 1rem; padding: .7rem 1.2rem; font-weight: 700; font-size: 1.6rem; line-height: 1.35; text-align: center; text-wrap: balance; }
@@ -33,25 +50,26 @@ main { padding: 0 4px; }
 .bulle.content { background: #d3efd9; } .bulle.content::after { border-top-color: #d3efd9; }
 
 /* Le rayon : chaque case est un bouton posé sur le décor */
-.rayon { position: absolute; left: calc(9 * var(--p)); top: calc(10 * var(--p)); width: calc(196 * var(--p)); height: calc(87 * var(--p)); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(4 * var(--p)); }
+.rayon { position: absolute; left: calc(8 * var(--p)); top: calc(10 * var(--p)); width: calc(201 * var(--p)); height: calc(87 * var(--p)); display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(3 * var(--p)); }
 .rayon button { position: relative; padding: 0; border: 0; border-radius: .4rem; background: none; }
-.rayon img { position: absolute; left: 50%; top: calc(2 * var(--p)); width: calc(62 * var(--p)); margin-left: calc(-31 * var(--p)); }
-.rayon .nom { position: absolute; inset: auto 0 0; height: calc(18 * var(--p)); display: grid; place-content: center; background: #fff; border: 3px solid var(--encre); border-radius: .4rem; font-weight: 700; font-size: 1.1rem; line-height: 1.2; }
+.rayon img { position: absolute; left: 50%; top: calc(1 * var(--p)); width: calc(40 * var(--p)); margin-left: calc(-20 * var(--p)); }
+.rayon .nom { position: absolute; inset: auto 0 0; height: calc(18 * var(--p)); display: grid; place-content: center; text-align: center; background: #fff; border: 3px solid var(--encre); border-radius: .4rem; font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
 .rayon button:hover { background: rgb(255 210 63 / .3); }
 .rayon button:hover .nom { background: #fff0b8; }
 .rayon button[aria-pressed=true] { background: rgb(255 210 63 / .45); box-shadow: 0 0 0 4px var(--jaune); }
 .rayon button[aria-pressed=true] .nom { background: var(--jaune); }
 
 /* L'étiquette du produit, devant le comptoir */
-.etiquette { position: absolute; left: calc(5 * var(--p)); bottom: calc(3 * var(--p)); width: calc(280 * var(--p)); height: calc(57 * var(--p)); background: #fff; border: 4px solid var(--encre); border-radius: .7rem; padding: .35rem .6rem .6rem; display: flex; flex-direction: column; gap: .3rem; animation: pose .25s steps(4); }
+.etiquette { position: absolute; left: calc(5 * var(--p)); bottom: calc(3 * var(--p)); width: calc(280 * var(--p)); height: calc(67 * var(--p)); background: #fff; border: 4px solid var(--encre); border-radius: .7rem; padding: .35rem .6rem .6rem; display: flex; flex-direction: column; gap: .3rem; animation: pose .25s steps(4); }
 .etiquette h2 { font-size: 1.2rem; line-height: 1.4; }
 .etiquette small { font-weight: 400; font-size: 1.05rem; margin-left: .7rem; }
-.lignes { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
-.lignes button { display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: left; background: var(--clair); border: 3px solid var(--encre); border-radius: .4rem; padding: .2rem .6rem; font-size: 1.05rem; line-height: 1.25; transition: background-color .25s; }
+.lignes { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1.12fr; grid-template-rows: 1fr 1fr; gap: .5rem; }
+.lignes button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: left; background: var(--clair); border: 3px solid var(--encre); border-radius: .4rem; padding: .2rem .6rem; font-size: 1.05rem; line-height: 1.25; transition: background-color .25s; }
 .lignes span:first-child { flex: 1; }
-.lignes b { flex: none; font-size: 1.3rem; }
+.lignes b { flex: none; font-size: 1.3rem; line-height: 1.15; text-align: right; }
+.lignes small { display: block; margin: 0; font-size: .9rem; }
 .lignes button:hover:enabled { background: #fff0b8; }
 .lignes button:disabled { color: inherit; cursor: default; }
 .lignes .bon { background: #9fe0b0; border-color: var(--vert); }
 .lignes .faux { background: #fbdcd6; border-color: var(--rouge); }
-.marque { flex: none; } .marque svg { width: 1.1rem; }
+.marque { position: absolute; right: -.45rem; top: -.45rem; background: #fff; border: 2px solid var(--encre); border-radius: .3rem; padding: .15rem; } .marque svg { width: 1rem; }
