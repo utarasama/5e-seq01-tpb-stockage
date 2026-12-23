@@ -69,3 +69,23 @@ thead img { width: 3.4rem; background: #3a4a7c; border-radius: .3rem; }
 .trou { display: inline-block; min-width: 9rem; border: 3px dashed #6d7086; border-radius: .4rem; background: var(--clair); font-weight: 700; line-height: 1.6; vertical-align: baseline; padding: 0 .4rem; }
 .trou:hover, .trou.survol { background: #fff0b8; border-color: var(--encre); }
 .place { white-space: nowrap; background: #9fe0b0; border-radius: .3rem; padding: .1rem .4rem; line-height: 1.5; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Bonus : inventer le client */
+.rayon .aussi { box-shadow: 0 0 0 4px var(--rouge); background: rgb(255 210 63 / .45); }
+.rayon .aussi .nom { animation: appel 1s steps(2) infinite; }
+.ligne.faux { background: #fbdcd6; border-color: var(--rouge); }
+.inventer { gap: .4rem; }
+.invente { display: flex; align-items: center; gap: 1.2rem; flex: 1; background: #8fd3f4; border: 3px solid var(--encre); border-radius: .5rem; padding: 0 .7rem 0 0; overflow: hidden; }
+.portrait { --p: .1rem; flex: none; align-self: flex-end; width: 6.6rem; display: flex; justify-content: center; }
+.portrait .personnage { height: calc(76 * var(--p)); } .portrait img { image-rendering: pixelated; }
+.paroles { flex: 1; position: relative; background: #fff; border: 3px solid var(--encre); border-radius: .7rem; padding: .2rem .6rem; font-weight: 700; font-size: 1rem; line-height: 1.25; }
+.paroles::before { content: ""; position: absolute; right: 100%; top: 50%; border: solid transparent; border-width: .6rem .9rem .6rem 0; border-right-color: var(--encre); transform: translateY(-50%); }
+.paroles.content { background: #d3efd9; }
+.besoins { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .5rem; }
+.besoins button { position: relative; background: var(--clair); border: 3px solid var(--encre); border-radius: .4rem; padding: .15rem .6rem; min-height: 3.1rem; font-size: 1.05rem; line-height: 1.25; text-align: left; }
+.besoins button:hover:enabled { background: #fff0b8; }
+.besoins button[aria-pressed=true] { background: var(--jaune); }
+.besoins button:disabled { cursor: default; color: inherit; } .besoins button[aria-pressed=false]:disabled { opacity: .5; }
+.besoins .faux[aria-pressed] { background: #fbdcd6; border-color: var(--rouge); }
+.besoins .bon[aria-pressed] { background: #9fe0b0; border-color: var(--vert); }
+.inventer .action { margin: 0; align-self: center; font-size: 1.2rem; padding: .3rem 2rem; } .inventer .action:disabled { opacity: .45; cursor: default; }

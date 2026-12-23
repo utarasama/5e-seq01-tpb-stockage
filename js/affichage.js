@@ -71,13 +71,16 @@ function boutons(q) {
 let vueAffichee = null, minuteur = 0;
 function afficher() {
   document.body.dataset.ecran = ecran;
-  const jeu = ecran === "jeu";
-  const page = jeu ? [mission1, mission2, mission3, mission4][partie.mission] : { menu, fin }[ecran];
+  const enBonus = ecran === "bonus", jeu = ecran === "jeu" || enBonus;
+  const page = enBonus ? bonus : jeu ? [mission1, mission2, mission3, mission4][partie.mission] : { menu, fin }[ecran];
   if (page !== vueAffichee) $("scene").innerHTML = page(); else mettreAJour($("scene"), page());
   vueAffichee = page;
   if (!jeu) return;
-  mettreAJour($("picto-mission"), dessin(MISSIONS[partie.mission].picto));
-  mettreAJour($("missions"), MISSIONS.map((m, i) => `<li class="${i < partie.mission ? "faite" : ""}" ${i === partie.mission ? 'aria-current="step"' : ""}>${i < partie.mission ? dessin("oui") : ""}${i + 1}. ${m.nom}</li>`).join(""));
+  mettreAJour($("picto-mission"), dessin(enBonus ? "client" : MISSIONS[partie.mission].picto));
+  mettreAJour($("missions"), MISSIONS.map((m, i) => {
+    const faite = enBonus || i < partie.mission;
+    return `<li class="${faite ? "faite" : ""}" ${!faite && i === partie.mission ? 'aria-current="step"' : ""}>${faite ? dessin("oui") : ""}${i + 1}. ${m.nom}</li>`;
+  }).join("") + (enBonus ? `<li aria-current="step">Bonus</li>` : ""));
   garder();
 }
 function aller(nouvelEcran) {

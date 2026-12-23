@@ -21,7 +21,8 @@ function popupBut(texteBouton, action) {
   popup(`<p class="niveau">Votre mission</p><h2>Tenez un magasin de jeux vidéo&nbsp;!</h2>
     <p class="intro">Où est rangé le jeu ? Découvrez-le, puis conseillez vos clients.</p>
     <ol class="vignettes">${MISSIONS.map((m, i) => `<li>${picto(m.picto, "dessin")}<b>${i + 1}. ${m.nom}</b></li>`).join("")}</ol>
-    <p class="astuce">${dessin("souris")}<span>Vous êtes deux : l’écran indique qui prend la souris. Il n’y a rien à écrire.</span></p>${valider(texteBouton)}`, { action });
+    <p class="astuce">${dessin("souris")}<span>Vous êtes deux : l’écran indique qui prend la souris. Il n’y a rien à écrire.</span></p>
+    <p class="astuce">${dessin("fiche")}<span>La Switch et la Xbox peuvent aussi télécharger des jeux. Ici, on compare leurs jeux en boîte.</span></p>${valider(texteBouton)}`, { action });
 }
 function popupMission(depart = true) {
   const i = partie.mission, m = MISSIONS[i];

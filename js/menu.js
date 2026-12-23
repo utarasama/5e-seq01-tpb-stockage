@@ -14,16 +14,17 @@ function menu() {
     <div class="magasin accueil"><div class="vue" aria-hidden="true"><div class="calques">${calque("decor")}${vendeur(false)}${file}${calque("comptoir")}</div></div>
     <div class="rayon decoratif" aria-hidden="true">${PRODUITS.map(x => `<span><img src="images/produit-${x.id}.png" alt=""></span>`).join("")}</div>
     <nav><button class="gros" data-jouer>Jouer</button><div>
-      ${p ? `<button class="moyen" data-continuer>Continuer la mission ${p.mission + 1} <small>(${heure})</small></button>` : ""}
+      ${p ? `<button class="moyen" data-continuer>Continuer ${p.bonus ? "le bonus" : `la mission ${p.mission + 1}`} <small>(${heure})</small></button>` : ""}
       <button class="moyen" data-aide-generale>Comment jouer ?</button></div></nav></div>`;
 }
 
 function fin() {
+  const gagne = bonusFini();
   return `<div class="fin"><div class="annonce"><canvas id="pluie" class="paillettes" aria-hidden="true"></canvas>
-      <div class="fete" aria-hidden="true">${groupe()}</div><div><h1>TP terminé !</h1><p>Levez la main : le professeur vient voir votre écran.</p></div></div>
+      <div class="fete" aria-hidden="true">${groupe()}</div><div><h1>TP terminé !</h1><p>${gagne ? "Et le bonus aussi !" : "Levez la main : le professeur vient voir votre écran."}</p></div></div>
     <section class="resultat"><h2><b>Fonction technique :</b> stocker le jeu <small>Ce que l’objet doit faire.</small></h2>
       <h2><b>3 principes techniques</b> <small>Comment il le fait.</small></h2>
       <div class="principes">${Object.entries(PRINCIPES).map(([id, x]) => `<div><h3>${picto(x.picto, "dessin")}${x.nom}</h3><p>${x.comment}</p>
         <ul>${PRODUITS.filter(p => p.principe === id).map(p => `<li><img src="images/produit-${p.id}.png" alt=""><span>${p.nom}</span></li>`).join("")}</ul></div>`).join("")}</div>
-      <button class="moyen" data-menu>Retour au menu</button></section></div>`;
+      <div class="suite">${gagne ? "" : `<button class="moyen jaune" data-bonus>Jouer le bonus</button>`}<button class="moyen" data-menu>Retour au menu</button></div></section></div>`;
 }

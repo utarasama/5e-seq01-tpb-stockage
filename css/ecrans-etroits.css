@@ -6,6 +6,7 @@
   header { flex-wrap: wrap; border-radius: 0; }
   .titre { order: 0; flex-basis: 40%; }
   .missions { order: 3; width: 100%; justify-content: center; gap: .3rem; padding: .4rem; border-top: 4px solid var(--encre); }
+  .missions { flex-wrap: wrap; }
   .missions li { font-size: .8rem; padding: .2rem .35rem; }
   .consigne { flex-wrap: wrap; border-radius: 0; font-size: 1rem; }
   .consigne > span:not(.coeurs, .souris) { flex: 1 0 75%; }

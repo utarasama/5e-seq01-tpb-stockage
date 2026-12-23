@@ -2,10 +2,10 @@
    Elle est gardée sur le poste pour « Continuer », pendant 2 heures au plus.
    « Jouer » repart de zéro ; finir le TP efface la partie. Aucun nom n'est demandé. */
 const CLE = "magasin-partie-1", DUREE = 2 * 60 * 60 * 1000;
-// essais : les réponses déjà données à chaque question. vus : les clients déjà tirés.
-const neuve = () => ({ mission: 0, essais: {}, places: [], ouverte: null, vente: null, vus: [], tour: 0, date: Date.now() });
+// essais : les réponses déjà données à chaque question. vus : les clients déjà tirés. bonus : voir js/bonus.js.
+const neuve = () => ({ mission: 0, essais: {}, places: [], ouverte: null, vente: null, vus: [], bonus: null, tour: 0, date: Date.now() });
 let partie = neuve();
-let ecran = "menu";      // menu, jeu ou fin
+let ecran = "menu";      // menu, jeu, fin ou bonus
 let message = null;      // { type: "erreur" ou "juste", texte, ligne }
 let choisie = null;      // mot pris au clic, en attente d'une place
 let attente = null;      // question réussie, montrée en vert un instant avant la suite
