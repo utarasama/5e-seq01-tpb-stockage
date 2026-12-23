@@ -59,7 +59,7 @@ Vérifié le 23/12/2026. On compare ici les jeux en boîte et les jeux télécha
 - Un lecteur peut s'ajouter à la PlayStation 5 sans lecteur ([PlayStation](https://www.playstation.com/fr-lu/support/hardware/ps5-disc-drive-set-up/)). Dans le TP, elle n'en a pas.
 - « Une pièce tourne pour lire le jeu » ne parle que de la lecture du jeu : les consoles ont aussi un ventilateur.
 - « Le jeu peut se prêter » veut dire : donner la cartouche ou le disque de la main à la main.
-- Mission 2 : une console portable à disque a existé, la PSP, sortie au Japon en décembre 2004 ([Wikipedia](https://en.wikipedia.org/wiki/Universal_Media_Disc)). Un lecteur prend de la place, use la batterie et peut sauter ([SVG](https://www.svg.com/137368/the-real-reason-nintendo-ditched-discs-for-the-switch)).
+- Mission 2 : une console portable à disque a existé, la PSP, sortie au Japon en décembre 2004 ([Wikipedia](https://en.wikipedia.org/wiki/Universal_Media_Disc)). Un lecteur prend de la place, use la batterie et peut sauter ([SVG](https://svg.com/137368/the-real-reason-nintendo-ditched-discs-for-the-switch/)).
 
 ## Crédits
 
