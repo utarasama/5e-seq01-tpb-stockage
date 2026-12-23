@@ -2,7 +2,20 @@
 
 TP de technologie 5e : tenir un rayon de jeux vidéo et conseiller les clients en comparant la cartouche, le disque et le téléchargement.
 
-**État : aperçu.** Seul le premier écran existe : la mission 3, le comptoir du magasin, avec 5 consoles et 7 clients d'essai. Il sert à valider le look avant de coder les 4 missions.
+**État : les 4 missions sont jouables, à relire.** Pas encore fait : l'essai dans Edge sur un PC du collège.
+
+## Le déroulé
+
+1. **Préparer** : ouvrir chaque console, trouver où est rangé le jeu et remplir son étiquette. Trois lignes sont déjà remplies, car elles ne se voient pas en ouvrant la console : les boîtes à ranger, le voyage, la capacité de stockage.
+2. **Comparer** : lire les 5 étiquettes dans un tableau et répondre à 3 questions.
+3. **Ouvrir** : servir 7 clients en 3 cœurs, avec une preuve lue sur l'étiquette pour chaque besoin.
+4. **Fermer** : placer 7 mots dans le bilan (fonction technique, principes techniques).
+
+Les 7 clients sont **tirés au hasard** parmi 20, du plus simple au plus difficile. Chaque tirage oblige à se servir au moins une fois de la cartouche, du disque et du jeu téléchargé. Un groupe qui perd ses 3 cœurs reçoit d'autres clients.
+
+La partie est gardée 2 heures sur l'ordinateur (bouton « Continuer » du menu), sans aucun nom.
+
+Pour aller droit à un écran, ajoutez à la fin de l'adresse : `#mission-1`, `#mission-2`, `#mission-3`, `#mission-4` ou `#fin`.
 
 ## Ouvrir le TP
 
@@ -14,17 +27,19 @@ Modifiez les fichiers, enregistrez, puis rechargez la page. Il n'y a rien à ins
 
 | Pour changer | Fichier |
 |---|---|
-| Les demandes des clients, leurs réactions, ce qu'ils exigent | `js/clients.js` |
-| Les produits et leur étiquette | `js/produits.js` |
-| Le déroulé de la mission 3, le nombre de cœurs | `js/mission3.js` |
-| Les pop-ups | `js/fenetres.js` |
+| Les demandes des clients, leurs réactions, ce qu'ils exigent, le tirage au hasard | `js/clients.js` |
+| Les consoles, leur étiquette et leur fiche | `js/produits.js` |
+| Une mission : questions, aides, mots à placer, nombre de cœurs | `js/mission1.js` à `js/mission4.js` |
+| Les textes des pop-ups de mission | `js/textes.js` |
+| Le menu et l'écran de fin | `js/menu.js` |
+| L'aspect des pop-ups | `js/fenetres.js` |
 | Les pictogrammes | `js/dessins.js` |
 | Les couleurs et la mise en page | `css/` |
 | Les images du magasin et des personnages | `outils/` (Python, facultatif) |
 
 Les bonnes réponses ne sont écrites nulle part : le TP les calcule en comparant les besoins du client (`js/clients.js`) à l'étiquette (`js/produits.js`).
 
-Les images du dossier `images/` et le fichier `js/bandes.js` sont calculés par `python3 outils/dessiner.py` (avec numpy et Pillow). Le vendeur est le héros du niveau 2 du diaporama : ses pièces, ses textures et ses couleurs sont reprises telles quelles. Chaque personnage est une bande de quelques poses (respirer, cligner des yeux, taper du pied, lever le bras) que le CSS fait défiler.
+Les images du dossier `images/` et le fichier `js/bandes.js` sont calculés par `python3 outils/dessiner.py` (avec numpy et Pillow). Pour n'en refaire qu'une partie, ajoutez `magasin`, `personnages` ou `consoles`. Le vendeur est le héros du niveau 2 du diaporama : ses pièces, ses textures et ses couleurs sont reprises telles quelles. Chaque personnage est une bande de quelques poses (respirer, cligner des yeux, taper du pied, lever le bras) que le CSS fait défiler.
 
 ## Informations sur les consoles
 
@@ -44,6 +59,7 @@ Vérifié le 23/12/2026. On compare ici les jeux en boîte et les jeux télécha
 - Un lecteur peut s'ajouter à la PlayStation 5 sans lecteur ([PlayStation](https://www.playstation.com/fr-lu/support/hardware/ps5-disc-drive-set-up/)). Dans le TP, elle n'en a pas.
 - « Une pièce tourne pour lire le jeu » ne parle que de la lecture du jeu : les consoles ont aussi un ventilateur.
 - « Le jeu peut se prêter » veut dire : donner la cartouche ou le disque de la main à la main.
+- Mission 2 : une console portable à disque a existé, la PSP, sortie au Japon en décembre 2004 ([Wikipedia](https://en.wikipedia.org/wiki/Universal_Media_Disc)). Un lecteur prend de la place, use la batterie et peut sauter ([SVG](https://www.svg.com/137368/the-real-reason-nintendo-ditched-discs-for-the-switch)).
 
 ## Crédits
 

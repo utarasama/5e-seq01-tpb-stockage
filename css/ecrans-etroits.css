@@ -8,7 +8,7 @@
   .missions { order: 3; width: 100%; justify-content: center; gap: .3rem; padding: .4rem; border-top: 4px solid var(--encre); }
   .missions li { font-size: .8rem; padding: .2rem .35rem; }
   .consigne { flex-wrap: wrap; border-radius: 0; font-size: 1rem; }
-  .consigne > span:not(.coeurs) { flex: 1 0 75%; }
+  .consigne > span:not(.coeurs, .souris) { flex: 1 0 75%; }
   .compteur { flex: 1 0 auto; }
   .magasin { height: auto; display: flex; flex-direction: column; gap: .7rem; background: #2f5a94; border-radius: 0; padding-bottom: .7rem; }
   .vue { position: relative; inset: auto; order: 2; height: 78vw; overflow: hidden; --p: calc((100vw - 8px) * 2.08 / 480); }
@@ -21,6 +21,21 @@
   .rayon .nom { position: static; height: 2.7rem; font-size: .9rem; padding: .2rem 0; }
   .etiquette { position: static; order: 4; width: auto; height: auto; margin: 0 .5rem; }
   .etiquette h2 small { display: block; margin: 0; }
+  .atelier { position: static; order: 5; margin: 0 .5rem; }
+  .atelier ul { margin-bottom: .5rem; }
+  .interieur { --p: min(.175rem, calc((100vw - 60px) / 112)); }
+  .rayon:has([data-ouvrir]) ~ .atelier { order: 3; } .rayon:has([data-ouvrir]) ~ .etiquette { order: 5; }
+  .atelier .choix button { flex-direction: column; font-size: .95rem; }
+  .ligne { font-size: .95rem; }
+  .comparateur { position: static; order: 3; margin: 0 .5rem; }
+  .comparateur { overflow-x: auto; } table { font-size: .8rem; } tbody td { font-size: .62rem; } table tr > :first-child { width: 21%; } thead th span { flex-direction: column; text-align: center; font-size: .72rem; } table td, table th { padding: .2rem .1rem; } thead img { width: 2.4rem; } .oui, .non { min-width: 2.2rem; }
+  .questions { grid-template-columns: 1fr; }
+  .reserve { grid-template-columns: 1fr 1fr; } .mot { min-height: 44px; }
+  .enseigne { border-radius: 0; } .enseigne h1 { font-size: 1.25rem; }
+  .accueil nav { position: static; order: 5; width: auto; height: auto; flex-direction: column; } .decoratif { display: none !important; }
+  .annonce { flex-direction: column; align-items: center; } .annonce > div:last-child { order: -1; } .annonce h1 { font-size: 1.45rem; } .annonce .fete { --p: .075rem; }
+  .principes { grid-template-columns: 1fr; } .vignettes { grid-template-columns: 1fr 1fr; }
+  .menu-bouton { width: 4rem; }
   .lignes { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
   .lignes button { min-height: 4rem; }
 }

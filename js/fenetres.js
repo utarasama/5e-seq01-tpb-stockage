@@ -1,4 +1,4 @@
-/* Les fenêtres : consigne, plus de cœurs, fin. */
+/* Les fenêtres : explications, réussites, plus de cœurs. */
 let apresPopup = null;
 function popup(contenu, { classe = "", action = null } = {}) {
   apresPopup = action;
@@ -17,17 +17,27 @@ function fermerPopup() {
 }
 const valider = texte => `<button class="action" data-fermer autofocus>${texte}</button>`;
 
-const ETAPES = [["client", "Lisez la demande du client."], ["rayon", "Cliquez sur une console du rayon pour la lui proposer."],
-  ["fiche", "Prouvez votre choix : cliquez sur la ligne de l’étiquette qui répond au client. Parfois, il en faut 2."], ["coeur", "Un client fâché coûte un cœur. Changer de console avant de prouver ne coûte rien."]];
-function popupConsigne() {
-  popup(`<p class="niveau">Mission 3 sur 4 : ouvrir le magasin</p><h2>Donnez à chaque client la console qu’il lui faut.</h2>
-    <ol class="etapes">${ETAPES.map(([p, t]) => `<li>${picto(p, "dessin")}<span>${t}</span></li>`).join("")}</ol>${valider("J’ai compris")}`);
+function popupBut(texteBouton, action) {
+  popup(`<p class="niveau">Votre mission</p><h2>Tenez un magasin de jeux vidéo&nbsp;!</h2>
+    <p class="intro">Où est rangé le jeu ? Découvrez-le, puis conseillez vos clients.</p>
+    <ol class="vignettes">${MISSIONS.map((m, i) => `<li>${picto(m.picto, "dessin")}<b>${i + 1}. ${m.nom}</b></li>`).join("")}</ol>
+    <p class="astuce">${dessin("souris")}<span>Vous êtes deux : l’écran indique qui prend la souris. Il n’y a rien à écrire.</span></p>${valider(texteBouton)}`, { action });
+}
+function popupMission(depart = true) {
+  const i = partie.mission, m = MISSIONS[i];
+  popup(`<p class="niveau">Mission ${i + 1} sur ${MISSIONS.length} : ${m.nom}</p><h2>${m.but}</h2>
+    <ol class="etapes">${m.etapes.map(([p, t]) => `<li>${picto(p, "dessin")}<span>${t}</span></li>`).join("")}</ol>${valider(depart ? "Commencer" : "Reprendre")}`);
+}
+function popupReussite() {
+  const i = partie.mission, m = MISSIONS[i];
+  popup(`<canvas class="paillettes" id="eclat" aria-hidden="true"></canvas><div class="arrivee">${groupe(true)}</div>
+    <h2>Mission ${i + 1} réussie !</h2>${i === 2 ? `<div class="grands-coeurs">${coeurs()}</div>` : ""}<p class="intro">${m.trouve}</p>
+    <ol class="etoiles" aria-label="${i + 1} missions réussies sur ${MISSIONS.length}">${MISSIONS.map((x, k) => `<li class="${k <= i ? "faite" : ""}">${dessin(x.picto)}</li>`).join("")}</ol>
+    ${valider(i === MISSIONS.length - 1 ? "Terminer le TP" : "Mission suivante")}`, { classe: "reussite", action: missionSuivante });
+  lancerPaillettes($("eclat"), { eclat: 70, duree: 1000 });
 }
 function popupPlusDeCoeurs() {
   popup(`<div class="grands-coeurs">${coeurs()}</div><h2>Plus de cœurs ! On retente ?</h2>
-    <p class="intro">Vous repartez avec 3 cœurs. Relisez bien les étiquettes !</p>${valider("Rejouer")}`, { action: nouvellePartie });
-}
-function popupFin() {
-  popup(`<h2>Tous les clients sont servis !</h2><div class="grands-coeurs">${coeurs()}</div>
-    <p class="intro">C’est la fin de cet aperçu.</p>${valider("Rejouer")}`, { classe: "reussite", action: nouvellePartie });
+    <p class="intro">Vous repartez avec 3 cœurs et 7 autres clients. Relisez bien les étiquettes !</p>${valider("Rejouer")}`,
+  { action: () => { nouvelleVente(); aller("jeu"); } });
 }

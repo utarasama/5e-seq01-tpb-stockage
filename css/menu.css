@@ -1,0 +1,41 @@
+/* Menu principal */
+body:not([data-ecran=jeu]) > header { display: none; }
+.enseigne { background: #fff; border: 4px solid var(--encre); border-bottom: 0; border-radius: .7rem .7rem 0 0; margin: 0 -4px; padding: .9rem 1rem .6rem; text-align: center; }
+.enseigne h1 { font: 2.3rem/1.4 "Press Start 2P", monospace; }
+.accueil nav { position: absolute; left: calc(6 * var(--p)); width: calc(276 * var(--p)); bottom: calc(3 * var(--p)); height: calc(54 * var(--p)); display: flex; align-items: center; justify-content: center; gap: 1.4rem; }
+.accueil nav div { display: grid; gap: .6rem; }
+.gros { font: 1.9rem/1 "Press Start 2P", monospace; background: var(--jaune); border: 5px solid var(--encre); border-radius: .6rem; padding: 1.3rem 1.8rem 1.1rem; box-shadow: 0 .4rem 0 var(--encre); }
+.gros:hover { background: #ffe48a; }
+.moyen { background: #fff; border: 4px solid var(--encre); border-radius: .5rem; padding: .4rem 1.1rem; font-weight: 700; font-size: 1.1rem; min-height: 2.9rem; }
+.moyen small { font-weight: 400; }
+.moyen:hover { background: #fff0b8; }
+.decoratif span { position: relative; }
+
+/* Ecran de fin : un bandeau vert à repérer de loin, le reste sur fond blanc */
+body[data-ecran=fin] { display: block; }
+body[data-ecran=fin] main { width: 100%; padding: 0; }
+.paillettes { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+.devant { z-index: 20; }
+.annonce .paillettes { position: absolute; }
+.fin { display: flex; flex-direction: column; min-height: 100vh; background: #fff; }
+.annonce { position: relative; overflow: hidden; background: #1f7a3d; color: #fff; flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2vw; padding: 1rem 1rem 0; text-align: center; min-height: 16rem; }
+.annonce > :not(canvas) { position: relative; }
+.annonce > div:last-child { align-self: center; padding-bottom: 1rem; }
+.annonce h1 { white-space: nowrap; font: min(3.6rem, 3.3vw)/1.2 "Press Start 2P", monospace; text-shadow: .06em .06em 0 #0f4a22; }
+.annonce p { font-size: 1.5rem; font-weight: 700; margin-top: .6rem; }
+.fete, .arrivee { display: flex; align-items: flex-end; justify-content: center; }
+/* Les personnages d'une fête sont posés côte à côte, coupés à la taille. */
+:is(.fete, .arrivee) .personnage { position: relative; left: auto; top: auto; flex: none; }
+.fete .personnage { height: calc(82 * var(--p)); margin: 0 -.6rem; } :is(.fete, .arrivee) .personnage img { height: calc(var(--h) * var(--p)); }
+.fete { --p: .165rem; } .annonce .fete { --p: min(.165rem, .155vw); } .fete img, .arrivee img { image-rendering: pixelated; }
+.resultat { border-top: 8px solid var(--encre); padding: .8rem 1.6rem 1rem; display: grid; gap: .5rem; justify-items: center; }
+.resultat h2 { font-size: 1.4rem; line-height: 1.4; font-weight: 400; } .resultat h2 b { background: var(--jaune); border-radius: .3rem; padding: .05rem .5rem; }
+.resultat small { font-size: 1.1rem; margin-left: .5rem; color: #565970; }
+.principes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; width: min(80rem, 100%); }
+.principes > div { border: 4px solid var(--encre); border-radius: .6rem; padding: .6rem .8rem; background: var(--clair); text-align: center; }
+.principes h3 { margin: 0; font-size: 1.35rem; display: flex; align-items: center; justify-content: center; gap: .6rem; } .principes h3 svg { width: 2.2rem; }
+.principes p { font-size: 1.05rem; line-height: 1.35; }
+.principes ul { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; justify-content: center; gap: .8rem; }
+.principes li { display: flex; align-items: center; gap: .5rem; text-align: left; font-weight: 700; line-height: 1.2; }
+.principes img { width: 3.6rem; background: #3a4a7c; border-radius: .3rem; image-rendering: pixelated; }
+.resultat .moyen { margin-top: .2rem; }

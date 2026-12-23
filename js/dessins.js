@@ -2,6 +2,9 @@
 const COULEURS = { y: "#ffd23f", o: "#5b4636", s: "#f2b98c", k: "#22223b", b: "#3a86c8", r: "#d8402f",
   w: "#ffffff", g: "#8d99ae", l: "#c9cede", v: "#2f8a4b" };
 const DESSINS = {
+  souris: ["..kkkk..", ".kwkkwk.", "kwwkkwwk", "kwwkkwwk", "kwwwwwwk", "kwwwwwwk", "kwwwwwwk", "kwwwwwwk", ".kwwwwk.", "..kkkk.."],
+  mot: ["...kkkkkkkkk", "..kyyyyyyyyk", ".kyyykkkkkyk", "kywyyyyyyyyk", ".kyyykkkyyyk", "..kyyyyyyyyk", "...kkkkkkkkk"],
+  puce: ["..g..g..g..", "..g..g..g..", "kkkkkkkkkkk", "kwkkkkkkkkk", "kkkllllllkk", "kkkkkkkkkkk", "kkkllllkkkk", "kkkkkkkkkkk", "kkkkkkkkkkk", "..g..g..g..", "..g..g..g.."],
   rayon: ["kkkkkkkkkkkk", "kyykbbkrrkvk", "kyykbbkrrkvk", "kyykbbkrrkvk", "kkkkkkkkkkkk", "krrkvvkykbbk", "krrkvvkykbbk", "krrkvvkykbbk", "kkkkkkkkkkkk", "k..........k"],
   balance: [".....kk.....", ".kkkkkkkkkk.", ".k...kk...k.", "kkk..kk..kkk", "kyk..kk..kbk", "kkk..kk..kkk", ".....kk.....", ".....kk.....", "...kkkkkk..."],
   client: ["..oooo..", ".oooooo.", ".osssso.", ".skssks.", ".ssssss.", ".skkkks.", "..rrrr..", ".rrrrrr.", "srrrrrrs", "..rrrr.."],

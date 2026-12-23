@@ -58,7 +58,7 @@ def vendeur(s, pose="repos"):
 
 
 # ---------- Les clients ----------
-# taille : 1 = adulte. coiffure : boucles, court, bol ou long. Pour ajouter un client, ajouter une ligne ici.
+# taille : 1 = adulte. coiffure : boucles, court, bol, long, couettes, chignon, queue, carre ou chauve. Pour ajouter un client, ajouter une ligne ici.
 CLIENTS = {
     "ado": dict(taille=.93, peau='#a8683c', cheveux='#2a1c1c', haut='#8c4fc4', bande='#ffd23f', bas='#38507c', pieds='#e8e2d0', coiffure="boucles", graine=11),
     "papi": dict(taille=.98, peau='#eebc98', cheveux='#b4b4c0', haut='#3f8a5a', bande='#e8e2d0', bas='#7a6248', pieds='#4a3020', coiffure="court", lunettes=True, moustache=True, large=1.18, graine=12),
@@ -67,6 +67,19 @@ CLIENTS = {
     "etudiant": dict(taille=1.03, peau='#e4ac80', cheveux='#22222c', haut='#2f9a9a', bande='#22223b', bas='#4a4a5c', pieds='#e8e2d0', coiffure="court", barbe=True, graine=15),
     "fille": dict(taille=.70, peau='#7c4a2c', cheveux='#1c1418', haut='#f0c42c', bande='#d84a8a', bas='#8c4fc4', pieds='#ffffff', coiffure="couettes", tete=1.30, graine=16),
     "mamie": dict(taille=.90, peau='#f0c8a8', cheveux='#d4d4dc', haut='#6a5ab4', bande='#c8b8f0', bas='#5a4a5c', pieds='#4a3020', coiffure="chignon", lunettes=True, large=1.12, graine=17),
+    "copain": dict(taille=.76, peau='#c88a5c', cheveux='#241a18', haut='#2f76b5', bande='#ffffff', bas='#6a6a78', pieds='#f0c42c', coiffure="court", tete=1.26, graine=18),
+    "facteur": dict(taille=1.02, peau='#8a5434', cheveux='#1c1614', haut='#f0b428', bande='#2f4a8c', bas='#2f4a8c', pieds='#22223b', coiffure="court", moustache=True, graine=19),
+    "voisin": dict(taille=.99, peau='#f0bc98', cheveux='#8a5a34', haut='#a83a34', bande='#e8d8b0', bas='#4a5a44', pieds='#4a3020', coiffure="chauve", barbe=True, large=1.2, graine=20),
+    "soeur": dict(taille=.88, peau='#f0c4a0', cheveux='#e8b84c', haut='#5ac4b4', bande='#ffffff', bas='#4a6aa8', pieds='#d84a8a', coiffure="queue", graine=21),
+    "dame": dict(taille=.96, peau='#e8b890', cheveux='#22222c', haut='#e07a3c', bande='#f4e4c0', bas='#5a3a3c', pieds='#22223b', coiffure="carre", graine=22),
+    "garagiste": dict(taille=1.05, peau='#c08458', cheveux='#2a1c18', haut='#3a5a8c', bande='#c8ccd4', bas='#3a5a8c', pieds='#3a2a20', coiffure="chauve", moustache=True, large=1.12, graine=23),
+    "cousine": dict(taille=.97, peau='#6a3c24', cheveux='#141014', haut='#e84a4a', bande='#ffd23f', bas='#22223b', pieds='#e8e2d0', coiffure="long", graine=24),
+    "grandpere": dict(taille=.95, peau='#a86c44', cheveux='#d4d4dc', haut='#7a5a3c', bande='#d8c8a0', bas='#3a3a48', pieds='#22223b', coiffure="court", barbe=True, lunettes=True, graine=25),
+    "routarde": dict(taille=.99, peau='#eab48c', cheveux='#a84a24', haut='#5a7a3c', bande='#c8b878', bas='#8a7050', pieds='#5a3a24', coiffure="couettes", graine=26),
+    "monteur": dict(taille=1.0, peau='#f0c8a4', cheveux='#c89a4c', haut='#30303c', bande='#8c4fc4', bas='#5a5a6c', pieds='#e8e2d0', coiffure="bol", lunettes=True, graine=27),
+    "tata": dict(taille=.94, peau='#d8a070', cheveux='#7a2c4c', haut='#3cb4b4', bande='#ffd23f', bas='#6a3a7c', pieds='#ffffff', coiffure="chignon", large=1.1, graine=28),
+    "lyceen": dict(taille=1.0, peau='#8c5a38', cheveux='#1c1614', haut='#f4f0e4', bande='#d8402f', bas='#2f4a7c', pieds='#d8402f', coiffure="boucles", graine=29),
+    "jumelle": dict(taille=.80, peau='#f4cca8', cheveux='#6a3a20', haut='#b45ad0', bande='#ffffff', bas='#30406c', pieds='#5ac4b4', coiffure="carre", tete=1.2, graine=30),
 }
 
 
@@ -74,7 +87,8 @@ def visage(peau, c, humeur, clin):
     f = peau.copy()
     ch, noir, blanc = c['cheveux'], '#1c2440', '#ffffff'
     if c.get('barbe'): _fr(f, 20, 32, 8, 24, ch); _fr(f, 22, 26, 12, 20, c['peau'])
-    _fr(f, 0, 7, 0, 32, ch); _fr(f, 7, 21, 0, 8, ch); _fr(f, 7, 21, 24, 32, ch)
+    if c['coiffure'] != "chauve": _fr(f, 0, 7, 0, 32, ch)
+    _fr(f, 7, 21, 0, 8, ch); _fr(f, 7, 21, 24, 32, ch)
     sourcil = '#70707e' if c['cheveux'] in ('#b4b4c0', '#d4d4dc') else ch
     for x, sens in ((11, 1), (18, -1)):
         if humeur == "content":                      # yeux plissés en arc
@@ -148,6 +162,14 @@ def client(s, nom, humeur="neutre", clin=False, geste=False):
         for x, y, z, r in boules: s.loft([(y + r, r * .4, r * .4, x, z), (y + r * .4, r, r, x, z), (y - r * .4, r, r, x, z), (y - r, r * .4, r * .4, x, z)], 6, chev)
     elif coif == "court":
         s.loft([(1.92, .12, .13, 0, -.03), (1.84, .21, .21, 0, -.03), (1.70, .225, .20, 0, -.06)], 8, chev)
+    elif coif == "chauve": pass
+    elif coif == "queue":
+        s.loft([(1.95, .11, .12, 0, -.03), (1.87, .22, .22, 0, -.02), (1.74, .24, .20, 0, -.05)], 8, chev)
+        s.loft([(1.95, .05, .05, .20, -.16), (1.86, .11, .10, .27, -.18), (1.60, .09, .08, .31, -.16), (1.42, .03, .03, .30, -.12)], 6, chev)
+    elif coif == "carre":
+        s.loft([(1.95, .11, .12, 0, -.01), (1.87, .22, .23, 0, 0), (1.755, .25, .245, 0, 0)], 8, chev)
+        for g in (-1, 1): s.loft([(1.80, .07, .17, .19 * g, -.03), (1.60, .085, .17, .225 * g, -.02), (1.42, .09, .16, .24 * g, .0)], 6, chev)
+        s.loft([(1.80, .2, .10, 0, -.14), (1.42, .2, .09, 0, -.15)], 6, chev)
     elif coif == "bol":
         s.loft([(1.95, .11, .12, 0, -.01), (1.87, .22, .23, 0, 0), (1.745, .25, .25, 0, 0)], 8, chev)
         s.loft([(1.76, .245, .17, 0, -.09), (1.52, .23, .15, 0, -.10)], 8, chev)

@@ -1,21 +1,34 @@
 /* Les clics et le démarrage. */
-const MISSIONS = ["Préparer", "Comparer", "Ouvrir", "Fermer"];
 document.addEventListener("click", e => {
+  if (ignorerClic) return;
   const b = e.target.closest("button");
   if (!b) return;
   const d = b.dataset;
   if ("fermer" in d) fermerPopup();
-  else if ("aide" in d) popupConsigne();
+  else if ("jouer" in d) { oublier(); partie = neuve(); popupBut("C’est parti !", entrerMission); }
+  else if ("continuer" in d) { partie = sauvegarde() || neuve(); entrerMission(false); }
+  else if ("aideGenerale" in d) popupBut("J’ai compris", null);
+  else if ("aide" in d) popupMission(false);
+  else if ("menu" in d) aller("menu");
   else if ("bulle" in d) redemander();
+  else if (d.ouvrir) ouvrir(d.ouvrir);
+  else if (d.repondre) (partie.mission === 0 ? repondreRayon : repondreComparaison)(d.repondre, d.valeur);
   else if (d.proposer) proposer(d.proposer);
   else if (d.prouver) prouver(d.prouver);
+  else if (d.carte) { choisie = choisie === d.carte ? null : d.carte; message = null; afficher(); }
+  else if (d.depot) deposer(choisie, d.depot);
 });
 $("popup").addEventListener("cancel", e => { e.preventDefault(); fermerPopup(); });
 
-$("picto-mission").innerHTML = dessin("caisse");
-$("missions").innerHTML = MISSIONS.map((m, i) => `<li class="${i < 2 ? "faite" : ""}" ${i === 2 ? 'aria-current="step"' : ""}>${i < 2 ? dessin("oui") : ""}${i + 1}. ${m}</li>`).join("");
-// Les images des humeurs sont chargées d'avance : le client réagit sans clignoter.
-const chargees = [];
-function charger(nom) { const i = new Image(); i.src = `images/${nom}.png`; i.decode().catch(() => {}); chargees.push(i); }
-for (const c of CLIENTS) for (const h of ["neutre", "content", "fache"]) charger(`client-${c.tete}-0-${h}`);
-nouvellePartie();
+/* Raccourci du professeur : #mission-3 à la fin de l'adresse ouvre directement la mission 3 (ou #fin). */
+function raccourci() {
+  const m = /^#mission-([1-4])$/.exec(location.hash);
+  if (location.hash !== "#fin" && !m) return false;
+  partie = neuve();
+  if (!m) { aller("fin"); return true; }
+  partie.mission = Number(m[1]) - 1;
+  entrerMission();
+  return true;
+}
+addEventListener("hashchange", raccourci);
+if (!raccourci()) afficher();
