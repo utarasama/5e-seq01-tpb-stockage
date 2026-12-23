@@ -33,12 +33,12 @@ def cartouche(s, o, l, h, fond, ry=-.2, face=None):
     s.repere(o, ry); s.boite(-l, l, 0, h, -.02, .02, coque(fond), face=face, amb=.85)
 
 
-def disque(s, o, r=.16, tour=0., ry=-.25, raye=False):
+def disque(s, o, r=.16, tour=0., ry=-.25, raye=None):
     s.repere(o, ry)
     d = np.zeros((32, 32, 3)); d[:] = hexa('#b8bccc'); a = (ang + tour + math.pi) % (2 * math.pi) - math.pi
     for q, c in ((-2.4, '#f4f4fa'), (.75, '#f4f4fa'), (-1.6, '#9ad0f0'), (1.5, '#e4a8d8'), (-.9, '#f4e49c')): d[abs(a - q) < .32] = hexa(c)
     if raye:
-        for c0, pente in ((24, .5), (28, .35), (33, .6)):            # trois rayures en travers, sous le centre
+        for c0, pente in {"bas": ((24, .5), (28, .35), (33, .6)), "haut": ((3, -.15), (6, .2), (8.5, -.1))}[raye]:
             d[(abs(yy + pente * (xx - 15.5) - c0) < .75) & (r2 > 45)] = hexa('#2a2a38')
     d[r2 < 40] = hexa('#7c8098'); d[r2 > 225] = hexa('#7c8098')
     s.quad((-r, 2 * r, -.05), (r, 2 * r, -.05), (r, 0, .03), (-r, 0, .03), d, al=(r2 < 256) & (r2 > 9), lit=False)
@@ -130,10 +130,10 @@ def ouverte(s, nom, k):
 
 
 # ---------- Le service après-vente : l'objet en bon état, ou en panne ----------
-def contacts(sales):
+def contacts(sales, fond='#8c8c98', teinte='#ffd23f'):
     """Le devant d'une cartouche, avec de grands contacts dorés en bas."""
-    c = Textures(4).bruit('#8c8c98', 5)
-    c[5:19, 4:28] = hexa('#ffd23f'); c[9:15, 9:23] = hexa('#d8402f')
+    c = Textures(4).bruit(fond, 5)
+    c[5:19, 4:28] = hexa(teinte); c[9:15, 9:23] = hexa('#d8402f')
     c[22:32, 3:29] = hexa('#2f7a44')
     for x in range(4, 28, 4): c[23:32, x:x + 3] = hexa('#f0c83a')
     if sales:
@@ -156,6 +156,11 @@ def rangement(plein):
 
 
 def a_reparer(s, nom, panne):
-    if nom == "cartouche": s.repere((0, .14, -3.0), 0); s.boite(-.33, .33, 0, .68, -.03, .03, Textures(4).bruit('#8c8c98', 5), face=contacts(panne), amb=.9)
-    elif nom == "disque": disque(s, (0, .13, -3.0), .345, .3, 0, raye=panne)
-    else: portable(s, (0, .06, -3.0), 1.02, ('#2e2e3c', '#2e2e3c'), True, ry=0, ecran=rangement(panne))
+    if nom == "cartouche-grise": s.repere((0, .14, -3.0), 0); s.boite(-.33, .33, 0, .68, -.03, .03, Textures(4).bruit('#8c8c98', 5), face=contacts(panne), amb=.9)
+    elif nom == "cartouche-noire": s.repere((0, .14, -3.0), 0); s.boite(-.24, .24, 0, .68, -.03, .03, Textures(4).bruit('#3a3a48', 5), face=contacts(panne, '#3a3a48', '#f2cf9c'), amb=.9)
+    elif nom.startswith("disque"): disque(s, (0, .13, -3.0), .345, .3 if nom.endswith("bas") else 2.1, 0, raye=nom[7:] if panne else None)
+    elif nom == "memoire-portable": portable(s, (0, .06, -3.0), 1.02, ('#2e2e3c', '#2e2e3c'), True, ry=0, ecran=rangement(panne))
+    else:                                                     # la console de salon, à côté de son téléviseur
+        s.repere((-.17, .14, -3.0), 0)
+        s.boite(-.36, .36, .13, .66, -.03, .03, NOIR, face=rangement(panne), amb=.9); s.boite(-.05, .05, .03, .13, -.02, .02, GRIS); s.boite(-.20, .20, 0, .03, -.06, .06, GRIS)
+        ps5(s, (.34, .15, -3.0), .52, ry=-.4)

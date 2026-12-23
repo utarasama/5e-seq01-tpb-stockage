@@ -53,7 +53,7 @@ function validerClient() {
   } else {
     b.gagne = true;
     message = { type: "juste", texte: `Bravo ! Une seule console possible : ${p.nom}.` };
-    plusTard(2400, clientSuivant);
+    plusTard(1800, clientSuivant);
   }
   afficher();
 }

@@ -48,6 +48,6 @@ function mission2() {
     : `<div class="verrou" data-cle="v-${q.id}">Question ${i + 1}</div>`).join("");
   return `${consigne("Lisez le tableau, puis répondez à la question.", "loupe", `${nbReussies(QUESTIONS)} sur 3`)}<div class="magasin">${vue("decor", false)}
     <section class="comparateur"><table><thead><tr><td></td>${PRODUITS.map(p => `<th scope="col"><span><img src="images/produit-${p.id}.png" alt="">${p.court}</span></th>`).join("")}</tr></thead>
-      <tbody>${ligne("ou", "Où est rangé le jeu", p => p.ou[0].toUpperCase() + p.ou.slice(1))}${LIGNES.map(([cle, titre]) => ligne(cle, titre, p => cle === "stockage" ? enOctets(p.etiquette[cle]) : `<span class="${p.etiquette[cle] === "Oui" ? "oui" : "non"}">${p.etiquette[cle]}</span>`)).join("")}</tbody></table>
+      <tbody>${ligne("ou", "Où est rangé le jeu", p => p.ou[0].toUpperCase() + p.ou.slice(1))}${LIGNES.map(([cle, titre]) => ligne(cle, titre, p => cle === "stockage" ? enOctets(p.etiquette[cle]) : p.etiquette[cle])).join("")}</tbody></table>
       <div class="questions">${cartes}</div></section></div>`;
 }

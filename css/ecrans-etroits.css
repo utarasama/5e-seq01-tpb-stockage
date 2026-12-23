@@ -30,7 +30,7 @@
   .ligne { font-size: .95rem; }
   .reparation { order: 3; width: auto; } .objets { gap: .5rem; } figcaption { font-size: .9rem; }
   .comparateur { position: static; order: 3; margin: 0 .5rem; }
-  .comparateur { overflow-x: auto; } table { font-size: .8rem; } tbody td { font-size: .62rem; } table tr > :first-child { width: 21%; } thead th span { flex-direction: column; text-align: center; font-size: .72rem; } table td, table th { padding: .2rem .1rem; } thead img { width: 2.4rem; } .oui, .non { min-width: 2.2rem; }
+  .comparateur { overflow-x: auto; } table { font-size: .8rem; } tbody td { font-size: .62rem; } table tr > :first-child { width: 21%; } thead th span { flex-direction: column; text-align: center; font-size: .72rem; } table td, table th { padding: .2rem .1rem; } thead img { width: 2.4rem; }
   .questions { grid-template-columns: 1fr; }
   .reserve { grid-template-columns: 1fr 1fr; } .mot { min-height: 44px; }
   .enseigne { border-radius: 0; } .enseigne h1 { font-size: 1.25rem; }

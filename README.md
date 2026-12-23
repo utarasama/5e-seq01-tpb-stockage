@@ -13,7 +13,7 @@ TP de technologie 5e : tenir un rayon de jeux vidéo et conseiller les clients e
 
 Le **bonus** s'ouvre depuis l'écran « TP terminé ». Il a deux défis.
 
-- **Le service après-vente** : trois clients rapportent un objet en panne. L'élève le compare à un modèle en bon état, clique sur la partie en panne, puis choisit le remède. Contacts sales pour la cartouche, rayures pour le disque, mémoire interne pleine pour le jeu téléchargé.
+- **Le service après-vente** : 6 clients rapportent un objet en panne. Ils sont tirés au hasard parmi 18, un par objet : deux cartouches, deux disques, deux consoles à la mémoire pleine. L'élève le compare à un modèle en bon état, clique sur la partie en panne, puis choisit le remède. Contacts sales pour la cartouche, rayures pour le disque, mémoire interne pleine pour le jeu téléchargé.
 - **« À vous d'inventer le client »** : une console est imposée, et l'élève choisit de 1 à 3 besoins. C'est gagné si cette console est la seule à convenir ; sinon, les autres consoles possibles s'allument. L'ordre est tiré au hasard, sauf la Super Nintendo, toujours en dernier : c'est la seule qui demande 3 besoins.
 
 Les 7 clients sont **tirés au hasard** parmi 20, du plus simple au plus difficile. Chaque tirage oblige à se servir au moins une fois de la cartouche, du disque et du jeu téléchargé. Un groupe qui perd ses 3 cœurs reçoit d'autres clients.
@@ -35,7 +35,7 @@ Modifiez les fichiers, enregistrez, puis rechargez la page. Il n'y a rien à ins
 | Les demandes des clients, leurs réactions, ce qu'ils exigent, le tirage au hasard | `js/clients.js` |
 | Les consoles, leur étiquette et leur fiche | `js/produits.js` |
 | Une mission : questions, aides, mots à placer, nombre de cœurs | `js/mission1.js` à `js/mission4.js` |
-| Les pannes et les remèdes du bonus | `js/sav.js` |
+| Les 18 clients du service après-vente, les pannes et les remèdes | `js/sav.js` |
 | Les besoins proposés dans le bonus | `js/bonus.js` |
 | Les textes des pop-ups de mission | `js/textes.js` |
 | Le menu et l'écran de fin | `js/menu.js` |

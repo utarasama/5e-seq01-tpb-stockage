@@ -163,8 +163,8 @@ def interieurs():
 
 
 def pannes():
-    """Bonus : les trois objets du service après-vente, en panne et en bon état."""
-    for nom in ("cartouche", "disque", "memoire"):
+    """Bonus : les six objets du service après-vente, en panne et en bon état."""
+    for nom in ("cartouche-grise", "cartouche-noire", "disque-bas", "disque-haut", "memoire-portable", "memoire-tele"):
         for etat in ("panne", "ok"):
             s = Scene(Camera(112, 84, 300., 56, 43, .47)); a_reparer(s, nom, etat == "panne"); enregistrer(s.rendre(), f"sav-{nom}-{etat}")
 

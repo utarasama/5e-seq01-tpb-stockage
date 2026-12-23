@@ -37,7 +37,7 @@ function raccourci() {
   partie = neuve();
   if (location.hash.startsWith("#bonus")) {
     partie.mission = MISSIONS.length - 1;
-    if (location.hash === "#bonus-2") partie.sav = { ...savNeuf(), rang: PANNES.length - 1, reparee: true };
+    if (location.hash === "#bonus-2") partie.sav = { ...savNeuf(), rang: Object.keys(OBJETS).length - 1, reparee: true };
     entrerBonus();
     return true;
   }
