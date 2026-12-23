@@ -1,0 +1,59 @@
+@font-face { font-family: Lexend; font-weight: 400; src: url(../polices/lexend-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Lexend; font-weight: 700; src: url(../polices/lexend-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Press Start 2P"; src: url(../polices/press-start-2p-latin-400-normal.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --encre: #22223b; --jaune: #ffd23f; --rouge: #d8402f; --bleu: #2f76b5; --vert: #2f8a4b; --clair: #eef0f5;
+}
+* { box-sizing: border-box; min-width: 0; }
+/* Tout est en rem : l'écran entier s'agrandit avec la fenêtre du navigateur. */
+html { height: 100%; font-size: clamp(11px, min(1.17vw, 2.38vh), 34px); }
+body {
+  margin: 0; overflow-x: clip; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+  font: 1rem/1.5 Lexend, Verdana, sans-serif; color: var(--encre);
+  background: linear-gradient(#4a5a9c, #c79ab0 65%, #f2cf9c) fixed;
+}
+h1, h2, h3, p, ol { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 4px solid var(--bleu); outline-offset: 2px; }
+svg { display: block; }
+.pixels { shape-rendering: crispEdges; }
+
+/* Bandeau */
+header { width: 84rem; display: flex; align-items: stretch; background: #fff; border: 4px solid var(--encre); border-radius: .7rem; overflow: hidden; }
+.picto { flex: none; width: 4rem; padding: .7rem; background: var(--jaune); border-right: 4px solid var(--encre); display: grid; place-items: center; }
+.picto svg { width: 100%; }
+.titre { padding: .4rem 1rem .3rem; flex: 1; }
+.niveau { font: .75rem/1.4 "Press Start 2P", monospace; color: var(--rouge); text-transform: uppercase; }
+.nom-tp { font-size: 1.45rem; line-height: 1.25; font-weight: 700; }
+.missions { list-style: none; display: flex; align-items: center; gap: .5rem; padding: 0 1rem; }
+.missions li { display: flex; align-items: center; gap: .35rem; border: 3px solid #6d7086; border-radius: .4rem; padding: .25rem .65rem; font-size: 1rem; color: #565970; }
+.missions li[aria-current] { background: var(--jaune); border-color: var(--encre); color: var(--encre); font-weight: 700; }
+.missions { flex: none; }
+.missions .faite { border-color: var(--vert); }
+.missions svg { width: .9rem; }
+.aide { border: 0; border-left: 4px solid var(--encre); background: var(--jaune); font-weight: 700; font-size: 1.4rem; width: 4rem; }
+.menu-bouton { background: #fff; font-size: 1rem; width: 5rem; }
+.aide:hover { background: #ffe48a; }
+
+/* Consigne et cœurs */
+.consigne { position: relative; z-index: 2; background: var(--jaune); border: 4px solid var(--encre); border-bottom: 0; border-radius: .7rem .7rem 0 0; padding: .3rem .9rem; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: .7rem; min-height: 3.3rem; transition: background-color .25s; }
+.consigne > svg { width: 1.7rem; max-height: 2rem; flex: none; }
+.consigne > span:not(.coeurs, .souris) { flex: 1; line-height: 1.3; }
+.consigne.erreur { background: #fbdcd6; }
+.consigne.juste { background: #9fe0b0; }
+.compteur { flex: none; }
+.coeurs { flex: none; display: flex; gap: .35rem; background: #fff; border: 3px solid var(--encre); border-radius: .4rem; padding: .3rem .5rem; }
+.coeurs svg { width: 2rem; }
+.coeur { position: relative; }
+/* Un cœur perdu : il grossit, se brise en deux, et un grand « −1 » apparaît à côté. */
+.moitie { position: absolute; inset: 0; z-index: 3; clip-path: polygon(0 0, 50% 0, 38% 35%, 60% 60%, 50% 100%, 0 100%); animation: brise 1.3s forwards; }
+.droite { --sens: 1; clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%, 60% 60%, 38% 35%); }
+@keyframes brise {
+  0% { transform: none; } 18%, 30% { transform: scale(1.7); }
+  45% { transform: translateX(calc(var(--sens, -1) * .6rem)) scale(1.7) rotate(calc(var(--sens, -1) * 12deg)); opacity: 1; }
+  100% { transform: translate(calc(var(--sens, -1) * 1.8rem), 4.5rem) scale(1.5) rotate(calc(var(--sens, -1) * 70deg)); opacity: 0; }
+}
+.moins { flex: none; font: 2.5rem/1 "Press Start 2P", monospace; color: #fff; background: var(--rouge); border-radius: .5rem; padding: .35rem .3rem .15rem .6rem; animation: moins .45s steps(5); }
+@keyframes moins { 0% { transform: scale(2.4); } 60% { transform: scale(.9); } }

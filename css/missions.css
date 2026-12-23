@@ -1,0 +1,102 @@
+/* Badge « Élève 1 ou 2 » */
+.souris { flex: none; background: #fff; display: flex; align-items: center; gap: .4rem; border: 3px solid var(--encre); border-radius: .4rem; padding: .15rem .6rem; font-size: 1rem; min-height: 2.4rem; }
+.souris svg { width: 1.1rem; }
+
+/* Le panneau de droite : console ouverte (mission 1) ou bilan (mission 4) */
+.atelier { position: absolute; left: calc(289 * var(--p)); right: calc(5 * var(--p)); top: calc(5 * var(--p)); bottom: calc(3 * var(--p)); background: #fff; border: 4px solid var(--encre); border-radius: .7rem; padding: .4rem .8rem .7rem; display: flex; flex-direction: column; animation: pose .25s steps(4); }
+.atelier h2 { font-size: 1.3rem; line-height: 1.4; text-align: center; }
+.interieur { width: calc(112 * var(--p)); height: calc(84 * var(--p)); margin: 0 auto .3rem; background: #3a4a7c; border: 3px solid var(--encre); border-radius: .4rem; overflow: hidden; box-sizing: content-box; flex: none; }
+.interieur img { display: block; width: 400%; height: 100%; animation: ouvrir 2s steps(4) infinite; }
+@keyframes ouvrir { to { transform: translateX(-100%); } }
+[data-cle="atelier-xbox"] .interieur img { animation-duration: .6s; }
+.atelier ul { margin: 0; padding: 0 0 0 1.2rem; font-size: 1.08rem; line-height: 1.38; flex: 1; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend { padding: 0; font-weight: 700; font-size: 1.2rem; line-height: 1.3; margin-bottom: .35rem; }
+.choix { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; }
+.choix button { position: relative; background: #fff; border: 3px solid var(--encre); border-radius: .5rem; box-shadow: 0 .25rem 0 var(--encre); font-weight: 700; font-size: 1.05rem; line-height: 1.2; padding: .35rem .3rem; min-height: 3.6rem; display: flex; align-items: center; justify-content: center; gap: .3rem; transition: background-color .25s; }
+.choix .dessin { flex: none; } .choix .dessin svg { display: block; width: 1.5rem; }
+.choix button:hover:enabled { background: #fff0b8; }
+.choix button:disabled { cursor: default; color: inherit; box-shadow: none; }
+.choix .bon { background: #9fe0b0; border-color: var(--vert); }
+.choix .faux { background: #fbdcd6; border-color: var(--rouge); }
+.pret { display: flex; align-items: center; justify-content: center; gap: .6rem; font-weight: 700; font-size: 1.2rem; min-height: 3.6rem; background: #d3efd9; border-radius: .5rem; }
+.pret svg { width: 1.6rem; }
+/* L'étiquette qui se remplit */
+.ligne { display: flex; align-items: center; justify-content: space-between; gap: .5rem; background: var(--clair); border: 3px solid var(--encre); border-radius: .4rem; padding: .2rem .6rem; font-size: 1.05rem; line-height: 1.25; transition: background-color .25s; }
+.ligne.vide { border-style: dashed; border-color: #6d7086; background: #fff; }
+.ligne.active { background: var(--jaune); border-color: var(--encre); }
+.rayon .marque { right: .1rem; top: .3rem; } .rayon .marque svg { width: 1.5rem; }
+.rayon .appel .nom { animation: appel 1.4s steps(2) infinite; }
+@keyframes appel { 50% { background: var(--jaune); } }
+.rayon button:disabled { cursor: default; color: inherit; }
+.rayon button:disabled:hover { background: none; } .rayon button:disabled:hover .nom { background: #fff; }
+
+/* Mission 2 : le tableau et les trois questions */
+.comparateur { position: absolute; inset: calc(4 * var(--p)); background: #fff; border: 4px solid var(--encre); border-radius: .7rem; padding: .3rem .8rem .7rem; display: flex; flex-direction: column; gap: .5rem; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 1.1rem; line-height: 1.3; }
+table td, table th { text-align: center; padding: .14rem .4rem; }
+table tr > :first-child { width: 24%; }
+tbody th { text-align: left; font-weight: 400; }
+tbody td { font-weight: 700; }
+tbody tr:nth-child(odd) { background: var(--clair); }
+tbody tr.indice { background: var(--jaune); box-shadow: 0 0 0 3px var(--rouge); }
+thead th span { display: flex; align-items: center; justify-content: center; gap: .5rem; text-align: left; line-height: 1.15; }
+thead img { width: 3.4rem; background: #3a4a7c; border-radius: .3rem; }
+.questions { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+.questions > * { border: 3px solid var(--encre); border-radius: .5rem; padding: .4rem .7rem .5rem; background: var(--clair); }
+.questions fieldset { display: flex; flex-direction: column; }
+.questions legend { float: left; font-size: 1.1rem; }
+.questions .choix { flex: 1; grid-auto-flow: row; gap: .35rem; }
+.questions .choix button { min-height: 1.9rem; padding: .1rem .4rem; box-shadow: none; }
+.questions .choix .marque { right: .3rem; top: 50%; transform: translateY(-50%); }
+.questions .reponse { background: #d3efd9; border-color: var(--vert); display: flex; flex-direction: column; justify-content: center; gap: .3rem; animation: pose .25s steps(4); }
+.reponse h3 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: .5rem; } .reponse svg { width: 1.4rem; flex: none; }
+.reponse p { font-size: 1.12rem; line-height: 1.35; }
+.verrou { display: grid; place-items: center; color: #565970; border-style: dashed !important; border-color: #6d7086 !important; }
+
+/* Mission 4 : les mots à glisser dans le bilan */
+.reserve { flex: 1; display: grid; grid-template-columns: repeat(4, auto); gap: .5rem; }
+.mot { background: var(--jaune); border: 3px solid var(--encre); border-radius: .4rem; font-weight: 700; font-size: 1.15rem; line-height: 1.2; padding: .2rem .5rem; cursor: grab; touch-action: none; box-shadow: 0 .2rem 0 var(--encre); }
+.mot:hover { background: #ffe48a; }
+.mot[aria-pressed=true] { background: #fff; outline: 4px solid var(--bleu); }
+.mot.partie { opacity: .3; }
+.fantome { position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none; margin: 0; }
+.ticket { padding: .6rem 1.2rem; justify-content: space-between; }
+.ticket h2 { border-bottom: 3px dashed var(--encre); padding-bottom: .3rem; }
+.ticket p { font-size: 1.25rem; line-height: 2.05; }
+.ticket .puce { display: flex; align-items: center; gap: .8rem; line-height: 1.95; } .ticket .dessin { flex: none; } .ticket .dessin svg { width: 2.2rem; }
+.trou { display: inline-block; min-width: 9rem; border: 3px dashed #6d7086; border-radius: .4rem; background: var(--clair); font-weight: 700; line-height: 1.6; vertical-align: baseline; padding: 0 .4rem; }
+.trou:hover, .trou.survol { background: #fff0b8; border-color: var(--encre); }
+.place { white-space: nowrap; background: #9fe0b0; border-radius: .3rem; padding: .1rem .4rem; line-height: 1.5; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Bonus : inventer le client */
+.rayon .aussi { box-shadow: 0 0 0 4px var(--rouge); background: rgb(255 210 63 / .45); }
+.rayon .aussi .nom { animation: appel 1s steps(2) infinite; }
+.ligne.faux { background: #fbdcd6; border-color: var(--rouge); }
+.inventer { gap: .4rem; }
+.invente { display: flex; align-items: center; gap: 1.2rem; flex: 1; background: #8fd3f4; border: 3px solid var(--encre); border-radius: .5rem; padding: 0 .7rem 0 0; overflow: hidden; }
+.portrait { --p: .1rem; flex: none; align-self: flex-end; width: 6.6rem; display: flex; justify-content: center; }
+.portrait .personnage { height: calc(76 * var(--p)); } .portrait img { image-rendering: pixelated; }
+.paroles { flex: 1; position: relative; background: #fff; border: 3px solid var(--encre); border-radius: .7rem; padding: .2rem .6rem; font-weight: 700; font-size: 1rem; line-height: 1.25; }
+.paroles::before { content: ""; position: absolute; right: 100%; top: 50%; border: solid transparent; border-width: .6rem .9rem .6rem 0; border-right-color: var(--encre); transform: translateY(-50%); }
+.paroles.content { background: #d3efd9; }
+.besoins { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .5rem; }
+.besoins button { position: relative; background: var(--clair); border: 3px solid var(--encre); border-radius: .4rem; padding: .15rem .6rem; min-height: 3.1rem; font-size: 1.05rem; line-height: 1.25; text-align: left; }
+.besoins button:hover:enabled { background: #fff0b8; }
+.besoins button[aria-pressed=true] { background: var(--jaune); }
+.besoins button:disabled { cursor: default; color: inherit; } .besoins button[aria-pressed=false]:disabled { opacity: .5; }
+.besoins .faux[aria-pressed] { background: #fbdcd6; border-color: var(--rouge); }
+.besoins .bon[aria-pressed] { background: #9fe0b0; border-color: var(--vert); }
+.inventer .action { margin: 0; align-self: center; font-size: 1.2rem; padding: .3rem 2rem; } .inventer .action:disabled { opacity: .45; cursor: default; }
+
+/* Bonus : le service après-vente, à gauche du client */
+.reparation { left: calc(5 * var(--p)); right: auto; width: calc(204 * var(--p)); gap: .4rem; }
+.objets { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.objets figure { margin: 0; text-align: center; } figcaption { font-size: 1.05rem; font-weight: 700; line-height: 1.6; }
+.photo { position: relative; background: #3a4a7c; border: 3px solid var(--encre); border-radius: .5rem; } .photo img { display: block; width: 100%; }
+.zone { position: absolute; padding: 0; background: none; border: 3px dashed rgb(255 255 255 / .75); border-radius: .4rem; }
+.zone:hover:enabled { background: rgb(255 210 63 / .35); border: 3px solid var(--jaune); }
+.zone.bon { border: 4px solid #5fdc86; } .zone.faux { border: 3px solid var(--rouge); background: rgb(251 220 214 / .35); }
+.reparation fieldset { flex: 1; display: flex; flex-direction: column; } .reparation legend { float: left; }
+.reparation .choix { flex: 1; grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.reparation .verrou { flex: 1; border: 3px dashed; border-radius: .5rem; background: var(--clair); font-size: 1.15rem; }
