@@ -13,7 +13,7 @@ TP de technologie 5e : tenir un rayon de jeux vidéo et conseiller les clients e
 
 Le **bonus** s'ouvre depuis l'écran « TP terminé ». Il a deux défis.
 
-- **Le service après-vente** : 6 clients rapportent un objet en panne. Ils sont tirés au hasard parmi 18, un par objet : deux cartouches, deux disques, deux consoles à la mémoire pleine. L'élève le compare à un modèle en bon état, clique sur la partie en panne, puis choisit le remède. Contacts sales pour la cartouche, rayures pour le disque, mémoire interne pleine pour le jeu téléchargé.
+- **Le service après-vente** : 6 clients rapportent un objet en panne, tirés au hasard parmi 45 : 3 supports de stockage (cartouche, disque, mémoire interne) et 3 manettes (joystick, joystick analogique, manette Wii), dans un ordre mélangé. L'élève compare l'objet à un modèle en bon état, clique sur la partie en panne, puis choisit le remède. Pour une manette, une vieille télé montre en plus le héros qui réagit à la panne et le signal envoyé, de 0 à 100 % ; une fois réparée, il danse de joie. Il y a 9 pannes de manettes, 3 par manette.
 - **« À vous d'inventer le client »** : une console est imposée, et l'élève choisit de 1 à 3 besoins. C'est gagné si cette console est la seule à convenir ; sinon, les autres consoles possibles s'allument. L'ordre est tiré au hasard, sauf la Super Nintendo, toujours en dernier : c'est la seule qui demande 3 besoins.
 
 Les 7 clients sont **tirés au hasard** parmi 20, du plus simple au plus difficile. Chaque tirage oblige à se servir au moins une fois de la cartouche, du disque et du jeu téléchargé. Un groupe qui perd ses 3 cœurs reçoit d'autres clients.
@@ -35,7 +35,10 @@ Modifiez les fichiers, enregistrez, puis rechargez la page. Il n'y a rien à ins
 | Les demandes des clients, leurs réactions, ce qu'ils exigent, le tirage au hasard | `js/clients.js` |
 | Les consoles, leur étiquette et leur fiche | `js/produits.js` |
 | Une mission : questions, aides, mots à placer, nombre de cœurs | `js/mission1.js` à `js/mission4.js` |
-| Les 18 clients du service après-vente, les pannes et les remèdes | `js/sav.js` |
+| Les 45 clients du service après-vente, les pannes et les remèdes | `js/pannes.js` |
+| Le dessin des manettes ouvertes et de leurs pannes | `js/manettes.js` |
+| Les réactions du héros sur la vieille télé | `js/tele.js` |
+| Le déroulé du service après-vente | `js/sav.js` |
 | Les besoins proposés dans le bonus | `js/bonus.js` |
 | Les textes des pop-ups de mission | `js/textes.js` |
 | Le menu et l'écran de fin | `js/menu.js` |
@@ -68,7 +71,23 @@ Vérifié le 23/12/2026. On compare ici les jeux en boîte et les jeux télécha
 - « Le jeu peut se prêter » veut dire : donner la cartouche ou le disque de la main à la main.
 - Mission 2 : une console portable à disque a existé, la PSP, sortie au Japon en décembre 2004 ([Wikipedia](https://en.wikipedia.org/wiki/Universal_Media_Disc)). Un lecteur prend de la place, use la batterie et peut sauter ([SVG](https://svg.com/137368/the-real-reason-nintendo-ditched-discs-for-the-switch/)).
 - Bonus : une cartouche sale se nettoie avec un peu d'alcool, et il ne faut pas souffler dessus ([iFixit](https://www.ifixit.com/Wiki/Super_Nintendo_Troubleshooting)). La Xbox Series X copie le jeu avant d'y jouer : le client dit donc que la console ne lit plus le disque, et non que la partie se bloque.
-- Programme : « Repérer visuellement une pièce défectueuse » est un repère de 5e (BO n° 9 du 29 février 2024, « Identifier un dysfonctionnement d'un objet technique et y remédier »). Le magasin et les trois pannes sont un choix du TP.
+- Programme : « Repérer visuellement une pièce défectueuse » est un repère de 5e (BO n° 9 du 29 février 2024, « Identifier un dysfonctionnement d'un objet technique et y remédier »). Le magasin et les pannes sont un choix du TP.
+
+Les 9 pannes de manettes (vérifié le 24/12/2026) :
+
+| Manette | Panne | Ce que fait le héros | Remède | Réaliste ? |
+|---|---|---|---|---|
+| Joystick | Du soda colle le contact | Il court sans s'arrêter | Nettoyer | Plausible, sans source précise |
+| Joystick | Le contact est rouillé | Il a le hoquet | Nettoyer | Oui : directions intermittentes, contacts à nettoyer ([Retro Repairs](https://retrorepairsandrefurbs.com/2021/01/03/cheetah-125-joystick-repairs/)) |
+| Joystick | La lamelle est tordue | Il s'assoit et bâille | Redresser | Plausible, sans source précise |
+| Joystick analogique | La résistance est usée | Il part tout seul | Changer la résistance | Oui : cause connue du « drift » ([iFixit](https://www.ifixit.com/News/48944)) |
+| Joystick analogique | Il y a de la poussière | Il grelotte | Nettoyer | Oui (même source) |
+| Joystick analogique | Un ressort est cassé | Il continue quand on lâche | Changer le ressort | La source parle d'un ressort fatigué ; « cassé » se voit mieux |
+| Manette Wii | Les pattes du capteur sont décollées | Il boude | Ressouder | Plausible, sans source précise |
+| Manette Wii | La masse du capteur est bloquée | Il fait la roue | Changer le capteur | Plausible, sans source précise |
+| Manette Wii | Les piles ont coulé | Il est gris | Nettoyer, changer les piles | Panne courante, sans source précise |
+
+Les dessins sont simplifiés et agrandis : dans une vraie manette Wii, le capteur est une puce de quelques millimètres. Dans un vrai joystick, une panne se répare souvent en changeant tout le bloc.
 
 ## Crédits
 
