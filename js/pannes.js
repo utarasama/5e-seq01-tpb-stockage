@@ -27,7 +27,7 @@ const GROUPES = {
     { id: "piles", texte: "Changer les piles", aide: "Ce joystick n’a pas de piles : un fil le relie à la console." },
     RACHETER] },
   resistance: { nom: "Joystick analogique", manette: true, geste: "On pousse !", remedes: [
-    { id: "bombe", texte: "Nettoyer avec une bombe pour électronique", aide: "Rien n’est sale ici : une pièce est usée ou cassée." },
+    { id: "bombe", texte: "Nettoyer avec une bombe à air sec", aide: "Rien n’est sale ici : une pièce est usée ou cassée." },
     { id: "bloc", texte: "Changer le bloc du joystick", aide: "Aucune pièce n’est usée ni cassée. Un remède plus simple suffit." },
     { id: "piles", texte: "Changer les piles", aide: "La manette s’allume : les piles ne sont pas en cause." },
     RACHETER] },
