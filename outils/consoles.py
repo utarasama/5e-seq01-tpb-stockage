@@ -37,7 +37,10 @@ def disque(s, o, r=.16, tour=0., ry=-.25, raye=None):
     s.repere(o, ry)
     d = np.zeros((32, 32, 3)); d[:] = hexa('#b8bccc'); a = (ang + tour + math.pi) % (2 * math.pi) - math.pi
     for q, c in ((-2.4, '#f4f4fa'), (.75, '#f4f4fa'), (-1.6, '#9ad0f0'), (1.5, '#e4a8d8'), (-.9, '#f4e49c')): d[abs(a - q) < .32] = hexa(c)
-    if raye:
+    if raye == "confiture":                                   # trois traces de doigts, en haut
+        for x, y, q in ((8, 9, 3.6), (13, 6, 3.4), (19, 5, 3), (11, 11, 2.6), (24, 9, 2.8), (21, 8, 2)): d[((xx - x) ** 2 + (yy - y) ** 2 < q * q)] = hexa('#a01c3c')
+        for x, y in ((7, 8), (13, 5), (19, 4), (24, 8)): d[y:y + 2, x:x + 1] = hexa('#f08a9c')
+    elif raye:
         for c0, pente in {"bas": ((24, .5), (28, .35), (33, .6)), "haut": ((3, -.15), (6, .2), (8.5, -.1))}[raye]:
             d[(abs(yy + pente * (xx - 15.5) - c0) < .75) & (r2 > 45)] = hexa('#2a2a38')
     d[r2 < 40] = hexa('#7c8098'); d[r2 > 225] = hexa('#7c8098')
@@ -143,22 +146,27 @@ def contacts(sales, fond='#8c8c98', teinte='#ffd23f'):
     return c
 
 
-def rangement(plein):
-    """L'écran de stockage : une case par jeu, et la jauge de la mémoire interne."""
+def rangement(plein, abime=False):
+    """L'écran de stockage : une case par jeu, et la jauge de la mémoire interne. abime : un des jeux est illisible."""
     e = NOIR.copy(); e[2:30, 2:30] = hexa('#1c2440')
     jeux = ('#f04a3c', '#22b4dc', '#ffd23f', '#5a9a40', '#e4a8d8', '#8c4fc4', '#f2cf9c', '#4a7ac8', '#f08a3c', '#9ad0f0', '#d8402f', '#3cb45a')
     for i, c in enumerate(jeux):
         x, y = 3 + 7 * (i % 4), 4 + 6 * (i // 4)
         e[y:y + 5, x:x + 5] = hexa(c) if plein or i < 7 else hexa('#343e62')
+    if abime:                                                 # la case du 6e jeu : des morceaux mélangés et un point d'exclamation
+        case = e[9:16, 9:16]; case[:] = hexa('#ff3020'); case[1:6, 1:6] = hexa('#0c0c14')
+        case[1:4, 3:4] = case[5:6, 3:4] = hexa('#ffd23f'); case[2, 1] = case[4, 5] = hexa('#8c4fc4'); case[4, 1] = case[1, 5] = hexa('#22b4dc')
     e[23:28, 3:29] = hexa('#f4f4fa'); e[24:27, 4:28] = hexa('#343e62')
     e[24:27, 4:28 if plein else 18] = hexa('#f04a3c' if plein else '#3cb45a')
     return e
 
 
-def a_reparer(s, nom, panne):
+def a_reparer(s, nom, panne, ecran=None):
     if nom == "cartouche-grise": s.repere((0, .14, -3.0), 0); s.boite(-.33, .33, 0, .68, -.03, .03, Textures(4).bruit('#8c8c98', 5), face=contacts(panne), amb=.9)
     elif nom == "cartouche-noire": s.repere((0, .14, -3.0), 0); s.boite(-.24, .24, 0, .68, -.03, .03, Textures(4).bruit('#3a3a48', 5), face=contacts(panne, '#3a3a48', '#f2cf9c'), amb=.9)
-    elif nom.startswith("disque"): disque(s, (0, .13, -3.0), .345, .3 if nom.endswith("bas") else 2.1, 0, raye=nom[7:] if panne else None)
+    elif nom.startswith("disque"): disque(s, (0, .13, -3.0), .345, {"bas": .3, "haut": 2.1, "confiture": 1.2}[nom[7:]], 0, raye=nom[7:] if panne else None)
+    elif nom == "memoire-abimee": portable(s, (0, .06, -3.0), 1.02, ('#2e2e3c', '#2e2e3c'), True, ry=0, ecran=rangement(False, abime=panne))
+    elif nom == "memoire-internet": portable(s, (-.27, .22, -3.0), .62, ('#2e2e3c', '#2e2e3c'), True, ry=0, ecran=ecran)
     elif nom == "memoire-portable": portable(s, (0, .06, -3.0), 1.02, ('#2e2e3c', '#2e2e3c'), True, ry=0, ecran=rangement(panne))
     else:                                                     # la console de salon, à côté de son téléviseur
         s.repere((-.17, .14, -3.0), 0)

@@ -3,10 +3,12 @@
    L'élève compare l'objet du client à un modèle en bon état, clique sur la partie en panne, puis choisit le remède. */
 // L'état du défi est dans partie.sav, pour « Continuer ». faux : les zones et les remèdes déjà essayés en vain.
 const panneNeuve = () => ({ trouvee: false, reparee: false, part: false, faux: [] });
-// Un client par groupe : 3 supports de stockage et 3 manettes, dans un ordre mélangé. L'objet, la phrase et le visage sont tirés au hasard.
+// Un client par groupe : 3 supports de stockage et 3 manettes, dans un ordre mélangé. La panne, la phrase et le visage sont tirés au hasard.
 const unAuHasard = liste => melanger(liste)[0];
 const tirerPannes = () => melanger(Object.keys(GROUPES)).map(groupe => {
-  const objet = unAuHasard(Object.keys(OBJETS).filter(o => OBJETS[o].groupe === groupe));
+  const objets = Object.keys(OBJETS).filter(o => OBJETS[o].groupe === groupe), cas = o => OBJETS[o].cas || o;
+  const tire = unAuHasard([...new Set(objets.map(cas))]);
+  const objet = unAuHasard(objets.filter(o => cas(o) === tire));
   return unAuHasard(RAPPORTS.map((r, i) => i).filter(i => RAPPORTS[i].objet === objet));
 });
 const savNeuf = () => ({ ordre: tirerPannes(), clients: melanger(CLIENTS).slice(0, Object.keys(GROUPES).length).map(c => c.tete), rang: 0, arrive: false, ...panneNeuve() });
@@ -69,7 +71,7 @@ function sav() {
   }).join("");
   const remedes = p.remedes.map(r => {
     const etat = s.reparee && r.id === p.remede ? "bon" : s.faux.includes(r.id) ? "faux" : "";
-    return `<button data-reparer="${r.id}" class="${etat}" ${etat || s.reparee ? "disabled" : ""}><span>${r.texte}</span>${etat ? picto(etat === "bon" ? "oui" : "non", "marque") : ""}</button>`;
+    return `<button data-reparer="${r.id}" class="${etat}" ${etat || s.reparee ? "disabled" : ""}><span>${r.texte.replace("coton-tige", `<span class="mot-entier">coton-tige</span>`)}</span>${etat ? picto(etat === "bon" ? "oui" : "non", "marque") : ""}</button>`;
   }).join("");
   return `${consigne(s.trouvee ? "Choisissez le bon remède." : "Comparez avec le modèle, puis cliquez sur la partie en panne.", "loupe", `Client ${s.rang + 1} sur ${s.ordre.length}`)}<div class="magasin">
     <div class="vue" aria-hidden="true"><div class="calques">${calque("decor")}${suivants.reverse().join("")}${vendeur(s.reparee)}${calque("comptoir")}${premier}</div></div>

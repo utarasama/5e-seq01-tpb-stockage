@@ -97,6 +97,8 @@ function popupBonus(depart, action = null) {
 function entrerBonus(depart = true) {
   if (!partie.sav) partie.sav = savNeuf();
   if (!savFini()) {
+    const objets = partie.sav.ordre.map(i => RAPPORTS[i].objet).filter(o => !GROUPES[OBJETS[o].groupe].manette);
+    charger(partie.sav.clients, objets.flatMap(o => [`sav-${o}-ok`, `sav-${o}-panne`]));
     aller("sav");
     // L'élève a pu quitter pendant le « Réparé ! » : cette panne est déjà réglée.
     if (partie.sav.reparee) panneSuivante();
@@ -104,6 +106,7 @@ function entrerBonus(depart = true) {
     return;
   }
   if (!partie.bonus) partie.bonus = bonusNeuf();
+  charger(partie.bonus.clients);
   aller("bonus");
   // L'élève a pu quitter pendant le « Bravo ! » : sa console est déjà gagnée.
   if (partie.bonus.gagne) clientSuivant();

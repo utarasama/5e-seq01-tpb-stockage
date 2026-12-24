@@ -99,6 +99,7 @@ thead img { width: 3.4rem; background: #3a4a7c; border-radius: .3rem; }
 .zone.bon { border: 4px solid #5fdc86; } .zone.faux { border: 3px solid var(--rouge); background: rgb(251 220 214 / .35); }
 .reparation fieldset { flex: 1; display: flex; flex-direction: column; } .reparation legend { float: left; }
 .reparation .choix { flex: 1; grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.mot-entier { white-space: nowrap; }
 .reparation .verrou { flex: 1; border: 3px dashed; border-radius: .5rem; background: var(--clair); font-size: 1.15rem; }
 
 /* Une manette en panne : le dessin ouvert sur fond blanc, et la vieille télé devant le comptoir */

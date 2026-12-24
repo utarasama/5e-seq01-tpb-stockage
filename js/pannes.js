@@ -1,67 +1,91 @@
 /* Le service après-vente : les objets en panne, les remèdes et les clients. Le jeu est dans sav.js.
-   Chaque partie tire un objet dans chacun des 6 groupes : 3 supports de stockage et 3 manettes, une fois chacun. */
+   Chaque partie tire une panne dans chacun des 6 groupes : 3 supports de stockage et 3 manettes, une fois chacun. */
 
 /* ---------- Les remèdes proposés ----------
-   aide : ce que l'élève lit s'il choisit ce remède à tort. */
-const REMEDES_STOCKAGE = [
-  { id: "nettoyer", texte: "Nettoyer les contacts au coton-tige", aide: "Rien à nettoyer ici : il n’y a pas de contacts sales." },
-  { id: "remplacer", texte: "Remplacer le disque", aide: "Il n’y a pas de disque ici. Regardez encore la partie en panne." },
-  { id: "supprimer", texte: "Supprimer un jeu installé", aide: "La mémoire interne n’est pas en cause. Regardez encore la partie en panne." },
-  { id: "racheter", texte: "Racheter une console", aide: "Quel gâchis ! La console marche encore. Un remède plus simple suffit." },
-];
+   aide : ce que l'élève lit s'il choisit ce remède à tort. Elle doit rester vraie pour toutes les pannes du groupe. */
 const RACHETER = { id: "racheter", texte: "Racheter une manette", aide: "Quel gâchis ! Une seule pièce est en panne : la manette se répare." };
 const GROUPES = {
-  cartouche: { nom: "La cartouche", remedes: REMEDES_STOCKAGE },
-  disque: { nom: "Le disque", remedes: REMEDES_STOCKAGE },
-  memoire: { nom: "La console", remedes: REMEDES_STOCKAGE },
+  cartouche: { nom: "La cartouche", remedes: [
+    { id: "nettoyer", texte: "Nettoyer les contacts au coton-tige et à l’alcool", aide: "Les contacts dorés sont propres. Regardez encore la partie en panne." },
+    { id: "pile", texte: "Changer la pile de la cartouche", aide: "La pile n’est pas en cause. Regardez encore la partie en panne." },
+    { id: "ressouder", texte: "Faire ressouder la puce par le réparateur", aide: "La puce tient bien. Regardez encore la partie en panne." },
+    { id: "racheter", texte: "Racheter une cartouche", aide: "Quel gâchis ! Cette cartouche se répare." }] },
+  disque: { nom: "Le disque", remedes: [
+    { id: "remplacer", texte: "Remplacer le disque", aide: "Le disque n’est pas abîmé. Un remède plus simple suffit." },
+    { id: "essuyer", texte: "Essuyer le disque, du centre vers le bord", aide: "Le disque n’est pas taché. Regardez encore la partie en panne." },
+    { id: "lentille", texte: "Nettoyer la lentille au coton-tige et à l’alcool", aide: "La console lit bien les autres disques : sa lentille est propre." },
+    { id: "racheter", texte: "Racheter une console", aide: "Quel gâchis ! La console marche encore. Un remède plus simple suffit." }] },
+  memoire: { nom: "La console", remedes: [
+    { id: "supprimer", texte: "Supprimer un jeu installé", aide: "La mémoire interne n’est pas pleine. Regardez encore la partie en panne." },
+    { id: "connexion", texte: "Rétablir la connexion Internet", aide: "Internet n’est pas en cause. Regardez encore la partie en panne." },
+    { id: "reinstaller", texte: "Réinstaller le jeu abîmé", aide: "Aucun jeu installé n’est abîmé. Regardez encore la partie en panne." },
+    { id: "racheter", texte: "Racheter une console", aide: "Quel gâchis ! La console marche encore. Un remède plus simple suffit." }] },
   // manette : le dessin (js/manettes.js). geste : ce que dit la télé quand on se sert de la manette.
   contact: { nom: "Joystick", manette: true, geste: "On pousse !", remedes: [
-    { id: "nettoyer", texte: "Nettoyer le contact au coton-tige", aide: "Ce contact est propre. Regardez plutôt sa forme." },
+    { id: "nettoyer", texte: "Nettoyer le contact au coton-tige et à l’alcool", aide: "Ce contact est propre. Regardez plutôt sa forme." },
     { id: "redresser", texte: "Redresser la lamelle du contact", aide: "La lamelle a la bonne forme. Regardez plutôt sa couleur." },
     { id: "piles", texte: "Changer les piles", aide: "Ce joystick n’a pas de piles : un fil le relie à la console." },
     RACHETER] },
   resistance: { nom: "Joystick analogique", manette: true, geste: "On pousse !", remedes: [
-    { id: "nettoyer", texte: "Nettoyer la résistance au coton-tige", aide: "Rien n’est sale ici. Regardez encore la partie en panne." },
-    { id: "resistance", texte: "Changer la résistance", aide: "La résistance n’est pas usée. Regardez encore la partie en panne." },
-    { id: "ressort", texte: "Changer le ressort", aide: "Les ressorts sont en bon état. Regardez encore la partie en panne." },
+    { id: "bombe", texte: "Nettoyer avec une bombe pour électronique", aide: "Rien n’est sale ici : une pièce est usée ou cassée." },
+    { id: "bloc", texte: "Changer le bloc du joystick", aide: "Aucune pièce n’est usée ni cassée. Un remède plus simple suffit." },
+    { id: "piles", texte: "Changer les piles", aide: "La manette s’allume : les piles ne sont pas en cause." },
     RACHETER] },
   capteur: { nom: "Manette Wii", manette: true, geste: "On secoue !", remedes: [
-    { id: "ressouder", texte: "Ressouder le capteur", aide: "Les pattes du capteur tiennent bien. Regardez encore la partie en panne." },
-    { id: "capteur", texte: "Changer le capteur", aide: "Le capteur n’est pas cassé. Un remède plus simple suffit." },
-    { id: "piles", texte: "Nettoyer, puis changer les piles", aide: "Les piles sont en bon état. Regardez encore la partie en panne." },
+    { id: "ressouder", texte: "Faire ressouder le capteur par le réparateur", aide: "Les pattes du capteur tiennent bien. Regardez encore la partie en panne." },
+    { id: "piles", texte: "Nettoyer à l’alcool, puis changer les piles", aide: "Les piles sont en bon état. Regardez encore la partie en panne." },
+    { id: "redresser", texte: "Redresser le ressort des piles", aide: "Les ressorts des piles ne sont pas écrasés. Regardez encore la partie en panne." },
     RACHETER] },
 };
 
 /* ---------- Les objets ----------
    zones : ce qu'on peut cliquer sur l'image, en % [gauche, haut, largeur, hauteur]. panne : la bonne zone.
-   indices (facultatif) : une aide précise pour une mauvaise zone. */
+   indices (facultatif) : une aide précise pour une mauvaise zone. nom (facultatif) : remplace celui du groupe sous l'image.
+   cas (facultatif) : la panne, quand plusieurs objets montrent la même. On tire d'abord la panne, puis l'objet : toutes ont la même chance. */
 const zonesCartouche = (x, l) => ({ boitier: ["Le boîtier", [x, 8, l, 14]], etiquette: ["L’étiquette", [x, 22, l, 38]], contacts: ["Les contacts", [x, 62, l, 32]] });
+const ZONES_OUVERTE = { puce: ["La puce", [18, 13, 37, 50]], pile: ["La pile", [56, 13, 27, 57]], contacts: ["Les contacts", [17, 71, 66, 19]] };
 const ZONES_DISQUE = { haut: ["Le haut du disque", [19, 8, 63, 26]], centre: ["Le trou du centre", [38, 35, 25, 21]], bas: ["Le bas du disque", [19, 57, 63, 37]] };
-const CARTOUCHE = { groupe: "cartouche", panne: "contacts", remede: "nettoyer", trouve: "Trouvé ! Les contacts dorés sont sales : la console ne lit plus la puce." };
-const DISQUE = { groupe: "disque", zones: ZONES_DISQUE, remede: "remplacer", trouve: "Trouvé ! La surface est très rayée : le laser ne lit plus le jeu." };
-const MEMOIRE = { groupe: "memoire", panne: "ecran", remede: "supprimer", trouve: "Trouvé ! La jauge est au maximum : la mémoire interne est pleine." };
+const zonesMemoire = (jeux, jauge, autres) => ({ jeux: ["Les jeux installés", jeux], jauge: ["La jauge de stockage", jauge], ...autres });
+const CARTOUCHE = { groupe: "cartouche", cas: "sales", panne: "contacts", remede: "nettoyer", trouve: "Trouvé ! Les contacts dorés sont sales : la console ne lit plus la puce." };
+const RAYE = { groupe: "disque", cas: "raye", zones: ZONES_DISQUE, remede: "remplacer", trouve: "Trouvé ! La surface est très rayée : le laser ne lit plus le jeu." };
+const PLEINE = { groupe: "memoire", cas: "pleine", panne: "jauge", remede: "supprimer", trouve: "Trouvé ! La jauge est au maximum : la mémoire interne est pleine.",
+  indices: { jeux: "Ces jeux marchent bien. Mais reste-t-il du stockage pour un autre ?" } };
+const ZONES_PORTABLE = zonesMemoire([25, 25, 51, 31], [25, 57, 51, 20], { gauche: ["Le côté gauche", [6, 21, 17, 63]], droite: ["Le côté droit", [78, 21, 17, 63]] });
 // Pour une manette, les zones sont celles de son dessin (ZONES_MANETTE, dans js/manettes.js).
 const OBJETS = {
   "cartouche-grise": { ...CARTOUCHE, zones: zonesCartouche(20.5, 60) },
   "cartouche-noire": { ...CARTOUCHE, zones: zonesCartouche(28, 44) },
-  "disque-bas": { ...DISQUE, panne: "bas" },
-  "disque-haut": { ...DISQUE, panne: "haut" },
-  "memoire-portable": { ...MEMOIRE, zones: { gauche: ["Le côté gauche", [6, 21, 17, 63]], ecran: ["L’écran de stockage", [25, 26, 51, 50]], droite: ["Le côté droit", [78, 21, 17, 63]] } },
-  "memoire-tele": { ...MEMOIRE, zones: { ecran: ["L’écran de stockage", [3, 10, 66, 64]], pied: ["Le pied du téléviseur", [16, 76, 40, 18]], console: ["La console", [74, 22, 23, 72]] } },
+  "cartouche-pile": { groupe: "cartouche", zones: ZONES_OUVERTE, panne: "pile", remede: "pile", trouve: "Trouvé ! La petite pile est vide : elle ne garde plus les parties en mémoire." },
+  "cartouche-puce": { groupe: "cartouche", zones: ZONES_OUVERTE, panne: "puce", remede: "ressouder", trouve: "Trouvé ! Deux pattes de la puce sont décollées : des données se perdent." },
+  "disque-bas": { ...RAYE, panne: "bas" },
+  "disque-haut": { ...RAYE, panne: "haut" },
+  "disque-confiture": { groupe: "disque", panne: "haut", remede: "essuyer", trouve: "Trouvé ! De la confiture cache la surface : le laser ne lit plus le jeu.",
+    zones: { haut: ["Le haut du disque", [19, 8, 63, 34]], centre: ["Le trou du centre", [38, 43, 25, 15]], bas: ["Le bas du disque", [19, 59, 63, 35]] } },
+  "disque-lentille": { groupe: "disque", nom: "La console", panne: "lentille", remede: "lentille", trouve: "Trouvé ! La lentille est pleine de poussière : le laser ne voit plus le disque.",
+    zones: { axe: ["L’axe qui fait tourner le disque", [17, 29, 17, 27]], lentille: ["La lentille du laser", [34, 47, 23, 31]], disque: ["Le disque", [63, 31, 36, 47]] },
+    indices: { disque: "Le disque : il est propre et sans rayure. Et la console n’en lit aucun…" } },
+  "memoire-portable": { ...PLEINE, zones: ZONES_PORTABLE },
+  "memoire-tele": { ...PLEINE, zones: zonesMemoire([3, 10, 66, 42], [3, 53, 66, 21], { pied: ["Le pied du téléviseur", [16, 76, 40, 18]], console: ["La console", [74, 22, 23, 72]] }) },
+  "memoire-abimee": { groupe: "memoire", zones: ZONES_PORTABLE, panne: "jeux", remede: "reinstaller", trouve: "Trouvé ! Les données d’un jeu sont abîmées : la console ne peut plus le lancer.",
+    indices: { jauge: "La jauge de stockage : elle n’est pas pleine. Comparez avec le modèle." } },
+  "memoire-internet": { groupe: "memoire", panne: "box", remede: "connexion", trouve: "Trouvé ! Le câble de la box est débranché : le jeu ne peut plus arriver.",
+    zones: { gauche: ["Le côté gauche", [0, 34, 10, 38]], ecran: ["L’écran", [11, 34, 30, 38]], droite: ["Le côté droit", [42, 34, 10, 38]], box: ["La box Internet", [59, 12, 40, 85]] },
+    indices: { ecran: "Le téléchargement s’est arrêté en route. Qu’est-ce qui l’empêche de continuer ?" } },
 
   soda: { groupe: "contact", panne: "droite", remede: "nettoyer", trouve: "Trouvé ! Du soda colle le contact : il reste fermé, à 100 %." },
-  rouille: { groupe: "contact", panne: "droite", remede: "nettoyer", trouve: "Trouvé ! Le contact est rouillé : le signal passe une fois sur deux." },
+  oxyde: { groupe: "contact", panne: "droite", remede: "nettoyer", trouve: "Trouvé ! Le contact est oxydé : le signal passe une fois sur deux." },
   lamelle: { groupe: "contact", panne: "gauche", remede: "redresser", trouve: "Trouvé ! La lamelle est tordue : le contact ne se ferme plus." },
-  usure: { groupe: "resistance", panne: "resistance", remede: "resistance", trouve: "Trouvé ! La résistance est usée au milieu : elle envoie une fausse valeur." },
-  poussiere: { groupe: "resistance", panne: "resistance", remede: "nettoyer", trouve: "Trouvé ! La résistance est pleine de poussière : le signal saute." },
-  ressort: { groupe: "resistance", panne: "ressorts", remede: "ressort", trouve: "Trouvé ! Un ressort est cassé : le manche ne revient plus au milieu.",
+  usure: { groupe: "resistance", panne: "resistance", remede: "bloc", trouve: "Trouvé ! La résistance est usée au milieu : elle envoie une fausse valeur." },
+  poussiere: { groupe: "resistance", panne: "resistance", remede: "bombe", trouve: "Trouvé ! La résistance est pleine de poussière : le signal saute." },
+  ressort: { groupe: "resistance", panne: "ressorts", remede: "bloc", trouve: "Trouvé ! Un ressort est cassé : le manche ne revient plus au milieu.",
     indices: { manche: "Le manche penche, mais il n’est pas cassé. Qu’est-ce qui devrait le redresser ?" } },
   dessoude: { groupe: "capteur", panne: "capteur", remede: "ressouder", trouve: "Trouvé ! Les pattes du capteur sont décollées : le signal ne part plus." },
-  bloque: { groupe: "capteur", panne: "capteur", remede: "capteur", trouve: "Trouvé ! Dans le capteur, la masse est bloquée : le signal reste à 100 %." },
+  secousse: { groupe: "capteur", panne: "piles", remede: "redresser", trouve: "Trouvé ! Un ressort est écrasé : la pile ne touche plus dès que ça bouge.",
+    indices: { capteur: "Le capteur de mouvement : rien d’anormal. Mais reçoit-il toujours de l’énergie ?" } },
   piles: { groupe: "capteur", panne: "piles", remede: "piles", trouve: "Trouvé ! Les piles ont coulé : la manette n’a plus d’énergie." },
 };
 
-/* ---------- La réserve : 45 clients, 3 par objet ----------
+/* ---------- La réserve : 63 clients, 3 par objet ----------
    Pour en ajouter un, ajoutez une ligne. Son visage est tiré au hasard : évitez les phrases qui disent son âge ou qui il est. */
 const RAPPORTS = [
   { objet: "cartouche-grise", demande: "J’ai retrouvé ma cartouche à la cave. Mon jeu ne démarre plus !", merci: "Mon jeu démarre ! Merci !" },
@@ -70,25 +94,43 @@ const RAPPORTS = [
   { objet: "cartouche-noire", demande: "J’ai fait tomber mon jeu dans la boue. La console ne le voit plus !", merci: "La console le voit ! Merci !" },
   { objet: "cartouche-noire", demande: "Mon petit jeu traînait au fond de mon sac. Il ne démarre plus !", merci: "Je le remets dans sa boîte. Merci !" },
   { objet: "cartouche-noire", demande: "J’ai pris mon goûter en jouant. Mon jeu n’est plus reconnu !", merci: "Je me laverai les mains. Merci !" },
+  { objet: "cartouche-pile", demande: "Mes parties ne se sauvegardent plus !", merci: "Ma partie est bien gardée. Merci !" },
+  { objet: "cartouche-pile", demande: "J’éteins la console, et tout est à recommencer !", merci: "Fini de tout recommencer. Merci !" },
+  { objet: "cartouche-pile", demande: "J’avais presque fini mon jeu. Ma partie a disparu !", merci: "Cette fois, je le finirai. Merci !" },
+  { objet: "cartouche-puce", demande: "L’écran affiche n’importe quoi !", merci: "L’image est toute belle. Merci !" },
+  { objet: "cartouche-puce", demande: "Ma cartouche est tombée dans l’escalier. L’image est toute mélangée !", merci: "Tout est remis en ordre. Merci !" },
+  { objet: "cartouche-puce", demande: "Mon jeu démarre, mais les décors sont en miettes !", merci: "Les décors sont réparés. Merci !" },
   { objet: "disque-bas", demande: "La console n’arrive plus à lire mon disque !", merci: "Je le rangerai dans sa boîte. Merci !" },
   { objet: "disque-bas", demande: "Mon disque est tombé par terre. Le jeu ne se lance plus !", merci: "Je ferai attention. Merci !" },
   { objet: "disque-bas", demande: "Mon disque traînait sans sa boîte. Il ne marche plus !", merci: "Celui-ci aura sa boîte. Merci !" },
   { objet: "disque-haut", demande: "Mon chat a joué avec mon disque. La console ne le lit plus !", merci: "Je le cacherai du chat. Merci !" },
   { objet: "disque-haut", demande: "Mon disque a glissé sur le carrelage. Rien ne se lance !", merci: "Le jeu se lance. Merci !" },
   { objet: "disque-haut", demande: "J’ai posé mes clés sur mon disque. La console le refuse !", merci: "Plus jamais mes clés dessus. Merci !" },
+  { objet: "disque-confiture", demande: "Mon petit frère a goûté mon disque !", merci: "Je lui donnerai une tartine. Merci !" },
+  { objet: "disque-confiture", demande: "J’ai rangé mon disque après le petit-déjeuner. Il ne marche plus !", merci: "Plus de tartines près du jeu. Merci !" },
+  { objet: "disque-confiture", demande: "Mon disque colle aux doigts. La console n’en veut plus !", merci: "Il ne colle plus. Merci !" },
+  { objet: "disque-lentille", demande: "J’ai essayé tous mes disques, ma console n’en lit aucun !", merci: "Elle les lit tous. Merci !" },
+  { objet: "disque-lentille", demande: "Ma console a passé des années au grenier. Aucun disque ne se lance !", merci: "Je la couvrirai d’un drap. Merci !" },
+  { objet: "disque-lentille", demande: "Même mon disque tout neuf ne se lance pas !", merci: "Il se lance enfin. Merci !" },
   { objet: "memoire-portable", demande: "Impossible d’installer mon nouveau jeu !", merci: "Mon nouveau jeu s’installe. Merci !" },
   { objet: "memoire-portable", demande: "Je lance un téléchargement, et la console le refuse !", merci: "Le téléchargement démarre. Merci !" },
   { objet: "memoire-portable", demande: "J’ai plein de jeux. Le nouveau ne veut pas s’installer !", merci: "Il a trouvé sa place. Merci !" },
   { objet: "memoire-tele", demande: "J’ai acheté un jeu par Internet. Il ne s’installe pas !", merci: "Il s’installe enfin. Merci !" },
   { objet: "memoire-tele", demande: "On partage la console à trois. Plus moyen d’ajouter un jeu !", merci: "On va pouvoir y jouer. Merci !" },
   { objet: "memoire-tele", demande: "Je voulais un très gros jeu. La console n’en veut pas !", merci: "Mon gros jeu rentre. Merci !" },
+  { objet: "memoire-internet", demande: "Mon jeu est bloqué à 63 % !", merci: "100 % ! À moi de jouer. Merci !" },
+  { objet: "memoire-internet", demande: "J’attends mon jeu depuis hier. Il n’arrive pas !", merci: "Le voilà qui arrive. Merci !" },
+  { objet: "memoire-internet", demande: "J’ai passé l’aspirateur. Depuis, mon jeu ne se télécharge plus !", merci: "J’aspirerai plus loin. Merci !" },
+  { objet: "memoire-abimee", demande: "Mon jeu plante toujours au lancement !", merci: "Il se lance du premier coup. Merci !" },
+  { objet: "memoire-abimee", demande: "La console s’est éteinte pendant une mise à jour. Mon jeu ne démarre plus !", merci: "J’attendrai la fin, promis. Merci !" },
+  { objet: "memoire-abimee", demande: "Un seul de mes jeux refuse de se lancer !", merci: "Ils marchent tous. Merci !" },
 
   { objet: "soda", demande: "J’ai renversé mon soda. Le héros court sans s’arrêter !", merci: "Il s’arrête enfin. Merci !" },
   { objet: "soda", demande: "Je ne touche à rien, et mon héros fonce à droite !", merci: "Il m’écoute à nouveau. Merci !" },
   { objet: "soda", demande: "Mon joystick colle un peu. Mon héros ne tient plus en place !", merci: "Plus jamais de soda à côté. Merci !" },
-  { objet: "rouille", demande: "Mon joystick dormait à la cave. Le héros avance une fois sur deux !", merci: "Il court d’une traite. Merci !" },
-  { objet: "rouille", demande: "Je pousse à droite, et mon héros a le hoquet !", merci: "Fini, le hoquet ! Merci !" },
-  { objet: "rouille", demande: "Mon joystick a pris l’humidité. Mon héros avance par petits bonds !", merci: "Il court normalement. Merci !" },
+  { objet: "oxyde", demande: "Mon joystick dormait à la cave. Le héros avance une fois sur deux !", merci: "Il court d’une traite. Merci !" },
+  { objet: "oxyde", demande: "Je pousse à droite, et mon héros a le hoquet !", merci: "Fini, le hoquet ! Merci !" },
+  { objet: "oxyde", demande: "Mon joystick a pris l’humidité. Mon héros avance par petits bonds !", merci: "Il court normalement. Merci !" },
   { objet: "lamelle", demande: "J’ai beau pousser à gauche, mon héros s’ennuie !", merci: "Il repart à gauche. Merci !" },
   { objet: "lamelle", demande: "Mon joystick est tombé. Le héros ne va plus à gauche !", merci: "Je le poserai loin du bord. Merci !" },
   { objet: "lamelle", demande: "J’ai poussé comme une brute. À gauche, plus rien ne répond !", merci: "Je pousserai doucement. Merci !" },
@@ -104,9 +146,9 @@ const RAPPORTS = [
   { objet: "dessoude", demande: "Je secoue, je secoue, et mon héros croise les bras !", merci: "Il bouge avec moi. Merci !" },
   { objet: "dessoude", demande: "Ma manette s’est envolée contre le mur. Mon héros boude !", merci: "Je mettrai la dragonne. Merci !" },
   { objet: "dessoude", demande: "Les boutons marchent, mais secouer ne fait rien !", merci: "Secouer marche enfin. Merci !" },
-  { objet: "bloque", demande: "Mon héros fait la roue sans arrêt, même manette posée !", merci: "Il a la tête à l’endroit. Merci !" },
-  { objet: "bloque", demande: "Ma manette a pris un gros choc. Mon héros a le tournis !", merci: "Il ne tourne plus. Merci !" },
-  { objet: "bloque", demande: "Je pose la manette, et mon héros tourne encore !", merci: "Il se repose enfin. Merci !" },
+  { objet: "secousse", demande: "Ma manette s’éteint dès que je la secoue !", merci: "Je peux secouer sans crainte. Merci !" },
+  { objet: "secousse", demande: "Je bouge un peu trop fort, et mon héros disparaît !", merci: "Il est revenu, en entier. Merci !" },
+  { objet: "secousse", demande: "Ma manette est tombée. Au moindre geste, elle s’éteint !", merci: "Elle reste allumée. Merci !" },
   { objet: "piles", demande: "Je n’ai pas joué depuis des années. Mon héros est tout gris !", merci: "Il a repris des couleurs. Merci !" },
   { objet: "piles", demande: "Ma manette ne s’allume plus. Mon héros s’est éteint !", merci: "Il s’est rallumé. Merci !" },
   { objet: "piles", demande: "J’ai oublié les piles dedans tout l’hiver. Plus rien !", merci: "Je les enlèverai avant l’hiver. Merci !" },

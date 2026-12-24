@@ -19,10 +19,8 @@ const LUTINS = {
   dodo: ["www", "..w", ".w.", "w..", "www"],
 };
 LUTINS.gris = ["........", ...DEBOUT.slice(0, 10).map(l => l.replace(/[ysb]/g, c => ({ y: "l", s: "g", b: "g" })[c]).replace(/o/g, "k"))];
-// La roue : le bonhomme bras levés, tourné d'un quart de tour à chaque pose.
-const tourner = l => Array.from({ length: l[0].length }, (_, i) => l.map(r => r[i]).reverse().join(""));
-LUTINS.roue0 = VICTOIRE;
-for (let i = 1; i < 4; i++) LUTINS["roue" + i] = tourner(LUTINS["roue" + (i - 1)]);
+// Presque éteint : il ne reste que ses yeux, qui flottent, et ses chaussures.
+LUTINS.disparu = DEBOUT.map((l, i) => i === 2 ? ".ww..ww." : i === 3 ? ".wk..wk." : i === 10 ? l : "........");
 
 function ecranPixels(toile) {
   const ctx = toile.getContext("2d");
@@ -60,7 +58,7 @@ const PANNES_TELE = {
   // Il court sans s'arrêter, en sueur.
   soda(e, t) { e.heros(course(t)); for (let i = 0; i < 3; i++) { const a = (t * 1.6 + i / 3) % 1; e.r(18 - a * 9, 17 - Math.sin(a * 3) * 4 + i, 1, 2, "a"); e.r(16 - i * 4, 27 - (i + Math.floor(t * 20)) % 3, 2, 2, "w"); } },
   // Le hoquet : un petit bond à chaque fois que le signal passe.
-  rouille(e, t, geste, signal) { const saute = signal ? Math.sin(t % .7 / .3 * Math.PI) * 6 : 0; e.heros(signal ? "victoire" : "debout", TELE.x, TELE.sol - saute); if (signal) { e.r(31, 3, 15, 7, "w"); e.r(30, 9, 3, 2, "w"); [[33, 4, 1, 5], [35, 4, 1, 5], [34, 6, 1, 1], [37, 4, 1, 5], [39, 4, 1, 5], [40, 4, 2, 1], [40, 8, 2, 1]].forEach(l => e.r(...l, "k")); e.r(43, 4, 1, 3, "r"); e.r(43, 8, 1, 1, "r"); } },
+  oxyde(e, t, geste, signal) { const saute = signal ? Math.sin(t % .7 / .3 * Math.PI) * 6 : 0; e.heros(signal ? "victoire" : "debout", TELE.x, TELE.sol - saute); if (signal) { e.r(31, 3, 15, 7, "w"); e.r(30, 9, 3, 2, "w"); [[33, 4, 1, 5], [35, 4, 1, 5], [34, 6, 1, 1], [37, 4, 1, 5], [39, 4, 1, 5], [40, 4, 2, 1], [40, 8, 2, 1]].forEach(l => e.r(...l, "k")); e.r(43, 4, 1, 3, "r"); e.r(43, 8, 1, 1, "r"); } },
   // Il s'assoit et bâille.
   lamelle(e, t) { const b = t % 2.4 > 1.2; e.heros(b ? "baille" : "assis"); if (b) for (let i = 0; i < 2; i++) { const a = (t % 2.4 - 1.2) / 1.2; e.lutin("dodo", 29 + i * 6 + a * 3, 16 - i * 6 - a * 4); } },
   // Il part tout seul et se cogne au mur.
@@ -75,13 +73,17 @@ const PANNES_TELE = {
   ressort(e, t, geste) { const affole = !geste; e.heros(affole ? clignote(t, .18) ? "victoire" : "pas2" : course(t), TELE.x, TELE.sol); if (affole) { e.exclame(23, 8); e.r(9, 20, 5, 1, "w"); e.r(7, 24, 7, 1, "w"); } },
   // Il boude, les bras croisés, et tape du pied.
   dessoude(e, t) { e.heros(clignote(t, .3) ? "boude1" : "boude2"); if (t % 2 > 1) for (let i = 0; i < 3; i++) if (t % 2 > 1 + i * .25) e.r(30 + i * 4, 15, 2, 2, "k"); },
-  // Il fait la roue sans pouvoir s'arrêter.
-  bloque(e, t) { e.heros("roue" + Math.floor(t * 7) % 4); for (let i = 0; i < 5; i++) { const a = t * 7 - i * .5; e.r(24 + Math.cos(a) * 11, 22 + Math.sin(a) * 8, 1, 1, "w"); } e.etoiles(20, 11, t); },
+  // Il disparaît dès qu'on secoue : il ne reste que ses yeux et ses chaussures.
+  secousse(e, t, geste, signal) {
+    if (!geste || signal) { e.heros("debout"); return; }
+    e.heros("disparu"); e.exclame(23, 6);
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = 7 + t % .5 * 8; e.r(24 + Math.cos(a) * q, 23 + Math.sin(a) * q * .8, 2, 2, i % 2 ? "w" : "i"); }
+  },
   // Tout est gris, la pile clignote.
   piles(e, t) { e.r(0, 0, 48, 36, "#55586e"); e.r(0, 29, 48, 7, "#3c3e50"); e.heros("gris"); if (clignote(t, .5)) { e.r(17, 6, 14, 8, "w"); e.r(31, 8, 2, 4, "w"); e.r(18, 7, 12, 6, "n"); e.r(19, 8, 2, 4, "r"); } },
 };
 // Le monde avance avec ces pannes ; avec les autres, le héros reste sur place.
-const AVANCENT = ["soda", "ressort", "rouille", "bloque", "poussiere"];
+const AVANCENT = ["soda", "ressort", "oxyde", "poussiere"];
 
 /* ---------- L'animation, à 30 images par seconde ---------- */
 let tele = null; // { rang, debut, distance, avant } : remis à zéro à chaque client
