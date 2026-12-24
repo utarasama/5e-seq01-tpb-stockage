@@ -13,6 +13,7 @@ const DESSINS = {
   cartouche: ["kkkkkkkkkkkk", "kggggggggggk", "kgkkkkkkkkgk", "kgkyyyyyykgk", "kgkyyrryykgk", "kgkyrrrrykgk", "kgkyyrryykgk", "kgkkkkkkkkgk", "kggggggggggk", "kkgggggggkkk", ".kykykykyk..", ".kkkkkkkkk.."],
   disque: ["....kkkk....", "..kkllllkk..", ".kllllwwllk.", ".kllllwwwlk.", "klllkkkkwllk", "kllkwwwwkllk", "kllkwwwwkllk", "kllwkkkklllk", ".klwwwllllk.", ".kllwwllllk.", "..kkllllkk..", "....kkkk...."],
   main: ["...kk.....", "..kwwk....", "..kwwk....", "..kwwkkk..", "..kwwkwwk.", "kkkwwwwwwk", "kwwwwwwwwk", ".kwwwwwwwk", "..kwwwwwk.", "...kkkkk.."],
+  tele: ["...k....k...", "....k..k....", ".....kk.....", "oooooooooooo", "okkkkkkkkoyo", "okbbbbbbkooo", "okbbyybbkoyo", "okbbyybbkooo", "okvvvvvvkoyo", "okkkkkkkkooo", "oooooooooooo", ".oo......oo."],
   fiche: ["kkkkkkkk..", "kwwwwwwkk.", "kwkkkwwwkk", "kwwwwwwwwk", "kwkkkkkkwk", "kwwwwwwwwk", "kwkkkkkkwk", "kwwwwwwwwk", "kwkkkkwwwk", "kkkkkkkkkk"],
   mystere: ["..kkkkkk..", ".kkrrrrkk.", ".krrkkrrk.", ".kkk.krrk.", "....krrkk.", "...krrkk..", "...krrk...", "...kkkk...", "...krrk...", "...kkkk..."],
   coeur: [".kkk.kkk.", "krrrkrrrk", "krwrrrrrk", "krrrrrrrk", ".krrrrrk.", "..krrrk..", "...krk...", "....k...."],

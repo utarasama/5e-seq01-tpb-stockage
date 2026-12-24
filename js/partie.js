@@ -1,7 +1,7 @@
 /* La partie en cours, et les questions qu'on peut lui poser.
    Elle est gardée sur le poste pour « Continuer », pendant 2 heures au plus.
    « Jouer » repart de zéro, après confirmation. L'écran de fin reste disponible dans le menu. Aucun nom n'est demandé. */
-const CLE = "magasin-partie-2", DUREE = 2 * 60 * 60 * 1000;
+const CLE = "magasin-partie-4", DUREE = 2 * 60 * 60 * 1000;
 // essais : les réponses déjà données à chaque question. vus : les clients déjà tirés. reponses : leur ordre dans la mission 2.
 // sav et bonus : les deux défis du bonus. finie : l'heure de la fin du TP.
 const neuve = () => ({ mission: 0, essais: {}, places: [], ouverte: null, vente: null, vus: [], reponses: null, sav: null, bonus: null, finie: 0, tour: 0, date: Date.now() });

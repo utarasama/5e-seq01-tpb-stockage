@@ -75,6 +75,7 @@ function afficher() {
   const page = enBonus ? { sav, bonus }[ecran] : jeu ? [mission1, mission2, mission3, mission4][partie.mission] : { menu, fin }[ecran];
   if (page !== vueAffichee) $("scene").innerHTML = page(); else mettreAJour($("scene"), page());
   vueAffichee = page;
+  rafraichirTele();
   if (!jeu) return;
   mettreAJour($("picto-mission"), dessin(enBonus ? "client" : MISSIONS[partie.mission].picto));
   mettreAJour($("missions"), MISSIONS.map((m, i) => {

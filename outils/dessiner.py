@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 from moteur import Camera, Scene, Textures, hexa
 from consoles import CONSOLES, en_rayon, a_reparer, ouverte
+from reparations import cartouche_ouverte, console_et_box, console_ouverte, telechargement
 from personnages import CLIENTS, client, vendeur
 
 SORTIE = pathlib.Path(__file__).resolve().parent.parent / "images"
@@ -163,10 +164,14 @@ def interieurs():
 
 
 def pannes():
-    """Bonus : les six objets du service après-vente, en panne et en bon état."""
-    for nom in ("cartouche-grise", "cartouche-noire", "disque-bas", "disque-haut", "memoire-portable", "memoire-tele"):
-        for etat in ("panne", "ok"):
-            s = Scene(Camera(112, 84, 300., 56, 43, .47)); a_reparer(s, nom, etat == "panne"); enregistrer(s.rendre(), f"sav-{nom}-{etat}")
+    """Bonus : les objets du service après-vente, en panne et en bon état."""
+    for etat in ("panne", "ok"):
+        casse = etat == "panne"
+        for nom in ("cartouche-grise", "cartouche-noire", "disque-bas", "disque-haut", "disque-confiture", "memoire-portable", "memoire-tele", "memoire-abimee", "memoire-internet"):
+            s = Scene(Camera(112, 84, 300., 56, 43, .47)); a_reparer(s, nom, casse, telechargement()); image = s.rendre()
+            enregistrer(console_et_box(image, casse) if nom == "memoire-internet" else image, f"sav-{nom}-{etat}")
+        for nom in ("pile", "puce"): enregistrer(cartouche_ouverte(nom if casse else ""), f"sav-cartouche-{nom}-{etat}")
+        enregistrer(console_ouverte(casse), f"sav-disque-lentille-{etat}")
 
 
 if __name__ == "__main__":

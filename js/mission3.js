@@ -5,22 +5,22 @@ const venteNeuve = tirage => ({ tirage, rang: 0, coeurs: COEURS, ...venteDuClien
 const venteDuClient = () => ({ produit: null, humeur: "neutre", parole: "", ratees: [], prouvees: [], arrive: false, part: false, perte: false });
 let vente = null;
 // 7 nouveaux clients, tirés au hasard : au début de la mission, ou quand on n'a plus de cœurs.
-function nouvelleVente() { vente = partie.vente = venteNeuve(tirer(partie.vus)); partie.vus.push(...vente.tirage); charger(); }
-// Les images des 7 clients sont chargées d'avance : ils réagissent sans clignoter.
+function nouvelleVente() { vente = partie.vente = venteNeuve(tirer(partie.vus)); partie.vus.push(...vente.tirage); charger(vente.tirage); }
+// Les images des clients sont chargées d'avance, ici et dans le bonus : sinon, un client qui change d'humeur se décale un instant.
 let chargees = [];
-function charger() {
-  chargees = vente.tirage.flatMap(tete => ["0-neutre", "0-content", "0-fache", "1", "2", "3"].map(n => {
+function charger(tetes, autres = []) {
+  chargees = [...tetes.flatMap(tete => ["0-neutre", "0-content", "0-fache", "1", "2", "3"].map(n => `client-${tete}-${n}`)), ...autres].map(nom => {
     const i = new Image();
-    i.src = `images/client-${tete}-${n}.png`;
+    i.src = `images/${nom}.png`;
     i.decode().catch(() => {});
     return i;
-  }));
+  });
 }
 // Au retour dans la mission, le client en cours redit sa demande.
 function reprendreVente() {
   if (!partie.vente || partie.vente.coeurs === 0) { nouvelleVente(); return; }
   vente = partie.vente;
-  charger();
+  charger(vente.tirage);
   if (vente.humeur === "content" && !venteFinie()) vente.rang++;
   if (!venteFinie()) Object.assign(vente, venteDuClient());
 }
