@@ -79,7 +79,7 @@ Les 9 pannes des supports de stockage (vérifié le 24/12/2026) :
 |---|---|---|---|---|
 | Cartouche | Les contacts sont sales | Le jeu ne démarre plus | Coton-tige et alcool | Oui ([iFixit](https://www.ifixit.com/Wiki/Super_Nintendo_Troubleshooting)) |
 | Cartouche | La petite pile est vide | Les parties ne se sauvegardent plus | Changer la pile | Oui : pile CR2032 soudée dans beaucoup de vieilles cartouches ([Video Game Console Library](https://www.videogameconsolelibrary.com/?p=206)) |
-| Cartouche | Deux pattes de la puce sont décollées | L'écran affiche n'importe quoi | Faire ressouder | Plausible, sans source précise |
+| Cartouche | Deux pattes de la puce sont décollées | L'écran affiche n'importe quoi | Ressouder | Plausible, sans source précise |
 | Disque | Il est très rayé | La console ne le lit plus | Remplacer | Oui si les rayures sont profondes ; sans source précise |
 | Disque | Il a de la confiture | La console ne le lit plus | Essuyer du centre vers le bord | Oui pour le geste ([PlayStation](https://www.playstation.com/en-us/support/error-codes/ps5/ce-100005-6)) |
 | Disque | La lentille du laser est poussiéreuse | La console ne lit aucun disque | Coton-tige et alcool | Oui ([iFixit](https://www.ifixit.com/Wiki/Optical_Disc_Troubleshooting)) |
@@ -97,7 +97,7 @@ Les 9 pannes de manettes (vérifié le 24/12/2026) :
 | Joystick analogique | La résistance est usée | Il part tout seul | Changer le bloc du joystick | Oui : cause connue du « drift » ([iFixit](https://www.ifixit.com/News/48944)), et on change le bloc entier ([iFixit](https://www.ifixit.com/Wiki/DualSense_Controller_Stick_Drift)) |
 | Joystick analogique | Il y a de la poussière | Il grelotte | Bombe pour électronique | Oui (mêmes sources) |
 | Joystick analogique | Un ressort est cassé | Il continue quand on lâche | Changer le bloc du joystick | La source parle d'un ressort fatigué ; « cassé » se voit mieux |
-| Manette Wii | Les pattes du capteur sont décollées | Il boude | Faire ressouder | Plausible, sans source précise |
+| Manette Wii | Les pattes du capteur sont décollées | Il boude | Ressouder | Plausible, sans source précise |
 | Manette Wii | Le ressort d'une pile est écrasé | Il disparaît quand on secoue | Redresser le ressort | Plausible, sans source précise |
 | Manette Wii | Les piles ont coulé | Il est gris | Nettoyer à l'alcool, changer les piles | Oui ([iFixit](https://www.ifixit.com/Guide/Nintendo+Wii+Remote+Disassembly+and+Corrosion+Cleaning/141908)) |
 

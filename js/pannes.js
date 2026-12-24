@@ -8,7 +8,7 @@ const GROUPES = {
   cartouche: { nom: "La cartouche", remedes: [
     { id: "nettoyer", texte: "Nettoyer les contacts au coton-tige et à l’alcool", aide: "Les contacts dorés sont propres. Regardez encore la partie en panne." },
     { id: "pile", texte: "Changer la pile de la cartouche", aide: "La pile n’est pas en cause. Regardez encore la partie en panne." },
-    { id: "ressouder", texte: "Faire ressouder la puce par le réparateur", aide: "La puce tient bien. Regardez encore la partie en panne." },
+    { id: "ressouder", texte: "Ressouder la puce", aide: "La puce tient bien. Regardez encore la partie en panne." },
     { id: "racheter", texte: "Racheter une cartouche", aide: "Quel gâchis ! Cette cartouche se répare." }] },
   disque: { nom: "Le disque", remedes: [
     { id: "remplacer", texte: "Remplacer le disque", aide: "Le disque n’est pas abîmé. Un remède plus simple suffit." },
@@ -32,7 +32,7 @@ const GROUPES = {
     { id: "piles", texte: "Changer les piles", aide: "La manette s’allume : les piles ne sont pas en cause." },
     RACHETER] },
   capteur: { nom: "Manette Wii", manette: true, geste: "On secoue !", remedes: [
-    { id: "ressouder", texte: "Faire ressouder le capteur par le réparateur", aide: "Les pattes du capteur tiennent bien. Regardez encore la partie en panne." },
+    { id: "ressouder", texte: "Ressouder le capteur", aide: "Les pattes du capteur tiennent bien. Regardez encore la partie en panne." },
     { id: "piles", texte: "Nettoyer à l’alcool, puis changer les piles", aide: "Les piles sont en bon état. Regardez encore la partie en panne." },
     { id: "redresser", texte: "Redresser le ressort des piles", aide: "Les ressorts des piles ne sont pas écrasés. Regardez encore la partie en panne." },
     RACHETER] },
