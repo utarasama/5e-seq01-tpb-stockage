@@ -12,6 +12,7 @@
   .consigne > span:not(.coeurs, .souris) { flex: 1 0 75%; }
   .compteur { flex: 1 0 auto; }
   .magasin { height: auto; display: flex; flex-direction: column; gap: .7rem; background: #2f5a94; border-radius: 0; padding-bottom: .7rem; }
+  .reparations { grid-template-columns: 1fr; } tbody small { font-size: .6rem; }
   .vue { position: relative; inset: auto; order: 2; height: 78vw; overflow: hidden; --p: calc((100vw - 8px) * 2.08 / 480); }
   .calques { inset: 0 auto auto calc(-196 * var(--p)); width: calc(480 * var(--p)); height: calc(186 * var(--p)); }
   .bulle { position: relative; inset: auto; order: 1; margin: .7rem .7rem .5rem; font-size: 1.2rem; }

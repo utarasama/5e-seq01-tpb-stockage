@@ -84,6 +84,13 @@ function sav() {
 }
 
 /* ---------- Fenêtres ---------- */
+// Le bilan des 6 réparations, rangé par fonction technique. Il s'affiche à la fin de chaque défi.
+function bilanReparations() {
+  const faites = partie.sav.ordre.map(i => OBJETS[RAPPORTS[i].objet]);
+  const colonne = (titre, manette) => `<section><h3>${titre}</h3><ul>${Object.keys(GROUPES).filter(g => Boolean(GROUPES[g].manette) === manette).map(g => faites.find(o => o.groupe === g)).map(o =>
+    `<li><b>${o.nom || GROUPES[o.groupe].nom}</b> : ${o.resume}<span class="remede">${dessin("oui")}<span>${GROUPES[o.groupe].remedes.find(r => r.id === o.remede).texte.replace("coton-tige", `<span class="mot-entier">coton-tige</span>`)}</span></span></li>`).join("")}</ul></section>`;
+  return `<div class="reparations">${colonne("Stocker le jeu", false)}${colonne("Détecter l’action du joueur", true)}</div>`;
+}
 function popupSav(depart, action = null) {
   popupDefi("Mission spéciale, défi 1 sur 2", "Le service après-vente est ouvert !", [["client", "Un client rapporte un jeu, une console ou une manette en panne."],
     ["loupe", "Comparez avec le modèle en bon état. Cliquez sur la partie en panne."],
@@ -92,7 +99,7 @@ function popupSav(depart, action = null) {
 }
 function popupSavReussi() {
   popup(`<canvas class="paillettes" id="eclat" aria-hidden="true"></canvas><div class="arrivee">${groupe(true)}</div>
-    <h2>Tout est réparé !</h2><p class="intro">Supports de stockage et manettes : à chaque principe technique ses pannes, et ses remèdes.</p>${valider("Défi suivant")}`,
-  { classe: "reussite", action: entrerBonus });
+    <h2>Tout est réparé !</h2><p class="intro">À chaque principe technique ses pannes, et ses remèdes.</p>${bilanReparations()}${valider("Défi suivant")}`,
+  { classe: "reussite large", action: entrerBonus });
   lancerPaillettes($("eclat"), { eclat: 70, duree: 1000 });
 }

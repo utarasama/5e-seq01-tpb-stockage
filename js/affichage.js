@@ -57,7 +57,7 @@ const rayon = (attributs, coche = () => false) => `<div class="rayon">${PRODUITS
 
 // L'étiquette d'un produit, devant le comptoir. ligne([cle, titre]) dessine une case.
 const etiquette = (p, phrase, ligne) => `<section class="etiquette" data-cle="etiquette-${p.id}"><h2>${p.nom}<small>${phrase}</small></h2><div class="lignes">${LIGNES.map(ligne).join("")}</div></section>`;
-const valeur = (p, cle) => `<b>${cle === "stockage" ? `${enOctets(p.etiquette[cle])}<small>${p.ou}</small>` : p.etiquette[cle]}</b>`;
+const valeur = (p, cle) => `<b>${cle === "stockage" ? `${enOctets(p.etiquette[cle])}<small>${pourCombien(p)}</small>` : p.etiquette[cle]}</b>`;
 
 function boutons(q) {
   const faits = essais(q.id);

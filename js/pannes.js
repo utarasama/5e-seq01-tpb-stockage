@@ -40,49 +40,50 @@ const GROUPES = {
 
 /* ---------- Les objets ----------
    zones : ce qu'on peut cliquer sur l'image, en % [gauche, haut, largeur, hauteur]. panne : la bonne zone.
+   resume : la panne en quelques mots, pour le bilan des réparations.
    indices (facultatif) : une aide précise pour une mauvaise zone. nom (facultatif) : remplace celui du groupe sous l'image.
    cas (facultatif) : la panne, quand plusieurs objets montrent la même. On tire d'abord la panne, puis l'objet : toutes ont la même chance. */
 const zonesCartouche = (x, l) => ({ boitier: ["Le boîtier", [x, 8, l, 14]], etiquette: ["L’étiquette", [x, 22, l, 38]], contacts: ["Les contacts", [x, 62, l, 32]] });
 const ZONES_OUVERTE = { puce: ["La puce", [18, 13, 37, 50]], pile: ["La pile", [56, 13, 27, 57]], contacts: ["Les contacts", [17, 71, 66, 19]] };
 const ZONES_DISQUE = { haut: ["Le haut du disque", [19, 8, 63, 26]], centre: ["Le trou du centre", [38, 35, 25, 21]], bas: ["Le bas du disque", [19, 57, 63, 37]] };
 const zonesMemoire = (jeux, jauge, autres) => ({ jeux: ["Les jeux installés", jeux], jauge: ["La jauge de stockage", jauge], ...autres });
-const CARTOUCHE = { groupe: "cartouche", cas: "sales", panne: "contacts", remede: "nettoyer", trouve: "Trouvé ! Les contacts dorés sont sales : la console ne lit plus la puce." };
-const RAYE = { groupe: "disque", cas: "raye", zones: ZONES_DISQUE, remede: "remplacer", trouve: "Trouvé ! La surface est très rayée : le laser ne lit plus le jeu." };
-const PLEINE = { groupe: "memoire", cas: "pleine", panne: "jauge", remede: "supprimer", trouve: "Trouvé ! La jauge est au maximum : la mémoire interne est pleine.",
+const CARTOUCHE = { groupe: "cartouche", cas: "sales", resume: "Contacts sales", panne: "contacts", remede: "nettoyer", trouve: "Trouvé ! Les contacts dorés sont sales : la console ne lit plus la puce." };
+const RAYE = { groupe: "disque", cas: "raye", resume: "Surface très rayée", zones: ZONES_DISQUE, remede: "remplacer", trouve: "Trouvé ! La surface est très rayée : le laser ne lit plus le jeu." };
+const PLEINE = { groupe: "memoire", cas: "pleine", resume: "Mémoire interne pleine", panne: "jauge", remede: "supprimer", trouve: "Trouvé ! La jauge est au maximum : la mémoire interne est pleine.",
   indices: { jeux: "Ces jeux marchent bien. Mais reste-t-il du stockage pour un autre ?" } };
 const ZONES_PORTABLE = zonesMemoire([25, 25, 51, 31], [25, 57, 51, 20], { gauche: ["Le côté gauche", [6, 21, 17, 63]], droite: ["Le côté droit", [78, 21, 17, 63]] });
 // Pour une manette, les zones sont celles de son dessin (ZONES_MANETTE, dans js/manettes.js).
 const OBJETS = {
   "cartouche-grise": { ...CARTOUCHE, zones: zonesCartouche(20.5, 60) },
   "cartouche-noire": { ...CARTOUCHE, zones: zonesCartouche(28, 44) },
-  "cartouche-pile": { groupe: "cartouche", zones: ZONES_OUVERTE, panne: "pile", remede: "pile", trouve: "Trouvé ! La petite pile est vide : elle ne garde plus les parties en mémoire." },
-  "cartouche-puce": { groupe: "cartouche", zones: ZONES_OUVERTE, panne: "puce", remede: "ressouder", trouve: "Trouvé ! Deux pattes de la puce sont décollées : des données se perdent." },
+  "cartouche-pile": { groupe: "cartouche", resume: "Pile vide", zones: ZONES_OUVERTE, panne: "pile", remede: "pile", trouve: "Trouvé ! La petite pile est vide : elle ne garde plus les parties en mémoire." },
+  "cartouche-puce": { groupe: "cartouche", resume: "Pattes de la puce décollées", zones: ZONES_OUVERTE, panne: "puce", remede: "ressouder", trouve: "Trouvé ! Deux pattes de la puce sont décollées : des données se perdent." },
   "disque-bas": { ...RAYE, panne: "bas" },
   "disque-haut": { ...RAYE, panne: "haut" },
-  "disque-confiture": { groupe: "disque", panne: "haut", remede: "essuyer", trouve: "Trouvé ! De la confiture cache la surface : le laser ne lit plus le jeu.",
+  "disque-confiture": { groupe: "disque", resume: "Surface tachée", panne: "haut", remede: "essuyer", trouve: "Trouvé ! De la confiture cache la surface : le laser ne lit plus le jeu.",
     zones: { haut: ["Le haut du disque", [19, 8, 63, 34]], centre: ["Le trou du centre", [38, 43, 25, 15]], bas: ["Le bas du disque", [19, 59, 63, 35]] } },
-  "disque-lentille": { groupe: "disque", nom: "La console", panne: "lentille", remede: "lentille", trouve: "Trouvé ! La lentille est pleine de poussière : le laser ne voit plus le disque.",
+  "disque-lentille": { groupe: "disque", resume: "Lentille sale", nom: "La console", panne: "lentille", remede: "lentille", trouve: "Trouvé ! La lentille est pleine de poussière : le laser ne voit plus le disque.",
     zones: { axe: ["L’axe qui fait tourner le disque", [17, 29, 17, 27]], lentille: ["La lentille du laser", [34, 47, 23, 31]], disque: ["Le disque", [63, 31, 36, 47]] },
     indices: { disque: "Le disque : il est propre et sans rayure. Et la console n’en lit aucun…" } },
   "memoire-portable": { ...PLEINE, zones: ZONES_PORTABLE },
   "memoire-tele": { ...PLEINE, zones: zonesMemoire([3, 10, 66, 42], [3, 53, 66, 21], { pied: ["Le pied du téléviseur", [16, 76, 40, 18]], console: ["La console", [74, 22, 23, 72]] }) },
-  "memoire-abimee": { groupe: "memoire", zones: ZONES_PORTABLE, panne: "jeux", remede: "reinstaller", trouve: "Trouvé ! Les données d’un jeu sont abîmées : la console ne peut plus le lancer.",
+  "memoire-abimee": { groupe: "memoire", resume: "Données d’un jeu abîmées", zones: ZONES_PORTABLE, panne: "jeux", remede: "reinstaller", trouve: "Trouvé ! Les données d’un jeu sont abîmées : la console ne peut plus le lancer.",
     indices: { jauge: "La jauge de stockage : elle n’est pas pleine. Comparez avec le modèle." } },
-  "memoire-internet": { groupe: "memoire", panne: "box", remede: "connexion", trouve: "Trouvé ! Le câble de la box est débranché : le jeu ne peut plus arriver.",
+  "memoire-internet": { groupe: "memoire", resume: "Câble de la box débranché", panne: "box", remede: "connexion", trouve: "Trouvé ! Le câble de la box est débranché : le jeu ne peut plus arriver.",
     zones: { gauche: ["Le côté gauche", [0, 34, 10, 38]], ecran: ["L’écran", [11, 34, 30, 38]], droite: ["Le côté droit", [42, 34, 10, 38]], box: ["La box Internet", [59, 12, 40, 85]] },
     indices: { ecran: "Le téléchargement s’est arrêté en route. Qu’est-ce qui l’empêche de continuer ?" } },
 
-  soda: { groupe: "contact", panne: "droite", remede: "nettoyer", trouve: "Trouvé ! Du soda colle le contact : il reste fermé, à 100 %." },
-  oxyde: { groupe: "contact", panne: "droite", remede: "nettoyer", trouve: "Trouvé ! Le contact est oxydé : le signal passe une fois sur deux." },
-  lamelle: { groupe: "contact", panne: "gauche", remede: "redresser", trouve: "Trouvé ! La lamelle est tordue : le contact ne se ferme plus." },
-  usure: { groupe: "resistance", panne: "resistance", remede: "bloc", trouve: "Trouvé ! La résistance est usée au milieu : elle envoie une fausse valeur." },
-  poussiere: { groupe: "resistance", panne: "resistance", remede: "bombe", trouve: "Trouvé ! La résistance est pleine de poussière : le signal saute." },
-  ressort: { groupe: "resistance", panne: "ressorts", remede: "bloc", trouve: "Trouvé ! Un ressort est cassé : le manche ne revient plus au milieu.",
+  soda: { groupe: "contact", resume: "Contact collé par du soda", panne: "droite", remede: "nettoyer", trouve: "Trouvé ! Du soda colle le contact : il reste fermé, à 100 %." },
+  oxyde: { groupe: "contact", resume: "Contact oxydé", panne: "droite", remede: "nettoyer", trouve: "Trouvé ! Le contact est oxydé : le signal passe une fois sur deux." },
+  lamelle: { groupe: "contact", resume: "Lamelle tordue", panne: "gauche", remede: "redresser", trouve: "Trouvé ! La lamelle est tordue : le contact ne se ferme plus." },
+  usure: { groupe: "resistance", resume: "Résistance usée", panne: "resistance", remede: "bloc", trouve: "Trouvé ! La résistance est usée au milieu : elle envoie une fausse valeur." },
+  poussiere: { groupe: "resistance", resume: "Résistance pleine de poussière", panne: "resistance", remede: "bombe", trouve: "Trouvé ! La résistance est pleine de poussière : le signal saute." },
+  ressort: { groupe: "resistance", resume: "Ressort cassé", panne: "ressorts", remede: "bloc", trouve: "Trouvé ! Un ressort est cassé : le manche ne revient plus au milieu.",
     indices: { manche: "Le manche penche, mais il n’est pas cassé. Qu’est-ce qui devrait le redresser ?" } },
-  dessoude: { groupe: "capteur", panne: "capteur", remede: "ressouder", trouve: "Trouvé ! Les pattes du capteur sont décollées : le signal ne part plus." },
-  secousse: { groupe: "capteur", panne: "piles", remede: "redresser", trouve: "Trouvé ! Un ressort est écrasé : la pile ne touche plus dès que ça bouge.",
+  dessoude: { groupe: "capteur", resume: "Pattes du capteur décollées", panne: "capteur", remede: "ressouder", trouve: "Trouvé ! Les pattes du capteur sont décollées : le signal ne part plus." },
+  secousse: { groupe: "capteur", resume: "Ressort des piles écrasé", panne: "piles", remede: "redresser", trouve: "Trouvé ! Un ressort est écrasé : la pile ne touche plus dès que ça bouge.",
     indices: { capteur: "Le capteur de mouvement : rien d’anormal. Mais reçoit-il toujours de l’énergie ?" } },
-  piles: { groupe: "capteur", panne: "piles", remede: "piles", trouve: "Trouvé ! Les piles ont coulé : la manette n’a plus d’énergie." },
+  piles: { groupe: "capteur", resume: "Piles qui ont coulé", panne: "piles", remede: "piles", trouve: "Trouvé ! Les piles ont coulé : la manette n’a plus d’énergie." },
 };
 
 /* ---------- La réserve : 63 clients, 3 par objet ----------

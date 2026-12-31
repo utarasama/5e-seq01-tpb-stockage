@@ -114,7 +114,7 @@ function entrerBonus(depart = true) {
 }
 function popupBonusReussi() {
   popup(`<canvas class="paillettes" id="eclat" aria-hidden="true"></canvas><div class="arrivee">${groupe(true)}</div>
-    <h2>Mission spéciale réussie !</h2><p class="intro">Vous avez inventé 5 clients. Pour chacun, un seul bon choix : tout dépend du besoin.</p>${valider("Terminer")}`,
-  { classe: "reussite", action: terminer });
+    <h2>Mission spéciale réussie !</h2><p class="intro">Vous avez inventé 5 clients : la bonne console dépend de leur besoin.<br>Et vous avez fait 6 réparations :</p>${bilanReparations()}${valider("Terminer")}`,
+  { classe: "reussite large", action: terminer });
   lancerPaillettes($("eclat"), { eclat: 70, duree: 1000 });
 }
