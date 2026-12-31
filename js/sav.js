@@ -1,4 +1,4 @@
-/* Le bonus, défi 1 sur 2 : le service après-vente. À chaque principe technique ses pannes.
+/* La mission spéciale (« bonus » dans le code), défi 1 sur 2 : le service après-vente. À chaque principe technique ses pannes.
    Les objets, les remèdes et les clients sont dans pannes.js, les manettes dans manettes.js, la télé dans tele.js.
    L'élève compare l'objet du client à un modèle en bon état, clique sur la partie en panne, puis choisit le remède. */
 // L'état du défi est dans partie.sav, pour « Continuer ». faux : les zones et les remèdes déjà essayés en vain.
@@ -85,7 +85,7 @@ function sav() {
 
 /* ---------- Fenêtres ---------- */
 function popupSav(depart, action = null) {
-  popupDefi("Bonus, défi 1 sur 2", "Le service après-vente est ouvert !", [["client", "Un client rapporte un jeu, une console ou une manette en panne."],
+  popupDefi("Mission spéciale, défi 1 sur 2", "Le service après-vente est ouvert !", [["client", "Un client rapporte un jeu, une console ou une manette en panne."],
     ["loupe", "Comparez avec le modèle en bon état. Cliquez sur la partie en panne."],
     ["tele", "Pour une manette, regardez aussi la télé : le héros réagit à la panne."],
     ["oui", "Choisissez le bon remède."]], depart, action);

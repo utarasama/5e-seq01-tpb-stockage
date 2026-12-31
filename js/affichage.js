@@ -81,7 +81,7 @@ function afficher() {
   mettreAJour($("missions"), MISSIONS.map((m, i) => {
     const faite = enBonus || i < partie.mission;
     return `<li class="${faite ? "faite" : ""}" ${!faite && i === partie.mission ? 'aria-current="step"' : ""}>${faite ? dessin("oui") : ""}${i + 1}. ${m.nom}</li>`;
-  }).join("") + (enBonus ? `<li aria-current="step">Bonus</li>` : ""));
+  }).join("") + (enBonus ? `<li aria-current="step">Mission spéciale</li>` : ""));
   garder();
 }
 function aller(nouvelEcran) {
