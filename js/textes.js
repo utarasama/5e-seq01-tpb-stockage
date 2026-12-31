@@ -6,7 +6,7 @@ const MISSIONS = [
     trouve: "Vos 5 étiquettes sont prêtes. Le jeu est dans une cartouche, sur un disque ou dans la mémoire interne." },
   { nom: "Comparer", picto: "balance", but: "Comparez les 5 étiquettes pour bien conseiller les clients.",
     etapes: [["loupe", "Lisez une ligne du tableau, de gauche à droite."], ["oui", "Répondez aux 3 questions."], ["souris", "Passez la souris après chaque question."]],
-    trouve: "Une fonction technique : stocker le jeu. Trois principes techniques : la cartouche, le disque, le jeu téléchargé." },
+    trouve: "Une fonction technique : stocker le jeu. Trois principes techniques : la cartouche, le disque, la mémoire interne." },
   { nom: "Ouvrir", picto: "client", but: "Donnez à chaque client la console qu’il lui faut.",
     etapes: [["client", "Lisez la demande du client."], ["rayon", "Cliquez sur une console du rayon pour la lui proposer."],
       ["fiche", "Prouvez votre choix : cliquez sur la ligne de l’étiquette qui répond au client. Parfois, il en faut 2."],
