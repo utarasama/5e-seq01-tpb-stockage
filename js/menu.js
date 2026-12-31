@@ -11,7 +11,7 @@ function menu() {
   const p = sauvegarde();
   passants = passants || melanger(CLIENTS).slice(0, PLACES);
   const file = passants.map((c, i) => personnage(`client-${c.tete}-${i}` + (i ? "" : "-neutre"), { cle: c.tete, classe: "neutre", rythme: i + 1 })).reverse().join("");
-  return `<div class="enseigne"><p class="niveau">TP B</p><h1>Le magasin de jeux vidéo</h1></div>
+  return `<div class="enseigne"><p class="niveau">Quête secondaire B</p><h1>Le magasin de jeux vidéo</h1></div>
     <div class="magasin accueil"><div class="vue" aria-hidden="true"><div class="calques">${calque("decor")}${vendeur(false)}${file}${calque("comptoir")}</div></div>
     <div class="rayon decoratif" aria-hidden="true">${PRODUITS.map(x => `<span><img src="images/produit-${x.id}.png" alt=""></span>`).join("")}</div>
     <nav><button class="gros" data-jouer>Jouer</button><div>
