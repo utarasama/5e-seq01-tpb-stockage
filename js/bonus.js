@@ -1,4 +1,4 @@
-/* Le bonus, défi 2 sur 2, « À vous d'inventer le client » : une console est imposée, l'élève choisit de 1 à 3 besoins.
+/* La mission spéciale (« bonus » dans le code), défi 2 sur 2, « À vous d'inventer le client » : une console est imposée, l'élève choisit de 1 à 3 besoins.
    C'est gagné si cette console est la seule du rayon à convenir. Les réponses se calculent avec les étiquettes. */
 const MAX_BESOINS = 3;
 // lignes : comme pour les clients (js/clients.js), ce que l'étiquette doit dire.
@@ -92,7 +92,7 @@ const TUTO_BONUS = [["rayon", "Une console est imposée. Cliquez sur le rayon po
   ["oui", "Gagné si une seule console lui convient : la console imposée."],
   ["non", "Sinon, les autres consoles possibles s’allument. Changez un besoin."]];
 function popupBonus(depart, action = null) {
-  popupDefi("Bonus, défi 2 sur 2", "À vous d’inventer le client !", TUTO_BONUS, depart, action);
+  popupDefi("Mission spéciale, défi 2 sur 2", "À vous d’inventer le client !", TUTO_BONUS, depart, action);
 }
 function entrerBonus(depart = true) {
   if (!partie.sav) partie.sav = savNeuf();
@@ -114,7 +114,7 @@ function entrerBonus(depart = true) {
 }
 function popupBonusReussi() {
   popup(`<canvas class="paillettes" id="eclat" aria-hidden="true"></canvas><div class="arrivee">${groupe(true)}</div>
-    <h2>Bonus réussi !</h2><p class="intro">Vous avez inventé 5 clients. Pour chacun, un seul bon choix : tout dépend du besoin.</p>${valider("Terminer")}`,
+    <h2>Mission spéciale réussie !</h2><p class="intro">Vous avez inventé 5 clients. Pour chacun, un seul bon choix : tout dépend du besoin.</p>${valider("Terminer")}`,
   { classe: "reussite", action: terminer });
   lancerPaillettes($("eclat"), { eclat: 70, duree: 1000 });
 }

@@ -11,7 +11,7 @@ TP de technologie 5e : tenir un rayon de jeux vidéo et conseiller les clients e
 3. **Ouvrir** : servir 7 clients en 3 cœurs, avec une preuve lue sur l'étiquette pour chaque besoin.
 4. **Fermer** : placer 7 mots dans le bilan (fonction technique, principes techniques).
 
-Le **bonus** s'ouvre depuis l'écran « TP terminé ». Il a deux défis.
+La **mission spéciale** s'ouvre depuis l'écran « TP terminé ». Elle a deux défis.
 
 - **Le service après-vente** : 6 clients rapportent un objet en panne, tirés au hasard parmi 63 : 3 supports de stockage (cartouche, disque, mémoire interne) et 3 manettes (joystick, joystick analogique, manette Wii), dans un ordre mélangé. L'élève compare l'objet à un modèle en bon état, clique sur la partie en panne, puis choisit le remède. Pour une manette, une vieille télé montre en plus le héros qui réagit à la panne et le signal envoyé, de 0 à 100 % ; une fois réparée, il danse de joie. Il y a 18 pannes : 3 par support de stockage et 3 par manette. Chaque support et chaque manette a ses 4 remèdes proposés. Toutes les pannes d'un même support ont la même chance de sortir.
 - **« À vous d'inventer le client »** : une console est imposée, et l'élève choisit de 1 à 3 besoins. C'est gagné si cette console est la seule à convenir ; sinon, les autres consoles possibles s'allument. L'ordre est tiré au hasard, sauf la Super Nintendo, toujours en dernier : c'est la seule qui demande 3 besoins.
@@ -39,7 +39,7 @@ Modifiez les fichiers, enregistrez, puis rechargez la page. Il n'y a rien à ins
 | Le dessin des manettes ouvertes et de leurs pannes | `js/manettes.js` |
 | Les réactions du héros sur la vieille télé | `js/tele.js` |
 | Le déroulé du service après-vente | `js/sav.js` |
-| Les besoins proposés dans le bonus | `js/bonus.js` |
+| Les besoins proposés dans la mission spéciale | `js/bonus.js` |
 | Les textes des pop-ups de mission | `js/textes.js` |
 | Le menu et l'écran de fin | `js/menu.js` |
 | L'aspect des pop-ups | `js/fenetres.js` |
@@ -70,7 +70,7 @@ Vérifié le 23/12/2026. On compare ici les jeux en boîte et les jeux télécha
 - « Une pièce tourne pour lire le jeu » ne parle que de la lecture du jeu : les consoles ont aussi un ventilateur.
 - « Le jeu peut se prêter » veut dire : donner la cartouche ou le disque de la main à la main.
 - Mission 2 : une console portable à disque a existé, la PSP, sortie au Japon en décembre 2004 ([Wikipedia](https://en.wikipedia.org/wiki/Universal_Media_Disc)). Un lecteur prend de la place, use la batterie et peut sauter ([SVG](https://svg.com/137368/the-real-reason-nintendo-ditched-discs-for-the-switch/)).
-- Bonus : il ne faut pas souffler sur une cartouche sale ([iFixit](https://www.ifixit.com/Wiki/Super_Nintendo_Troubleshooting)). La Xbox Series X copie le jeu avant d'y jouer : le client dit donc que la console ne lit plus le disque, et non que la partie se bloque.
+- Mission spéciale : il ne faut pas souffler sur une cartouche sale ([iFixit](https://www.ifixit.com/Wiki/Super_Nintendo_Troubleshooting)). La Xbox Series X copie le jeu avant d'y jouer : le client dit donc que la console ne lit plus le disque, et non que la partie se bloque.
 - Programme : « Repérer visuellement une pièce défectueuse » est un repère de 5e (BO n° 9 du 29 février 2024, « Identifier un dysfonctionnement d'un objet technique et y remédier »). Le magasin et les pannes sont un choix du TP.
 
 Les 9 pannes des supports de stockage (vérifié le 24/12/2026) :
