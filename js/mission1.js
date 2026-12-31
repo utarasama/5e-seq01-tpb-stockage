@@ -3,7 +3,7 @@
 const A_TROUVER = ["tourne", "preter", "internet"];
 const OUI_NON = [["Oui", "Oui"], ["Non", "Non"]];
 const AIDES = {
-  principe: { cartouche: "On glisse le jeu dans une fente, et rien ne bouge. Regardez aussi l’image.", disque: "Le jeu tourne, et un laser le lit. Qu’est-ce que c’est ?", interne: "Il n’y a pas de fente. Où le jeu est-il rangé ? Relisez la 2e phrase." },
+  principe: { cartouche: "On glisse le jeu dans une fente, et rien ne bouge. Regardez aussi l’image.", disque: "Le jeu tourne, et un laser le lit. Qu’est-ce que c’est ?", interne: "Il n’y a ni cartouche ni disque. Où le jeu est-il rangé ? Relisez la 2e phrase." },
   tourne: "Regardez bien l’image : est-ce que le jeu tourne ?",
   preter: "Peut-on sortir le jeu de la console pour le donner à quelqu’un ?",
   internet: "Relisez la fiche : comment a-t-on le jeu, dans une boîte ou par Internet ?",

@@ -38,10 +38,11 @@ table td, table th { text-align: center; padding: .14rem .4rem; }
 table tr > :first-child { width: 24%; }
 tbody th { text-align: left; font-weight: 400; }
 tbody td { font-weight: 700; }
+tbody small { display: block; font-weight: 400; font-size: .9rem; line-height: 1.1; }
 tbody tr:nth-child(odd) { background: var(--clair); }
 tbody tr.indice { background: var(--jaune); box-shadow: 0 0 0 3px var(--rouge); }
 thead th span { display: flex; align-items: center; justify-content: center; gap: .5rem; text-align: left; line-height: 1.15; }
-thead img { width: 3.4rem; background: #3a4a7c; border-radius: .3rem; }
+thead img { width: 2.8rem; background: #3a4a7c; border-radius: .3rem; }
 .questions { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
 .questions > * { border: 3px solid var(--encre); border-radius: .5rem; padding: .4rem .7rem .5rem; background: var(--clair); }
 .questions fieldset { display: flex; flex-direction: column; }

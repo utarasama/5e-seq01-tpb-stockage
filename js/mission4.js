@@ -3,7 +3,7 @@
 const MOTS = [
   { id: "stocker", mot: "stocker le jeu", aide: "« Stocker le jeu » : cherchez ce que toutes les consoles doivent faire." },
   { id: "fonction", mot: "fonction technique", aide: "« Fonction technique » : c’est ce que l’objet doit faire." },
-  { id: "principes", mot: "principes techniques", aide: "« Principes techniques » : ce sont les façons de le faire. Il y en a trois." },
+  { id: "principes", mot: "principes techniques", aide: "« Principes techniques » : c’est comment l’objet le fait. Il y en a trois." },
   { id: "cartouche", mot: "cartouche", aide: "« Cartouche » : elle contient une puce, et rien ne tourne." },
   { id: "disque", mot: "disque", aide: "« Disque » : il tourne." },
   { id: "telecharge", mot: "téléchargé", aide: "« Téléchargé » : c’est un jeu qui arrive par Internet." },

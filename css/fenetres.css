@@ -26,3 +26,12 @@ dialog h2 { font-size: 1.75rem; line-height: 1.3; margin-top: .4rem; }
 .grands-coeurs .coeurs { padding: .7rem 1rem; gap: .8rem; }
 .grands-coeurs svg { width: 4rem; }
 .grands-coeurs .moitie { display: none; }
+/* Le bilan des réparations, à la fin des deux défis de la mission spéciale */
+.large { width: min(66rem, calc(100vw - 24px)); }
+.reparations { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .8rem; text-align: left; }
+.reparations section { background: #fff; border: 3px solid var(--encre); border-radius: .6rem; padding: .5rem .9rem .7rem; }
+.reparations h3 { font-size: 1.2rem; }
+.reparations ul { list-style: none; padding: 0; margin: .3rem 0 0; display: grid; gap: .5rem; }
+.reparations li { font-size: 1.1rem; line-height: 1.35; border-top: 2px solid var(--clair); padding-top: .4rem; }
+.reparations .remede { display: flex; align-items: flex-start; gap: .4rem; color: #1f7a3d; font-weight: 700; }
+.reparations svg { width: 1.2rem; flex: none; margin-top: .15rem; }

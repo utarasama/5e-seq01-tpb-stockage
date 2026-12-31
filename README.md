@@ -13,7 +13,7 @@ TP de technologie 5e : tenir un rayon de jeux vidéo et conseiller les clients e
 
 La **mission spéciale** s'ouvre depuis l'écran « TP terminé ». Elle a deux défis.
 
-- **Le service après-vente** : 6 clients rapportent un objet en panne, tirés au hasard parmi 63 : 3 supports de stockage (cartouche, disque, mémoire interne) et 3 manettes (joystick, joystick analogique, manette Wii), dans un ordre mélangé. L'élève compare l'objet à un modèle en bon état, clique sur la partie en panne, puis choisit le remède. Pour une manette, une vieille télé montre en plus le héros qui réagit à la panne et le signal envoyé, de 0 à 100 % ; une fois réparée, il danse de joie. Il y a 18 pannes : 3 par support de stockage et 3 par manette. Chaque support et chaque manette a ses 4 remèdes proposés. Toutes les pannes d'un même support ont la même chance de sortir.
+- **Le service après-vente** : 6 clients rapportent un objet en panne, tirés au hasard parmi 63 : 3 supports de stockage (cartouche, disque, mémoire interne) et 3 manettes (joystick, joystick analogique, manette Wii), dans un ordre mélangé. L'élève compare l'objet à un modèle en bon état, clique sur la partie en panne, puis choisit le remède. Pour une manette, une vieille télé montre en plus le héros qui réagit à la panne et le signal envoyé, de 0 à 100 % ; une fois réparée, il danse de joie. Il y a 18 pannes : 3 par support de stockage et 3 par manette. Chaque support et chaque manette a ses 4 remèdes proposés. Toutes les pannes d'un même support ont la même chance de sortir. À la fin de chaque défi, un bilan rappelle les 6 pannes et leurs remèdes.
 - **« À vous d'inventer le client »** : une console est imposée, et l'élève choisit de 1 à 3 besoins. C'est gagné si cette console est la seule à convenir ; sinon, les autres consoles possibles s'allument. L'ordre est tiré au hasard, sauf la Super Nintendo, toujours en dernier : c'est la seule qui demande 3 besoins.
 
 Les 7 clients sont **tirés au hasard** parmi 20, du plus simple au plus difficile. Chaque tirage oblige à se servir au moins une fois de la cartouche, du disque et du jeu téléchargé. Un groupe qui perd ses 3 cœurs reçoit d'autres clients.
@@ -64,7 +64,8 @@ Vérifié le 23/12/2026. On compare ici les jeux en boîte et les jeux télécha
 | Steam Deck | 512 Go de mémoire interne (il existe aussi en 1 To) | [Liliputing](https://liliputing.com/the-steam-deck-lcd-has-been-discontinued-making-the-steam-deck-512gb-oled-the-new-entry-level-option/) |
 
 À savoir :
-- Pour la cartouche et le disque, le chiffre est un maximum pour **un** jeu. Pour la mémoire interne, c'est la place pour **tous** les jeux, dont une partie est prise par le système.
+- Pour la cartouche et le disque, le chiffre est un maximum pour **un** jeu. Pour la mémoire interne, c'est la place pour **tous** les jeux, dont une partie est prise par le système. L'étiquette le dit : « pour un jeu » ou « pour tous les jeux ».
+- Le Steam Deck a une fente pour une carte microSD. Elle ajoute de la place, mais on n'y achète pas de jeu : la fiche dit donc « pas de cartouche ni de disque ».
 - La Xbox Series X existe aussi sans lecteur. Dans le TP, c'est le modèle avec lecteur. Elle copie le jeu dans sa mémoire interne, mais il faut garder le disque.
 - Un lecteur peut s'ajouter à la PlayStation 5 sans lecteur ([PlayStation](https://www.playstation.com/fr-lu/support/hardware/ps5-disc-drive-set-up/)). Dans le TP, elle n'en a pas.
 - « Une pièce tourne pour lire le jeu » ne parle que de la lecture du jeu : les consoles ont aussi un ventilateur.
@@ -95,7 +96,7 @@ Les 9 pannes de manettes (vérifié le 24/12/2026) :
 | Joystick | Le contact est oxydé | Il a le hoquet | Coton-tige et alcool | Oui : directions intermittentes, contacts à nettoyer ([Retro Repairs](https://retrorepairsandrefurbs.com/2021/01/03/cheetah-125-joystick-repairs/)) |
 | Joystick | La lamelle est tordue | Il s'assoit et bâille | Redresser | Plausible, sans source précise |
 | Joystick analogique | La résistance est usée | Il part tout seul | Changer le bloc du joystick | Oui : cause connue du « drift » ([iFixit](https://www.ifixit.com/News/48944)), et on change le bloc entier ([iFixit](https://www.ifixit.com/Wiki/DualSense_Controller_Stick_Drift)) |
-| Joystick analogique | Il y a de la poussière | Il grelotte | Bombe pour électronique | Oui (mêmes sources) |
+| Joystick analogique | Il y a de la poussière | Il grelotte | Bombe à air sec | Oui (mêmes sources) |
 | Joystick analogique | Un ressort est cassé | Il continue quand on lâche | Changer le bloc du joystick | La source parle d'un ressort fatigué ; « cassé » se voit mieux |
 | Manette Wii | Les pattes du capteur sont décollées | Il boude | Ressouder | Plausible, sans source précise |
 | Manette Wii | Le ressort d'une pile est écrasé | Il disparaît quand on secoue | Redresser le ressort | Plausible, sans source précise |
